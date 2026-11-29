@@ -291,7 +291,7 @@ cards.forEach(c=>c.addEventListener("click",draw));by("dc-prev").addEventListene
 <div id="dc-opening-trailer" role="dialog" aria-label="DIRTY CITY cinematic opening trailer" aria-modal="true" hidden>
   <div class="dc-opening-inner">
     <div class="dc-opening-top"><strong class="dc-opening-brand">DIRTY CITY · THE CHRISTMAS HEIST</strong><div class="dc-opening-controls"><button type="button" id="dc-opening-sound" aria-label="Turn trailer sound on">🔇 SOUND ON</button><button type="button" id="dc-opening-skip">SKIP ✕</button></div></div>
-    <video id="dc-opening-video" autoplay muted playsinline preload="auto" poster="assets/christmas-heist-banner.webp" aria-label="DIRTY CITY short cinematic trailer"><source src="assets/movie/dirty-city-trailer.mp4" type="video/mp4"></video>
+    <video id="dc-opening-video" autoplay muted playsinline preload="auto" poster="assets/christmas-heist-banner.webp" aria-label="DIRTY CITY short cinematic trailer"></video>
     <div class="dc-opening-bottom">THE CITY OWES EVERYBODY · TAP SOUND ON TO LISTEN</div>
   </div>
 </div>
@@ -310,13 +310,18 @@ cards.forEach(c=>c.addEventListener("click",draw));by("dc-prev").addEventListene
   document.body.style.overflow='hidden';
   skip.addEventListener('click',close);
   video.addEventListener('ended',close);
-  video.addEventListener('error',close);
-  video.addEventListener('stalled',()=>{if(video.readyState===0)close()});
+  const archive='assets/movie/dirty-city-trailer.mp4';
+  const preview="https://files2.heygen.ai/video/model_watermark/2b5b778ead4d42b0a3da5794809d0745-marked.mp4?Expires=1796404330&Signature=QUypddbY51MLlZaqek4TjNxjjBMtAjFhS2Fam0Ob0RcRmht2l26iwecgXI9E0ld4rwpFfaPYGcsmpeuv4uAm5~mRJQMMFqhpJvt1sGcmyK-RzkrEu~KIhaZ4U0G6wu~0he8-fni25cIvHav3yQMJki3EvJGZENIRmljFvqq7ZCL7a2dVQmqLyQCj8ZshE2JeLi9DYLBkqPiAeF3-lJCDBARh4p1290JtI0VRTQBnKIfuAKu27qVs5RAfi~EUqC3qCtSwzzx3IxJdfEs6ZBfPryTfVc1OhkLk2M0lZWBKu6-X0bvhHK6QrwG9sL68712LXXHUfRYaLuNGkO42Lna8qw__&Key-Pair-Id=K3H8X2ML80PLF9";
+  let fallback=false;
+  function playSource(src){if(closed)return;video.src=src;video.load();const p=video.play();if(p&&p.catch)p.catch(()=>{});}
+  function recover(){if(closed)return;if(fallback){close();return;}fallback=true;playSource(preview);}
+  video.addEventListener('error',recover);
+  setTimeout(()=>{if(!closed&&!fallback&&video.readyState<2)recover()},6000);
+  setTimeout(()=>{if(!closed&&video.readyState<2)close()},18000);
   video.addEventListener('loadedmetadata',()=>{if(video.duration>0&&video.duration>45){video.addEventListener('timeupdate',()=>{if(video.currentTime>=25)close()})}});
   sound.addEventListener('click',()=>{video.muted=!video.muted;sound.textContent=video.muted?'🔇 SOUND ON':'🔊 SOUND OFF';sound.setAttribute('aria-label',video.muted?'Turn trailer sound on':'Mute trailer');if(video.paused)video.play().catch(()=>{})});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
-  const attempt=video.play();
-  if(attempt&&attempt.catch)attempt.catch(()=>{close()});
+  playSource(archive);
   // Never strand visitors behind a loading video.
   setTimeout(close,30000);
 })();
