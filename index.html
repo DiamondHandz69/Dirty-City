@@ -28,6 +28,17 @@
 .chapter-cast-grid p:last-child{margin-bottom:0}
 .chapter-cast-role{font-weight:700}
 </style>
+<style>
+@media (max-width:760px){
+  #home .hero-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  #home .hero-copy > :not(.eyebrow),#home .opening{grid-column:1;min-width:0}
+  #home .opening{width:100%}
+  #home .hero-lede{max-width:none}
+  #home .hero-copy .primary{justify-self:start}
+  #home .hero-copy > a[href="#next-chapter"]{grid-row:5;justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+  #home .token-emblems-link{grid-row:6;margin-top:0}
+}
+</style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
