@@ -20,6 +20,14 @@
 .token-emblems-link{width:fit-content;min-height:44px;text-decoration:none}
 .token-emblems-link:hover .token-emblem{border-color:#ff9c9f}
 </style>
+<style>
+.chapter-cast{margin-top:18px}
+.chapter-cast summary{padding:12px 16px;background:var(--panel);border:1px solid var(--edge);color:var(--ink);font-weight:800}
+.chapter-cast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0;margin:12px 0 0;list-style:none}
+.chapter-cast-grid li{padding:18px;background:var(--panel);border:1px solid var(--edge);border-top:2px solid var(--red)}
+.chapter-cast-grid p:last-child{margin-bottom:0}
+.chapter-cast-role{font-weight:700}
+</style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -60,22 +68,23 @@
 <h2 id="next-chapter-title">The Missing Cargo</h2>
 <p>Connect finds his signature twice on the manifest for the missing shipment. When the harbor goes dark, Whitewake flies in to answer a distress call from inside a sealed terminal.</p>
 <blockquote>“Connect, I found your cargo. It just asked for you by name.”<br><cite>Whitewake, over the radio</cite></blockquote>
-<details><summary>Reveal the nine new characters</summary>
-<ul>
-<li><strong>Whitewake</strong> · The Pilot · Canada</li>
-<li><strong>Black Tide</strong> · The Salvage Captain · Portugal</li>
-<li><strong>Floodline</strong> · The Demolition Chief · India</li>
-<li><strong>Railkey</strong> · The Freight Engineer · Poland</li>
-<li><strong>Nightframe</strong> · The Aerial Camera Operator · South Korea</li>
-<li><strong>Mirrorglass</strong> · The Recovery Diver · Brazil</li>
-<li><strong>Red Ink</strong> · The Forensic Auditor · Argentina</li>
-<li><strong>Low Signal</strong> · The Emergency Broadcaster · Kenya</li>
-<li><strong>Afterbell</strong> · The Port Fire Chief · Türkiye</li>
-</ul>
-</details>
 </div>
 <img src="assets/crew/realistic/connect.webp" alt="Connect in yellow glasses and his gold-dragon jacket" width="512" height="512" loading="lazy">
 </div>
+<details class="chapter-cast">
+<summary>Reveal the nine new characters</summary>
+<ul class="chapter-cast-grid">
+<li><p class="eyebrow">Canada</p><h3>Whitewake</h3><p class="chapter-cast-role">Elias Kalluk · The Pilot</p><p>A distress call from a sealed terminal brings his rescue helicopter into the blackout.</p></li>
+<li><p class="eyebrow">Portugal</p><h3>Black Tide</h3><p class="chapter-cast-role">Inês Vale · The Salvage Captain</p><p>A burning freighter bears the name of the ship she watched sink six years ago.</p></li>
+<li><p class="eyebrow">India</p><h3>Floodline</h3><p class="chapter-cast-role">Anika Rao · The Demolition Chief</p><p>She calls off the implosion when someone starts hammering from a floor missing from the blueprints.</p></li>
+<li><p class="eyebrow">Poland</p><h3>Railkey</h3><p class="chapter-cast-role">Marek Wrona · The Freight Engineer</p><p>His missing brother’s voice comes over the radio of a runaway freight train.</p></li>
+<li><p class="eyebrow">South Korea</p><h3>Nightframe</h3><p class="chapter-cast-role">Han Seo-jin · The Aerial Camera Operator</p><p>Her camera catches the cargo transfer seconds before the dock lights go out.</p></li>
+<li><p class="eyebrow">Brazil</p><h3>Mirrorglass</h3><p class="chapter-cast-role">Camila Vilar · The Recovery Diver</p><p>A painting in her mother’s last photograph leads her into a flooded cargo hold.</p></li>
+<li><p class="eyebrow">Argentina</p><h3>Red Ink</h3><p class="chapter-cast-role">Lucía Ferreyra · The Forensic Auditor</p><p>She finds nine names on the manifest for an empty shipment. Hers is last.</p></li>
+<li><p class="eyebrow">Kenya</p><h3>Low Signal</h3><p class="chapter-cast-role">Wanjiku Njoroge · The Emergency Broadcaster</p><p>She takes over the emergency broadcast and hears her own voice answer from inside the terminal.</p></li>
+<li><p class="eyebrow">Türkiye</p><h3>Afterbell</h3><p class="chapter-cast-role">Selin Aras · The Port Fire Chief</p><p>Inside the burning terminal, she opens the silver case and finds a hotel room key.</p></li>
+</ul>
+</details>
 </section>
 <section class="wrap section" id="crew" aria-labelledby="crew-title">
 <div class="section-head"><h2 id="crew-title">Meet the crew</h2></div>
@@ -83,7 +92,7 @@
 </section>
 <section class="wrap section" id="story" aria-labelledby="story-title">
 <div class="story-layout" id="lore"><div><p class="eyebrow">Season One</p><h2 id="story-title">The story</h2><p>A holiday shipment brings Dirty and his crew together. When the cargo vanishes, loyalties split and an uneasy alliance begins to unravel.</p></div>
-<div class="story-chapters"><h3>Season One chapters</h3><ol><li>The Christmas Shipment</li><li>The Missing Cargo</li><li>The Crew Split</li><li>The Christmas Escape</li><li>The Santa Takeover</li></ol></div></div>
+<div class="story-chapters"><h3>Season One chapters</h3><ol><li>The Christmas Shipment</li><li><a href="#next-chapter">The Missing Cargo</a></li><li>The Crew Split</li><li>The Christmas Escape</li><li>The Santa Takeover</li></ol></div></div>
 </section>
 <section class="wrap section project" id="roadmap" aria-labelledby="project-title">
 <h2 id="project-title">Project roadmap</h2>
