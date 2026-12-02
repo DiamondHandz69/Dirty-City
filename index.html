@@ -22,10 +22,7 @@
 </style>
 <style>
 .chapter-cast{margin-top:18px}
-.chapter-link{margin-top:8px;background:var(--panel);color:var(--ink);border:1px solid #f76b76}
-.chapter-link:hover{background:#51232e;color:var(--ink)}
-.token-emblem{padding:8px 12px;border-color:#785058}
-.chapter-cast h3{overflow-wrap:anywhere}
+.chapter-cast summary{padding:12px 16px;background:var(--panel);border:1px solid var(--edge);color:var(--ink);font-weight:800}
 .chapter-cast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0;margin:12px 0 0;list-style:none}
 .chapter-cast-grid li{padding:18px;background:var(--panel);border:1px solid var(--edge);border-top:2px solid var(--red)}
 .chapter-cast-grid p:last-child{margin-bottom:0}
@@ -42,7 +39,7 @@
 <main id="main">
 <section class="hero" id="home" aria-labelledby="hero-title">
 <div class="wrap hero-grid">
-<div class="hero-copy"><p class="eyebrow">Season One</p><h1 id="hero-title"><span class="heist-christmas">THE CHRISTMAS</span> <em class="heist-ember-title">HEIST</em></h1><p class="hero-lede">The warehouse goes up in flames. The shipment vanishes. Dirty’s crew has one night to take it back.</p><a class="primary" href="#watch">Watch the continuous cut</a> <a class="primary chapter-link" href="#next-chapter">Chapter Two sneak preview</a>
+<div class="hero-copy"><p class="eyebrow">Season One</p><h1 id="hero-title"><span class="heist-christmas">THE CHRISTMAS</span> <em class="heist-ember-title">HEIST</em></h1><p class="hero-lede">The warehouse goes up in flames. The shipment vanishes. Dirty’s crew has one night to take it back.</p><a class="primary" href="#watch">Watch the continuous cut</a> <a href="#next-chapter">Chapter Two sneak preview</a>
 <a class="token-emblems token-emblems-link" href="#launch" aria-label="$DIRTY roadmap: Solana and Pump.fun"><span class="token-emblem"><svg aria-hidden="true" width="19" height="16" viewBox="0 0 24 20"><path fill="#80f8c6" d="M5 0h19l-5 5H0z"/><path fill="#b68aff" d="M0 7.5h19l5 5H5z"/><path fill="#80f8c6" d="M5 15h19l-5 5H0z"/></svg>Solana</span>
 <span class="token-emblem"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="2" y="6" width="20" height="12" rx="6" fill="#e9fff3"/><path d="M8 6h4v12H8a6 6 0 0 1 0-12" fill="#79e9ab"/><rect x="2" y="6" width="20" height="12" rx="6" fill="none" stroke="#79e9ab" stroke-width="1.5"/></g></svg>Pump.fun</span></a></div>
 <figure class="opening"><video controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-opener.mp4" poster="assets/crew/realistic/dirty.webp" aria-label="The Christmas Heist opening" id="opening" muted></video><figcaption>Episode 1 opener</figcaption></figure>
@@ -74,8 +71,8 @@
 </div>
 <img src="assets/crew/realistic/connect.webp" alt="Connect in yellow glasses and his gold-dragon jacket" width="512" height="512" loading="lazy">
 </div>
-<div class="chapter-cast" aria-labelledby="chapter-cast-title">
-<h3 id="chapter-cast-title">Meet the Chapter Two cast</h3>
+<details class="chapter-cast">
+<summary>Reveal the nine new characters</summary>
 <ul class="chapter-cast-grid">
 <li><p class="eyebrow">Canada</p><h3>Whitewake</h3><p class="chapter-cast-role">Elias Kalluk · The Pilot</p><p>A distress call from a sealed terminal brings his rescue helicopter into the blackout.</p></li>
 <li><p class="eyebrow">Portugal</p><h3>Black Tide</h3><p class="chapter-cast-role">Inês Vale · The Salvage Captain</p><p>A burning freighter bears the name of the ship she watched sink six years ago.</p></li>
@@ -87,7 +84,7 @@
 <li><p class="eyebrow">Kenya</p><h3>Low Signal</h3><p class="chapter-cast-role">Wanjiku Njoroge · The Emergency Broadcaster</p><p>She takes over the emergency broadcast and hears her own voice answer from inside the terminal.</p></li>
 <li><p class="eyebrow">Türkiye</p><h3>Afterbell</h3><p class="chapter-cast-role">Selin Aras · The Port Fire Chief</p><p>Inside the burning terminal, she opens the silver case and finds a hotel room key.</p></li>
 </ul>
-</div>
+</details>
 </section>
 <section class="wrap section" id="crew" aria-labelledby="crew-title">
 <div class="section-head"><h2 id="crew-title">Meet the crew</h2></div>
