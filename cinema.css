@@ -104,10 +104,39 @@ dialog::backdrop{background:#080609d9}
   .cast-banner a,.cast-banner .billboard-dirty{aspect-ratio:1}
 }
 
-.cast-banner .banner-country{display:block;margin-top:1px;color:#fff0e4;font-size:.75rem;line-height:1.15;font-weight:700;text-shadow:0 1px 3px #000}
+
+.cast-banner .banner-country,
+.portrait-country{
+  color:#ffdc9c;
+  font-weight:900;
+  font-style:italic;
+  line-height:1.15;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  text-shadow:0 2px 3px #000;
+}
+.cast-banner .banner-country{
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  margin:3px auto 0;
+  padding-top:3px;
+  border-top:2px solid var(--red);
+  font-size:clamp(.625rem,1.35vw,.875rem);
+}
 .cast-portrait{position:relative}
-.portrait-country{position:absolute;bottom:10px;left:10px;max-width:calc(100% - 70px);padding:4px 8px;border:1px solid #8b6269;background:#100d10eb;color:var(--ink);font-size:.875rem;font-weight:750;line-height:1.2;pointer-events:none}
+.portrait-country{
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  max-width:calc(100% - 70px);
+  padding:5px 9px;
+  border-left:3px solid var(--red);
+  background:linear-gradient(115deg,#3a101b,#100d10f2);
+  font-size:clamp(.8125rem,1.6vw,1rem);
+  pointer-events:none;
+}
 @media(max-width:410px){
   .cast-banner span{inset-inline:2px;font-size:.8rem}
-  .cast-banner .banner-country{font-size:.7rem}
+  .cast-banner .banner-country{letter-spacing:.025em}
 }
