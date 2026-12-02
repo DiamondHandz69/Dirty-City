@@ -88,3 +88,18 @@ dialog::backdrop{background:#080609d9}
   .nav-links a,#radio-button{font-size:.875rem}
   #radio-button{padding-inline:7px}
 }
+.cast-banner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.45fr) repeat(4,minmax(0,1fr));gap:3px;margin-top:18px;background:#1e1519;border:1px solid var(--edge)}
+.cast-banner a{position:relative;display:block;overflow:hidden;text-decoration:none;aspect-ratio:3/4}
+.cast-banner a::after{position:absolute;inset:38% 0 0;background:linear-gradient(transparent,#100a0ee8);content:"";pointer-events:none}
+.cast-banner img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.cast-banner span{position:absolute;z-index:1;inset:auto 5px 6px;text-align:center;font-size:.875rem;font-weight:850}
+.cast-banner .billboard-dirty{aspect-ratio:auto}
+.cast-banner .billboard-dirty img{position:absolute;inset:0}
+.cast-banner .billboard-dirty span{color:#ffc9b3}
+.cast-banner a:focus-visible{z-index:1;outline-offset:-3px}
+.cast-banner a:hover span{color:#ff9c9f}
+.opening video,.feature video{object-fit:cover}
+@media(max-width:760px){
+  .cast-banner{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cast-banner a,.cast-banner .billboard-dirty{aspect-ratio:1}
+}
