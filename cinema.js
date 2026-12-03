@@ -85,6 +85,28 @@ if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
   opening.play().catch(() => {});
 }
 
+const teaserSound = document.querySelector('#teaser-sound');
+if (teaserSound) {
+  const updateTeaserSound = () => {
+    teaserSound.textContent = opening.ended
+      ? 'Replay teaser with sound'
+      : opening.paused ? 'Play teaser with sound' : 'Turn teaser sound on';
+    teaserSound.hidden = !opening.paused && !opening.muted;
+  };
+
+  for (const event of ['playing', 'pause', 'ended', 'volumechange']) {
+    opening.addEventListener(event, updateTeaserSound);
+  }
+
+  teaserSound.addEventListener('click', () => {
+    opening.muted = false;
+    if (opening.ended) opening.currentTime = 0;
+    opening.play().catch(updateTeaserSound);
+  });
+
+  updateTeaserSound();
+}
+
 document.querySelector('#share').addEventListener('click', async () => {
   const url = new URL('./', location.href).href;
   const status = document.querySelector('#share-status');
