@@ -244,12 +244,30 @@
 <dialog id="intro-dialog" aria-labelledby="intro-title"><div class="dialog-head"><h2 id="intro-title"></h2><form method="dialog"><button aria-label="Close intro" autofocus>Close</button></form></div><video id="intro-video" controls playsinline preload="none" aria-label="Character intro"></video></dialog>
 <script>
 for (const control of document.querySelectorAll('[data-cinema-play]')) {
+  const player = document.getElementById(control.dataset.cinemaPlay)?.querySelector('video');
+  if (!player) continue;
+
+  const playLabel = control.textContent;
+  const title = playLabel.replace(/^▶ Play /, '');
+  const initialTime = Number(player.getAttribute('src')?.split('#t=')[1]) || 0;
+  function updateLabel() {
+    if (player.ended) control.textContent = '▶ Replay ' + title;
+    else if (!player.paused) control.textContent = 'Pause ' + title;
+    else if (player.currentTime > initialTime + 0.25) control.textContent = '▶ Resume ' + title;
+    else control.textContent = playLabel;
+  }
+  for (const event of ['play', 'pause', 'ended', 'seeked', 'emptied']) {
+    player.addEventListener(event, updateLabel);
+  }
+
   control.addEventListener('click', function () {
-    const player = document.getElementById(control.dataset.cinemaPlay)?.querySelector('video');
-    if (!player) return;
-    if (player.ended) player.currentTime = 0;
+    if (!player.paused && !player.ended) {
+      player.pause();
+      return;
+    }
+    if (player.ended) player.currentTime = initialTime;
     player.muted = false;
-    player.play().catch(function () {});
+    player.play().catch(updateLabel);
     player.focus({preventScroll:true});
     player.scrollIntoView({block:'center',behavior:'auto'});
   });
