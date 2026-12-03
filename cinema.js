@@ -89,8 +89,8 @@ const teaserSound = document.querySelector('#teaser-sound');
 if (teaserSound) {
   const updateTeaserSound = () => {
     teaserSound.textContent = opening.ended
-      ? 'Replay teaser with sound'
-      : opening.paused ? 'Play teaser with sound' : 'Turn teaser sound on';
+      ? 'Replay trailer with sound'
+      : opening.paused ? 'Play trailer with sound' : 'Turn trailer sound on';
     teaserSound.hidden = !opening.paused && !opening.muted;
   };
 
