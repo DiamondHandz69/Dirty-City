@@ -62,6 +62,17 @@
 #launch-share-status{overflow-wrap:anywhere}
 @media(max-width:420px){.nav{column-gap:8px}.nav-links{gap:8px}.nav-links a,#radio-button{font-size:.8rem}}
 </style>
+<style>
+/* Nine-member cinematic billboard: centered Boss, larger mobile portraits. */
+.cast-banner{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.45fr) repeat(4,minmax(0,1fr));gap:4px}
+.cast-banner .billboard-dirty{box-shadow:inset 0 0 0 2px #f94250}
+.cast-banner .billboard-dirty::before{content:"";position:absolute;inset:0;border:2px solid #f94250;z-index:1;pointer-events:none}
+@media(max-width:760px){
+  .cast-banner{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .cast-banner a,.cast-banner .billboard-dirty{aspect-ratio:1}
+  .cast-banner .banner-country{font-size:clamp(.65rem,2.7vw,.875rem)}
+}
+</style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -80,15 +91,16 @@
 </div>
 </section>
 
-<div class="wrap cast-banner" aria-label="The Dirty City crew">
+<div class="wrap cast-banner" aria-label="The nine Dirty City crew members">
 <a href="#nadya" class="billboard-nadya"><img src="assets/crew/realistic/nadya.webp" width="512" height="512" alt=""><span>Nadya<small class="banner-country">Russia</small></span></a>
 <a href="#dread" class="billboard-dread"><img src="assets/crew/realistic/dread.webp" width="512" height="512" alt=""><span>Dread<small class="banner-country">Jamaica</small></span></a>
 <a href="#la-jefa" class="billboard-la-jefa"><img src="assets/crew/realistic/la-jefa.webp" width="512" height="512" alt=""><span>La Jefa<small class="banner-country">Mexico</small></span></a>
-<a href="#dirty" class="billboard-dirty"><img src="assets/crew/realistic/dirty.webp" width="512" height="512" alt=""><span>Dirty<small class="banner-country">Colombia</small></span></a>
 <a href="#connect" class="billboard-connect"><img src="assets/crew/realistic/connect.webp" width="512" height="512" alt=""><span>Connect<small class="banner-country">China</small></span></a>
+<a href="#dirty" class="billboard-dirty"><img src="assets/crew/realistic/dirty.webp" width="512" height="512" alt=""><span>Dirty<small class="banner-country">Colombia</small></span></a>
 <a href="#tank" class="billboard-tank"><img src="assets/crew/realistic/tank.webp" width="512" height="512" alt=""><span>Tank<small class="banner-country">USA</small></span></a>
 <a href="#sheikh" class="billboard-sheikh"><img src="assets/crew/realistic/sheikh-oil.webp" width="512" height="512" alt=""><span>Sheikh<small class="banner-country">Middle East</small></span></a>
 <a href="#the-jobber" class="billboard-the-jobber"><img src="assets/crew/realistic/the-jobber.webp" width="512" height="512" alt=""><span>The Jobber<small class="banner-country">Nigeria</small></span></a>
+<a href="#outlaw" class="billboard-outlaw"><img src="assets/crew/realistic/outlaw.webp" width="512" height="512" alt=""><span>Outlaw<small class="banner-country">USA</small></span></a>
 </div>
 <section class="wrap section" id="watch" aria-labelledby="watch-title">
 <div class="section-head"><h2 id="watch-title">Watch the heist</h2></div>
