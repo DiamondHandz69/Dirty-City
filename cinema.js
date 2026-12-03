@@ -8,11 +8,15 @@ const videoErrors = new Map();
 let radioEnabled = false;
 let introTrigger;
 
+function isPlayingWithSound(video) {
+  return !video.paused && !video.ended && !video.muted && video.volume > 0;
+}
+
 function syncRadio() {
-  const filmHasSound = videos.some(video => !video.paused && !video.ended && !video.muted && video.volume > 0);
+  const filmHasSound = videos.some(isPlayingWithSound);
   if (radioEnabled && !filmHasSound) {
     radio.play().catch(() => {
-      if (!radioEnabled || !radio.paused || videos.some(video => !video.paused && !video.muted)) return;
+      if (!radioEnabled || !radio.paused || videos.some(isPlayingWithSound)) return;
       setRadio(false);
     });
   } else {
@@ -90,8 +94,8 @@ if (teaserSound) {
   const updateTeaserSound = () => {
     teaserSound.textContent = opening.ended
       ? 'Replay trailer with sound'
-      : opening.paused ? 'Play trailer with sound' : 'Turn trailer sound on';
-    teaserSound.hidden = !opening.paused && !opening.muted;
+      : opening.paused ? 'Play trailer with sound'
+      : isPlayingWithSound(opening) ? 'Mute trailer' : 'Turn trailer sound on';
   };
 
   for (const event of ['playing', 'pause', 'ended', 'volumechange']) {
@@ -99,6 +103,11 @@ if (teaserSound) {
   }
 
   teaserSound.addEventListener('click', () => {
+    if (isPlayingWithSound(opening)) {
+      opening.muted = true;
+      return;
+    }
+    if (opening.volume === 0) opening.volume = 1;
     opening.muted = false;
     if (opening.ended) opening.currentTime = 0;
     opening.play().catch(updateTeaserSound);
