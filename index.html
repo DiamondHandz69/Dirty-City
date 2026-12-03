@@ -242,7 +242,21 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
 }
 </script>
 <script>
-document.getElementById('reveal-chapter').addEventListener('click',function(){document.getElementById('chapter-cast').open=true});
+const chapterCast = document.getElementById('chapter-cast');
+const chapterSummary = chapterCast.querySelector('summary');
+
+function openLinkedChapterCast() {
+  if (location.hash === '#chapter-cast') chapterCast.open = true;
+}
+
+openLinkedChapterCast();
+window.addEventListener('hashchange', openLinkedChapterCast);
+
+document.getElementById('reveal-chapter').addEventListener('click', function (event) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  chapterCast.open = true;
+  chapterSummary.focus({preventScroll: true});
+});
 </script>
 </body>
 </html>
