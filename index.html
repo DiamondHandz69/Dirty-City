@@ -35,24 +35,35 @@
   #home .hero-copy > :not(.eyebrow),#home .opening{grid-column:1;min-width:0}
   #home .opening{width:100%}
   #home .hero-lede{max-width:none}
-  #home .hero-copy .primary{justify-self:start}
-  #home .hero-copy > a[href="#next-chapter"]{grid-row:5;justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-  #home .token-emblems-link{grid-row:6;margin-top:0}
+  #home .hero-actions{grid-row:4}
+  #home .token-emblems-link{grid-row:5;margin-top:0}
 }
+</style>
+<style>
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.hero-actions > a{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
+#dc-film-feature,#cast-reel,#launch{scroll-margin-top:80px}
+.token-panel{padding:clamp(20px,4vw,38px);background:var(--panel);border:1px solid var(--edge);border-top:2px solid var(--red)}
+.token-panel .token-emblems{margin-top:0}
+.token-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin:20px 0 0}
+.token-facts > div{padding:12px 14px;border:1px solid var(--edge)}
+.token-facts dt{font-weight:750}
+.token-facts dd{margin:5px 0 0}
+@media(max-width:420px){.nav{column-gap:8px}.nav-links{gap:8px}.nav-links a,#radio-button{font-size:.8rem}}
 </style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
 <header class="header"><nav class="wrap nav" aria-label="Main navigation">
 <a class="brand" href="#home">DIRTY<span>CITY</span></a>
-<div class="nav-links"><a href="#watch">Watch</a><a href="#crew">Crew</a><a href="#story">Story</a></div>
+<div class="nav-links"><a href="#watch">Watch</a><a href="#crew">Crew</a><a href="#launch">$DIRTY</a></div>
 <button type="button" id="radio-button" aria-pressed="false">Radio off</button>
 </nav></header>
 <main id="main">
 <section class="hero" id="home" aria-labelledby="hero-title">
 <div class="wrap hero-grid">
-<div class="hero-copy"><p class="eyebrow">Season One</p><h1 id="hero-title"><span class="heist-christmas">THE CHRISTMAS</span> <em class="heist-ember-title">HEIST</em></h1><p class="hero-lede">The warehouse goes up in flames. The shipment vanishes. Dirty’s crew has one night to take it back.</p><a class="primary" href="#watch">Watch the continuous cut</a> <a href="#next-chapter">Chapter Two sneak preview</a>
-<a class="token-emblems token-emblems-link" href="#launch" aria-label="$DIRTY roadmap: Solana and Pump.fun"><span class="token-emblem"><svg aria-hidden="true" width="19" height="16" viewBox="0 0 24 20"><path fill="#80f8c6" d="M5 0h19l-5 5H0z"/><path fill="#b68aff" d="M0 7.5h19l5 5H5z"/><path fill="#80f8c6" d="M5 15h19l-5 5H0z"/></svg>Solana</span>
+<div class="hero-copy"><p class="eyebrow">DIRTY CITY · SEASON ONE</p><h1 id="hero-title"><span class="heist-christmas">THE CHRISTMAS</span> <em class="heist-ember-title">HEIST</em></h1><p class="hero-lede">An original cinematic crime series. A holiday shipment vanishes, and nine crew members have one night to take it back.</p><div class="hero-actions"><a class="primary" href="#dc-film-feature">Watch Episode 1 preview</a><a href="#cast-reel">Meet the nine</a></div>
+<a class="token-emblems token-emblems-link" href="#launch" aria-label="$DIRTY token launch status"><span class="token-emblem"><svg aria-hidden="true" width="19" height="16" viewBox="0 0 24 20"><path fill="#80f8c6" d="M5 0h19l-5 5H0z"/><path fill="#b68aff" d="M0 7.5h19l5 5H5z"/><path fill="#80f8c6" d="M5 15h19l-5 5H0z"/></svg>Solana</span>
 <span class="token-emblem"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="2" y="6" width="20" height="12" rx="6" fill="#e9fff3"/><path d="M8 6h4v12H8a6 6 0 0 1 0-12" fill="#79e9ab"/><rect x="2" y="6" width="20" height="12" rx="6" fill="none" stroke="#79e9ab" stroke-width="1.5"/></g></svg>Pump.fun</span></a></div>
 <figure class="opening"><video controls playsinline preload="none" src="assets/movie/dirty-city-homepage-teaser.mp4" poster="assets/crew/realistic/dirty.webp" aria-label="The Christmas Heist teaser" id="opening" muted></video><figcaption>The Christmas Heist teaser</figcaption><button type="button" id="teaser-sound" aria-controls="opening">Play teaser with sound</button></figure>
 </div>
@@ -107,12 +118,24 @@
 <div class="story-layout" id="lore"><div><p class="eyebrow">Season One</p><h2 id="story-title">The story</h2><p>A holiday shipment brings Dirty and his crew together. When the cargo vanishes, loyalties split and an uneasy alliance begins to unravel.</p></div>
 <div class="story-chapters"><h3>Season One chapters</h3><ol><li>The Christmas Shipment</li><li><a href="#next-chapter">The Missing Cargo</a></li><li>The Crew Split</li><li>The Christmas Escape</li><li>The Santa Takeover</li></ol></div></div>
 </section>
+<section class="wrap section" id="launch" aria-labelledby="launch-title">
+<div class="token-panel">
+<h2 id="launch-title">$DIRTY token</h2>
+<p>The planned token for the Dirty City project.</p>
+<div class="token-emblems"><span class="token-emblem"><svg aria-hidden="true" width="19" height="16" viewBox="0 0 24 20"><path fill="#80f8c6" d="M5 0h19l-5 5H0z"/><path fill="#b68aff" d="M0 7.5h19l5 5H5z"/><path fill="#80f8c6" d="M5 15h19l-5 5H0z"/></svg>Solana</span>
+<span class="token-emblem"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="2" y="6" width="20" height="12" rx="6" fill="#e9fff3"/><path d="M8 6h4v12H8a6 6 0 0 1 0-12" fill="#79e9ab"/><rect x="2" y="6" width="20" height="12" rx="6" fill="none" stroke="#79e9ab" stroke-width="1.5"/></g></svg>Pump.fun</span></div>
+<dl class="token-facts">
+<div><dt>Launch status</dt><dd>Planned</dd></div>
+<div><dt>Solana token address</dt><dd>Pending verification</dd></div>
+<div><dt>Official Pump.fun listing</dt><dd>Pending verification</dd></div>
+</dl>
+</div>
+</section>
 <section class="wrap section project" id="roadmap" aria-labelledby="project-title">
 <h2 id="project-title">Project roadmap</h2>
 <div class="project-grid">
 <article id="progress"><h3>The film</h3><p>The first 15-minute episode is in production. The opener, continuous preview and finished character intros are available above.</p></article>
-<article id="launch"><h3>$DIRTY</h3><div class="token-emblems"><span class="token-emblem"><svg aria-hidden="true" width="19" height="16" viewBox="0 0 24 20"><path fill="#80f8c6" d="M5 0h19l-5 5H0z"/><path fill="#b68aff" d="M0 7.5h19l5 5H5z"/><path fill="#80f8c6" d="M5 15h19l-5 5H0z"/></svg>Solana</span>
-<span class="token-emblem"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="2" y="6" width="20" height="12" rx="6" fill="#e9fff3"/><path d="M8 6h4v12H8a6 6 0 0 1 0-12" fill="#79e9ab"/><rect x="2" y="6" width="20" height="12" rx="6" fill="none" stroke="#79e9ab" stroke-width="1.5"/></g></svg>Pump.fun</span></div><p>Pump.fun launch planned. Verified contract details are pending.</p></article>
+
 <article id="join"><h3>Share Dirty City</h3><button type="button" id="share">Share website</button><p id="share-status" role="status"></p></article>
 </div>
 </section>
