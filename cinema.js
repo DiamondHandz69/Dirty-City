@@ -107,17 +107,21 @@ if (teaserSound) {
   updateTeaserSound();
 }
 
-document.querySelector('#share').addEventListener('click', async () => {
-  const url = new URL('./', location.href).href;
-  const status = document.querySelector('#share-status');
-  try {
-    if (navigator.share) {
-      await navigator.share({title: 'DIRTY CITY', url});
-      return;
+for (const button of document.querySelectorAll('[data-share-url]')) {
+  button.addEventListener('click', async () => {
+    const url = new URL('./', location.href);
+    url.hash = button.dataset.shareUrl;
+    const status = document.getElementById(button.dataset.shareStatus);
+    try {
+      if (navigator.share) {
+        const title = url.hash ? '$DIRTY launch | Dirty City' : 'DIRTY CITY';
+        await navigator.share({title, url: url.href});
+        return;
+      }
+      await navigator.clipboard.writeText(url.href);
+      status.textContent = 'Link copied.';
+    } catch (error) {
+      if (error.name !== 'AbortError') status.textContent = url.href;
     }
-    await navigator.clipboard.writeText(url);
-    status.textContent = 'Website link copied.';
-  } catch (error) {
-    if (error.name !== 'AbortError') status.textContent = url;
-  }
-});
+  });
+}
