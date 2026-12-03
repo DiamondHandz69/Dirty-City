@@ -89,6 +89,26 @@
 .scene-heading .eyebrow{margin-bottom:6px}
 @media(max-width:760px){.watch-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.cinema-play{width:100%;justify-content:center}.scene-grid{grid-template-columns:1fr}}
 </style>
+<style>
+#next-chapter,#chapter-cast{scroll-margin-top:90px}
+.chapter-teaser{overflow:hidden;border:1px solid #7c3e48;background:radial-gradient(ellipse at 80% 25%,#43202a,var(--panel) 65%);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.chapter-teaser blockquote{margin:22px 0;padding:12px 0 12px 16px;border-left:3px solid var(--red);font-size:clamp(1.05rem,2vw,1.35rem);font-weight:750}
+.chapter-teaser cite{color:var(--muted);font-size:.8rem;font-weight:500}
+.chapter-transmission{min-width:0;min-height:300px;padding:clamp(16px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:repeating-linear-gradient(0deg,#ff7a7a08 0 1px,transparent 1px 5px),radial-gradient(ellipse at center,#401620,#100d10 75%);border-left:1px solid #7c3e48;color:#ffb2ae;font-family:ui-monospace,monospace}
+.transmission-top,.transmission-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.7rem;letter-spacing:.04em}
+.signal-dot::before{content:"";display:inline-block;width:7px;height:7px;background:#fa4c59;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #fa4c59}
+.transmission-center{display:grid;gap:10px;font-size:.8rem;letter-spacing:.12em}
+.transmission-center strong{font-family:Impact,"Arial Black",system-ui,sans-serif;font-size:clamp(54px,8vw,106px);line-height:.78;letter-spacing:-.045em;color:#ffded1;text-shadow:3px 3px #a52f40}
+.chapter-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.chapter-actions a:not(.primary){display:inline-flex;min-height:44px;align-items:center;font-weight:750}
+.chapter-note{font-size:.8rem}
+.chapter-count{float:right;color:#ff9c9f;font-size:.75rem;letter-spacing:.08em}
+.chapter-cast-grid{counter-reset:dossier}
+.chapter-cast-grid li{counter-increment:dossier;position:relative;padding-top:32px}
+.chapter-cast-grid li::before{content:"FILE 0" counter(dossier);position:absolute;top:8px;right:12px;color:#ff9c9f;font:700 .7rem ui-monospace,monospace}
+.story-preview-tag{color:#ff9c9f;font-size:.75rem}
+@media(max-width:760px){.chapter-teaser{grid-template-columns:1fr}.chapter-transmission{min-height:240px;border-left:0;border-top:1px solid #7c3e48}.chapter-actions .primary{width:100%;justify-content:center}}
+</style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -131,17 +151,18 @@
 <div class="scene-heading" id="scene-library"><p class="eyebrow">FROM THE FILM</p><h3>Scene collection</h3></div><div class="scene-grid"><article id="the-convoy-final"><video controls playsinline preload="metadata" src="assets/movie/the-convoy-final.mp4#t=0.1" aria-label="The Convoy" ></video><h3>The Convoy</h3></article><article id="the-escape-final"><video controls playsinline preload="metadata" src="assets/movie/the-escape-final.mp4#t=0.1" aria-label="The Escape" ></video><h3>The Escape</h3></article><article id="the-boss-final"><video controls playsinline preload="none" src="assets/movie/the-boss-final.mp4" poster="assets/crew/realistic/dirty.webp" aria-label="The Boss" ></video><h3>The Boss</h3></article></div>
 </section>
 <section class="wrap section" id="next-chapter" aria-labelledby="next-chapter-title">
-<div class="feature">
+<div class="feature chapter-teaser">
 <div class="feature-copy">
-<p class="eyebrow">Chapter Two · Sneak Preview</p>
+<p class="eyebrow">Chapter 02 · Story preview</p>
 <h2 id="next-chapter-title">The Missing Cargo</h2>
 <p>Connect finds his signature twice on the manifest for the missing shipment. When the harbor goes dark, Whitewake flies in to answer a distress call from inside a sealed terminal.</p>
 <blockquote>“Connect, I found your cargo. It just asked for you by name.”<br><cite>Whitewake, over the radio</cite></blockquote>
+<div class="chapter-actions"><a class="primary" href="#chapter-cast" id="reveal-chapter">Meet the next nine</a><a href="#connect">Revisit Connect’s intro</a></div><p class="chapter-note">Story preview · New character films not yet released.</p>
 </div>
-<img src="assets/crew/realistic/connect.webp" alt="Connect in yellow glasses and his gold-dragon jacket" width="512" height="512" loading="lazy">
+<div class="chapter-transmission" aria-label="Fictional story transmission: harbor blackout, missing cargo, unknown distress signal"><div class="transmission-top"><span>DIRTY CITY // 02</span><span class="signal-dot">SIGNAL LOST</span></div><div class="transmission-center"><span>HARBOR DISTRICT</span><strong>BLACK<br>OUT.</strong><span>INCOMING DISTRESS CALL</span></div><div class="transmission-bottom"><span>MANIFEST / 02</span><span>STATUS: UNKNOWN</span></div></div>
 </div>
-<details class="chapter-cast">
-<summary>Reveal the nine new characters</summary>
+<details class="chapter-cast" id="chapter-cast">
+<summary>Reveal the nine new characters <span class="chapter-count">09 FILES</span></summary>
 <ul class="chapter-cast-grid">
 <li><p class="eyebrow">Canada</p><h3>Whitewake</h3><p class="chapter-cast-role">Elias Kalluk · The Pilot</p><p>A distress call from a sealed terminal brings his rescue helicopter into the blackout.</p></li>
 <li><p class="eyebrow">Portugal</p><h3>Black Tide</h3><p class="chapter-cast-role">Inês Vale · The Salvage Captain</p><p>A burning freighter bears the name of the ship she watched sink six years ago.</p></li>
@@ -161,7 +182,7 @@
 </section>
 <section class="wrap section" id="story" aria-labelledby="story-title">
 <div class="story-layout" id="lore"><div><p class="eyebrow">Season One</p><h2 id="story-title">The story</h2><p>A holiday shipment brings Dirty and his crew together. When the cargo vanishes, loyalties split and an uneasy alliance begins to unravel.</p></div>
-<div class="story-chapters"><h3>Season One chapters</h3><ol><li>The Christmas Shipment</li><li><a href="#next-chapter">The Missing Cargo</a></li><li>The Crew Split</li><li>The Christmas Escape</li><li>The Santa Takeover</li></ol></div></div>
+<div class="story-chapters"><h3>Season One chapters</h3><ol><li>The Christmas Shipment</li><li><a href="#next-chapter">The Missing Cargo</a> <span class="story-preview-tag">Preview</span></li><li>The Crew Split</li><li>The Christmas Escape</li><li>The Santa Takeover</li></ol></div></div>
 </section>
 <section class="wrap section" id="launch" aria-labelledby="launch-title">
 <div class="token-panel">
@@ -204,6 +225,9 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
     player.scrollIntoView({block:'center',behavior:'auto'});
   });
 }
+</script>
+<script>
+document.getElementById('reveal-chapter').addEventListener('click',function(){document.getElementById('chapter-cast').open=true});
 </script>
 </body>
 </html>
