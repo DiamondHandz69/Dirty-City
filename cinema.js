@@ -6,6 +6,7 @@ const introVideo = document.querySelector('#intro-video');
 const videos = [...document.querySelectorAll('video')];
 const videoErrors = new Map();
 let radioEnabled = false;
+let radioPlayAttempt = null;
 let introTrigger;
 
 function isPlayingWithSound(video) {
@@ -13,15 +14,23 @@ function isPlayingWithSound(video) {
 }
 
 function syncRadio() {
-  const filmHasSound = videos.some(isPlayingWithSound);
-  if (radioEnabled && !filmHasSound) {
-    radio.play().catch(() => {
-      if (!radioEnabled || !radio.paused || videos.some(isPlayingWithSound)) return;
-      setRadio(false);
-    });
-  } else {
+  if (!radioEnabled || videos.some(isPlayingWithSound)) {
+    radioPlayAttempt = null;
     radio.pause();
+    return;
   }
+  if (!radio.paused || radioPlayAttempt) return;
+
+  const attempt = radio.play();
+  radioPlayAttempt = attempt;
+  attempt.then(
+    () => {
+      if (radioPlayAttempt === attempt) radioPlayAttempt = null;
+    },
+    () => {
+      if (radioPlayAttempt === attempt) setRadio(false);
+    }
+  );
 }
 
 function setRadio(enabled) {
