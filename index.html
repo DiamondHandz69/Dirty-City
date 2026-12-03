@@ -73,6 +73,22 @@
   .cast-banner .banner-country{font-size:clamp(.65rem,2.7vw,.875rem)}
 }
 </style>
+<style>
+.watch-lede{max-width:55ch;margin-bottom:0}
+.watch-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 20px}
+.watch-menu a{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:78px;padding:12px 14px;border:1px solid var(--edge);border-top:2px solid var(--red);background:linear-gradient(135deg,#29151e,var(--panel));text-decoration:none;overflow-wrap:anywhere}
+.watch-menu a:hover,.watch-menu a:focus-visible{border-color:#ff9c9f;background:#382029}
+.watch-menu small{color:#ff9c9f;font-size:.7rem;font-weight:850;letter-spacing:.075em}
+.watch-menu strong{font-size:.95rem;line-height:1.2}
+#watch .feature+.feature{margin-top:18px}
+#watch .feature video{object-fit:contain}
+#opening,#scene-library{scroll-margin-top:88px}
+.cinema-play{border:0;font:inherit;font-weight:850;margin-top:8px}
+.watch-note{font-size:.8rem;margin-top:10px}
+.scene-heading{margin-top:26px}
+.scene-heading .eyebrow{margin-bottom:6px}
+@media(max-width:760px){.watch-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.cinema-play{width:100%;justify-content:center}.scene-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -103,10 +119,16 @@
 <a href="#outlaw" class="billboard-outlaw"><img src="assets/crew/realistic/outlaw.webp" width="512" height="512" alt=""><span>Outlaw<small class="banner-country">USA</small></span></a>
 </div>
 <section class="wrap section" id="watch" aria-labelledby="watch-title">
-<div class="section-head"><h2 id="watch-title">Watch the heist</h2></div>
-<article class="feature" id="dc-film-feature"><video controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.jpg" aria-label="The Christmas Heist continuous cut" ></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3>The continuous cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p></div></article>
-<article class="feature" id="cast-reel"><video controls playsinline preload="none" src="assets/movie/dirty-city-cast-reel.mp4" poster="assets/movie/cast-reel-poster.jpg" aria-label="Dirty City cast reel"></video><div class="feature-copy"><h3>Meet the crew in 81 seconds</h3><p>Watch all nine character intros in one video.</p></div></article>
-<div class="scene-grid"><article id="the-convoy-final"><video controls playsinline preload="metadata" src="assets/movie/the-convoy-final.mp4#t=0.1" aria-label="The Convoy" ></video><h3>The Convoy</h3></article><article id="the-escape-final"><video controls playsinline preload="metadata" src="assets/movie/the-escape-final.mp4#t=0.1" aria-label="The Escape" ></video><h3>The Escape</h3></article><article id="the-boss-final"><video controls playsinline preload="none" src="assets/movie/the-boss-final.mp4" poster="assets/crew/realistic/dirty.webp" aria-label="The Boss" ></video><h3>The Boss</h3></article></div>
+<div class="section-head"><p class="eyebrow">DIRTY CITY CINEMA · SEASON ONE</p><h2 id="watch-title">Watch the heist</h2><p class="watch-lede">Enter the city, meet the crew, and follow the story. All available films play here.</p></div>
+<nav class="watch-menu" aria-label="Film library">
+<a href="#opening"><small>01 · TRAILER</small><strong>The Christmas Heist</strong></a>
+<a href="#dc-film-feature"><small>02 · EPISODE PREVIEW</small><strong>The continuous cut</strong></a>
+<a href="#cast-reel"><small>03 · CAST REEL</small><strong>Meet all nine</strong></a>
+<a href="#scene-library"><small>04 · SCENES</small><strong>Explore the footage</strong></a>
+</nav>
+<article class="feature" id="dc-film-feature"><video controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.jpg" aria-label="The Christmas Heist continuous cut" ></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3>The continuous cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature">▶ Play Episode 1 preview</button><p class="watch-note">Preview cut · Full 15-minute episode in production</p></div></article>
+<article class="feature" id="cast-reel"><video controls playsinline preload="none" src="assets/movie/dirty-city-cast-reel.mp4" poster="assets/movie/cast-reel-poster.jpg" aria-label="Dirty City cast reel"></video><div class="feature-copy"><h3>Meet the crew in 81 seconds</h3><p>Watch all nine character intros in one video.</p><button type="button" class="primary cinema-play" data-cinema-play="cast-reel">▶ Play cast reel</button></div></article>
+<div class="scene-heading" id="scene-library"><p class="eyebrow">FROM THE FILM</p><h3>Scene collection</h3></div><div class="scene-grid"><article id="the-convoy-final"><video controls playsinline preload="metadata" src="assets/movie/the-convoy-final.mp4#t=0.1" aria-label="The Convoy" ></video><h3>The Convoy</h3></article><article id="the-escape-final"><video controls playsinline preload="metadata" src="assets/movie/the-escape-final.mp4#t=0.1" aria-label="The Escape" ></video><h3>The Escape</h3></article><article id="the-boss-final"><video controls playsinline preload="none" src="assets/movie/the-boss-final.mp4" poster="assets/crew/realistic/dirty.webp" aria-label="The Boss" ></video><h3>The Boss</h3></article></div>
 </section>
 <section class="wrap section" id="next-chapter" aria-labelledby="next-chapter-title">
 <div class="feature">
@@ -170,5 +192,18 @@
 <footer class="wrap footer"><span>DIRTY CITY · Original fiction</span><span>Music: “Griphop” by <a href="https://incompetech.com/">Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
 <audio id="radio" loop preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Griphop.mp3"></audio>
 <dialog id="intro-dialog" aria-labelledby="intro-title"><div class="dialog-head"><h2 id="intro-title"></h2><form method="dialog"><button aria-label="Close intro" autofocus>Close</button></form></div><video id="intro-video" controls playsinline preload="none" aria-label="Character intro"></video></dialog>
+<script>
+for (const control of document.querySelectorAll('[data-cinema-play]')) {
+  control.addEventListener('click', function () {
+    const player = document.getElementById(control.dataset.cinemaPlay)?.querySelector('video');
+    if (!player) return;
+    if (player.ended) player.currentTime = 0;
+    player.muted = false;
+    player.play().catch(function () {});
+    player.focus({preventScroll:true});
+    player.scrollIntoView({block:'center',behavior:'auto'});
+  });
+}
+</script>
 </body>
 </html>
