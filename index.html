@@ -107,6 +107,9 @@
 .signal-dot::before{content:"";display:inline-block;width:7px;height:7px;background:#fa4c59;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #fa4c59}
 .transmission-center{display:grid;gap:10px;font-size:.8rem;letter-spacing:.12em}
 .transmission-center strong{font-family:Impact,"Arial Black",system-ui,sans-serif;font-size:clamp(54px,8vw,106px);line-height:.78;letter-spacing:-.045em;color:#ffded1;text-shadow:3px 3px #a52f40}
+@media(max-height:560px){
+  #intro-video{max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px)}
+}
 .chapter-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
 .chapter-actions a:not(.primary){display:inline-flex;min-height:44px;align-items:center;font-weight:750}
 .chapter-note{font-size:.8rem}
