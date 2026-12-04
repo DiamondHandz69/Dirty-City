@@ -187,7 +187,7 @@
 <li><button type="button" class="intro-link" data-episode-start="25.021" aria-controls="episode-one-video">Dirty and La Jefa's radio exchange</button></li>
 </ul>
 </details>
-<a class="intro-link" href="#next-chapter">Read the Chapter Two preview</a><button type="button" class="intro-link" data-share-url="#dc-film-feature" data-share-title="The Christmas Heist — Episode 1 preview | Dirty City" data-share-status="episode-share-status">Share Episode 1 preview</button><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4" download="Dirty-City-Episode-1-Preview.mp4">Download Episode 1 preview (MP4)</a><p id="episode-share-status" role="status" class="watch-note"></p></div></article>
+<a class="intro-link" href="#next-chapter">Read the Chapter Two preview</a><p id="episode-next-watch" class="watch-note" hidden><a class="intro-link" href="#chapter-two-cold-open">Watch the Chapter Two cold open</a></p><button type="button" class="intro-link" data-share-url="#dc-film-feature" data-share-title="The Christmas Heist — Episode 1 preview | Dirty City" data-share-status="episode-share-status">Share Episode 1 preview</button><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4" download="Dirty-City-Episode-1-Preview.mp4">Download Episode 1 preview (MP4)</a><p id="episode-share-status" role="status" class="watch-note"></p></div></article>
 <article class="feature" id="cast-reel"><video controls playsinline preload="none" src="assets/movie/dirty-city-cast-reel.mp4" poster="assets/movie/cast-reel-poster.webp" aria-label="Dirty City cast reel"></video><div class="feature-copy"><h3>Meet the crew in 81 seconds</h3><p>Watch all nine character intros in one video.</p><button type="button" class="primary cinema-play" data-cinema-play="cast-reel">▶ Play cast reel</button></div></article>
 <div class="scene-heading" id="scene-library"><p class="eyebrow">FROM THE FILM</p><h3>Scene collection</h3><p class="scene-library-note">Three scenes from the Dirty City universe. Choose a scene to watch with sound, right here.</p></div>
 <div class="scene-grid"><article id="the-convoy-final" class="scene-card"><video controls playsinline preload="none" poster="assets/movie/the-convoy-final-poster.webp" src="assets/movie/the-convoy-final.mp4#t=0.1" aria-label="The Convoy"></video><div class="scene-card-copy"><p class="eyebrow">SCENE 01</p><h3>The Convoy</h3><p>The shipment sets the night in motion.</p><button type="button" class="primary cinema-play" data-cinema-play="the-convoy-final">▶ Play The Convoy</button></div></article>
@@ -295,6 +295,11 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
 }
 
 const episodePlayer = document.getElementById('episode-one-video');
+const episodeNextWatch = document.getElementById('episode-next-watch');
+
+episodePlayer.addEventListener('ended', () => {
+  episodeNextWatch.hidden = false;
+});
 
 for (const cue of document.querySelectorAll('#dc-film-feature [data-episode-start]')) {
   cue.addEventListener('click', function (event) {
