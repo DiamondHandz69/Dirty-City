@@ -54,10 +54,13 @@ for (const video of videos) {
     video.addEventListener(event, syncRadio);
   }
 
-  video.addEventListener('loadstart', () => {
+  function clearVideoError() {
     videoErrors.get(video)?.remove();
     videoErrors.delete(video);
-  });
+  }
+
+  video.addEventListener('loadstart', clearVideoError);
+  video.addEventListener('emptied', clearVideoError);
 
   video.addEventListener('error', () => {
     if (!video.getAttribute('src') || videoErrors.has(video)) return;
@@ -67,8 +70,12 @@ for (const video of videos) {
     const link = document.createElement('a');
     link.href = video.src;
     link.textContent = 'Open the MP4 directly';
+    const label = video.getAttribute('aria-label');
+    if (label) link.setAttribute('aria-label', 'Open the MP4 directly: ' + label);
     message.append('Video could not load. ', link);
-    video.after(message);
+    const copy = video.nextElementSibling;
+    if (copy?.matches('.feature-copy, .scene-card-copy')) copy.append(message);
+    else video.after(message);
     videoErrors.set(video, message);
     syncRadio();
   });
