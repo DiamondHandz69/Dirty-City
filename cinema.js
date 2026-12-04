@@ -28,19 +28,26 @@ function syncRadio() {
       if (radioPlayAttempt === attempt) radioPlayAttempt = null;
     },
     () => {
-      if (radioPlayAttempt === attempt) setRadio(false);
+      if (radioPlayAttempt === attempt) setRadio(false, 'Retry radio');
     }
   );
 }
 
-function setRadio(enabled) {
+function setRadio(enabled, label = enabled ? 'Radio on' : 'Radio off') {
   radioEnabled = enabled;
   radioButton.setAttribute('aria-pressed', String(enabled));
-  radioButton.textContent = enabled ? 'Radio on' : 'Radio off';
+  radioButton.textContent = label;
   syncRadio();
 }
 
-radioButton.addEventListener('click', () => setRadio(!radioEnabled));
+radioButton.addEventListener('click', () => {
+  if (!radioEnabled && radio.error) radio.load();
+  setRadio(!radioEnabled);
+});
+
+radio.addEventListener('error', () => {
+  if (radioEnabled) setRadio(false, 'Retry radio');
+});
 
 for (const video of videos) {
   video.addEventListener('play', () => {
