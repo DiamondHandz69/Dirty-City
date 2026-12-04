@@ -132,7 +132,7 @@ for (const button of document.querySelectorAll('[data-share-url]')) {
     const status = document.getElementById(button.dataset.shareStatus);
     try {
       if (navigator.share) {
-        const title = url.hash ? '$DIRTY launch | Dirty City' : 'DIRTY CITY';
+        const title = button.dataset.shareTitle || (url.hash === '#launch' ? '$DIRTY launch | Dirty City' : 'DIRTY CITY');
         await navigator.share({title, url: url.href});
         return;
       }
