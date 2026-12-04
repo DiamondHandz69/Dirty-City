@@ -121,9 +121,29 @@ introDialog.addEventListener('close', () => {
   introTrigger?.focus({preventScroll: true});
 });
 
-if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+function canAutoplayTrailer() {
+  return !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    && !navigator.connection?.saveData;
+}
+
+function autoplayTrailer() {
+  if (!canAutoplayTrailer() || opening.currentTime > 0 || videos.some(video => !video.paused)) return;
   opening.muted = true;
   opening.play().catch(() => {});
+}
+
+if (canAutoplayTrailer()) {
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.25) return;
+      observer.disconnect();
+      autoplayTrailer();
+    }, {threshold: 0.25});
+    opening.addEventListener('play', () => observer.disconnect(), {once: true});
+    observer.observe(opening);
+  } else {
+    autoplayTrailer();
+  }
 }
 
 const teaserSound = document.querySelector('#teaser-sound');
