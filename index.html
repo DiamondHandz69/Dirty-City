@@ -264,7 +264,7 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
     player.addEventListener(event, updateLabel);
   }
 
-  control.addEventListener('click', function () {
+  control.addEventListener('click', function (event) {
     if (!player.paused && !player.ended) {
       player.pause();
       return;
@@ -272,8 +272,10 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
     if (player.ended) player.currentTime = initialTime;
     player.muted = false;
     player.play().catch(updateLabel);
-    player.focus({preventScroll:true});
-    player.scrollIntoView({block:'center',behavior:'auto'});
+    if (event.detail > 0) {
+      player.focus({preventScroll: true});
+      player.scrollIntoView({block: 'center', behavior: 'auto'});
+    }
   });
 }
 </script>
