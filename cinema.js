@@ -3,11 +3,15 @@ const radio = document.querySelector('#radio');
 const radioButton = document.querySelector('#radio-button');
 const introDialog = document.querySelector('#intro-dialog');
 const introVideo = document.querySelector('#intro-video');
+const introTitle = document.querySelector('#intro-title');
+const introNext = document.querySelector('#intro-next');
+const crewIntros = [...document.querySelectorAll('.crew-grid .intro-link[data-intro]')];
 const videos = [...document.querySelectorAll('video')];
 const videoErrors = new Map();
 let radioEnabled = false;
 let radioPlayAttempt = null;
 let introTrigger;
+let introIndex = -1;
 
 function isPlayingWithSound(video) {
   return !video.paused && !video.ended && !video.muted && video.volume > 0;
@@ -88,17 +92,27 @@ for (const video of videos) {
   });
 }
 
+function playIntro(button) {
+  introIndex = crewIntros.findIndex(intro => intro.dataset.intro === button.dataset.intro);
+  introTitle.textContent = button.dataset.name;
+  introVideo.setAttribute('aria-label', button.dataset.name + ' intro');
+  introVideo.poster = button.dataset.poster;
+  introVideo.src = 'assets/movie/' + button.dataset.intro + '.mp4';
+  if (!introDialog.open) introDialog.showModal();
+  introVideo.play().catch(() => {});
+}
+
 for (const button of document.querySelectorAll('[data-intro]')) {
   button.addEventListener('click', () => {
     introTrigger = button;
-    document.querySelector('#intro-title').textContent = button.dataset.name;
-    introVideo.setAttribute('aria-label', button.dataset.name + ' intro');
-    introVideo.poster = button.dataset.poster;
-    introVideo.src = 'assets/movie/' + button.dataset.intro + '.mp4';
-    introDialog.showModal();
-    introVideo.play().catch(() => {});
+    playIntro(button);
   });
 }
+
+introNext.addEventListener('click', () => {
+  const next = crewIntros[(introIndex + 1) % crewIntros.length];
+  if (next) playIntro(next);
+});
 
 introDialog.addEventListener('close', () => {
   introVideo.pause();

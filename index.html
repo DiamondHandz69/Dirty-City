@@ -14,8 +14,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>DIRTY CITY | The Christmas Heist</title>
 <link rel="stylesheet" href="cinema.css?v=heist-embers">
-<script src="cinema.js?v=radio-retry" defer></script>
+<script src="cinema.js?v=next-intro" defer></script>
 <style>
+.intro-actions{display:flex;gap:6px;flex:none}
+.intro-actions button{min-height:44px}
 #teaser-sound{margin-top:8px;padding:7px 12px;background:var(--panel);border:1px solid #785058;font-weight:700}
 .token-emblems{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
 .token-emblem{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;background:var(--panel);border:1px solid var(--edge);border-radius:5px;color:var(--ink);font-size:.875rem;font-weight:750}
@@ -245,7 +247,7 @@
 </main>
 <footer class="wrap footer"><span>DIRTY CITY · Original fiction</span><span>Music: “Griphop” by <a href="https://incompetech.com/">Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
 <audio id="radio" loop preload="none" src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Griphop.mp3"></audio>
-<dialog id="intro-dialog" aria-labelledby="intro-title"><div class="dialog-head"><h2 id="intro-title"></h2><form method="dialog"><button aria-label="Close intro" autofocus>Close</button></form></div><video id="intro-video" controls playsinline preload="none" aria-label="Character intro"></video></dialog>
+<dialog id="intro-dialog" aria-labelledby="intro-title"><div class="dialog-head"><h2 id="intro-title" aria-live="polite"></h2><form method="dialog" class="intro-actions"><button id="intro-next" type="button">Next intro</button><button aria-label="Close intro" autofocus>Close</button></form></div><video id="intro-video" controls playsinline preload="none" aria-label="Character intro"></video></dialog>
 <script>
 for (const control of document.querySelectorAll('[data-cinema-play]')) {
   const player = document.getElementById(control.dataset.cinemaPlay)?.querySelector('video');
