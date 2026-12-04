@@ -5,6 +5,8 @@ const introDialog = document.querySelector('#intro-dialog');
 const introVideo = document.querySelector('#intro-video');
 const introTitle = document.querySelector('#intro-title');
 const introNext = document.querySelector('#intro-next');
+const introShare = document.querySelector('#intro-share');
+const introShareStatus = document.querySelector('#intro-share-status');
 const crewIntros = [...document.querySelectorAll('.crew-grid .intro-link[data-intro]')];
 const videos = [...document.querySelectorAll('video')];
 const videoErrors = new Map();
@@ -95,6 +97,11 @@ for (const video of videos) {
 function playIntro(button) {
   introIndex = crewIntros.findIndex(intro => intro.dataset.intro === button.dataset.intro);
   introTitle.textContent = button.dataset.name;
+  const castCard = crewIntros[introIndex]?.closest('.cast-card');
+  introShare.disabled = !castCard;
+  introShare.dataset.shareUrl = castCard?.id ?? '';
+  introShare.dataset.shareTitle = button.dataset.name + ' | Dirty City';
+  introShareStatus.textContent = '';
   introVideo.setAttribute('aria-label', button.dataset.name + ' intro');
   introVideo.poster = button.dataset.poster;
   introVideo.src = 'assets/movie/' + button.dataset.intro + '.mp4';
@@ -176,7 +183,8 @@ if (teaserSound) {
 for (const button of document.querySelectorAll('[data-share-url]')) {
   button.addEventListener('click', async () => {
     const url = new URL('./', location.href);
-    url.hash = button.dataset.shareUrl;
+    const shareTarget = button.dataset.shareUrl;
+    url.hash = shareTarget;
     const status = document.getElementById(button.dataset.shareStatus);
     try {
       if (navigator.share) {
@@ -185,9 +193,11 @@ for (const button of document.querySelectorAll('[data-share-url]')) {
         return;
       }
       await navigator.clipboard.writeText(url.href);
-      status.textContent = 'Link copied.';
+      if (button.dataset.shareUrl === shareTarget) status.textContent = 'Link copied.';
     } catch (error) {
-      if (error.name !== 'AbortError') status.textContent = url.href;
+      if (error.name !== 'AbortError' && button.dataset.shareUrl === shareTarget) {
+        status.textContent = url.href;
+      }
     }
   });
 }
