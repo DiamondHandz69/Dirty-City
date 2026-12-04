@@ -16,6 +16,9 @@
 <link rel="stylesheet" href="cinema.css?v=heist-embers">
 <script src="cinema.js?v=next-intro" defer></script>
 <style>
+.episode-scenes{margin:12px 0}
+.episode-scenes ul{margin:8px 0 0;padding-inline-start:24px}
+.episode-scenes button{min-height:44px;text-align:start}
 .intro-actions{display:flex;gap:6px;flex:none}
 .intro-actions button{min-height:44px}
 #teaser-sound{margin-top:8px;padding:7px 12px;background:var(--panel);border:1px solid #785058;font-weight:700}
@@ -174,7 +177,17 @@
 <a href="#cast-reel"><small>03 · CAST REEL</small><strong>Meet all nine</strong></a>
 <a href="#scene-library"><small>04 · SCENES</small><strong>Explore the footage</strong></a>
 </nav>
-<article class="feature" id="dc-film-feature"><video id="episode-one-video" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.jpg" aria-label="The Christmas Heist continuous cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3>The continuous cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature">▶ Play Episode 1 preview</button><p class="watch-note">Preview cut · Full 15-minute episode in production</p><button type="button" class="intro-link" id="episode-radio-cue" aria-controls="episode-one-video">Play the radio exchange</button><a class="intro-link" href="#next-chapter">Read the Chapter Two preview</a><button type="button" class="intro-link" data-share-url="#dc-film-feature" data-share-title="The Christmas Heist — Episode 1 preview | Dirty City" data-share-status="episode-share-status">Share Episode 1 preview</button><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4" download="Dirty-City-Episode-1-Preview.mp4">Download Episode 1 preview (MP4)</a><p id="episode-share-status" role="status" class="watch-note"></p></div></article>
+<article class="feature" id="dc-film-feature"><video id="episode-one-video" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.jpg" aria-label="The Christmas Heist continuous cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3>The continuous cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature">▶ Play Episode 1 preview</button><p class="watch-note">Preview cut · Full 15-minute episode in production</p><button type="button" class="intro-link" id="episode-radio-cue" data-episode-start="24.8" aria-controls="episode-one-video">Play the radio exchange</button>
+<details class="episode-scenes">
+<summary>Jump to an Episode 1 scene</summary>
+<ul>
+<li><button type="button" class="intro-link" data-episode-start="0" aria-controls="episode-one-video">Dirty arrives</button></li>
+<li><button type="button" class="intro-link" data-episode-start="7.521" aria-controls="episode-one-video">The convoy</button></li>
+<li><button type="button" class="intro-link" data-episode-start="17.688" aria-controls="episode-one-video">The escape</button></li>
+<li><button type="button" class="intro-link" data-episode-start="25.021" aria-controls="episode-one-video">Dirty and La Jefa's radio exchange</button></li>
+</ul>
+</details>
+<a class="intro-link" href="#next-chapter">Read the Chapter Two preview</a><button type="button" class="intro-link" data-share-url="#dc-film-feature" data-share-title="The Christmas Heist — Episode 1 preview | Dirty City" data-share-status="episode-share-status">Share Episode 1 preview</button><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4" download="Dirty-City-Episode-1-Preview.mp4">Download Episode 1 preview (MP4)</a><p id="episode-share-status" role="status" class="watch-note"></p></div></article>
 <article class="feature" id="cast-reel"><video controls playsinline preload="none" src="assets/movie/dirty-city-cast-reel.mp4" poster="assets/movie/cast-reel-poster.jpg" aria-label="Dirty City cast reel"></video><div class="feature-copy"><h3>Meet the crew in 81 seconds</h3><p>Watch all nine character intros in one video.</p><button type="button" class="primary cinema-play" data-cinema-play="cast-reel">▶ Play cast reel</button></div></article>
 <div class="scene-heading" id="scene-library"><p class="eyebrow">FROM THE FILM</p><h3>Scene collection</h3><p class="scene-library-note">Three scenes from the Dirty City universe. Choose a scene to watch with sound, right here.</p></div>
 <div class="scene-grid"><article id="the-convoy-final" class="scene-card"><video controls playsinline preload="none" poster="assets/movie/the-convoy-final-poster.webp" src="assets/movie/the-convoy-final.mp4#t=0.1" aria-label="The Convoy"></video><div class="scene-card-copy"><p class="eyebrow">SCENE 01</p><h3>The Convoy</h3><p>The shipment sets the night in motion.</p><button type="button" class="primary cinema-play" data-cinema-play="the-convoy-final">▶ Play The Convoy</button></div></article>
@@ -281,19 +294,19 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
   });
 }
 
-const episodeRadioCue = document.getElementById('episode-radio-cue');
 const episodePlayer = document.getElementById('episode-one-video');
 
-episodeRadioCue.addEventListener('click', function (event) {
-  // Leave a short lead-in before Dirty steps into the shot.
-  episodePlayer.currentTime = 24.8;
-  episodePlayer.muted = false;
-  episodePlayer.play().catch(() => {});
-  if (event.detail > 0) {
-    episodePlayer.focus({preventScroll: true});
-    episodePlayer.scrollIntoView({block: 'center', behavior: 'auto'});
-  }
-});
+for (const cue of document.querySelectorAll('#dc-film-feature [data-episode-start]')) {
+  cue.addEventListener('click', function (event) {
+    episodePlayer.currentTime = Number(cue.dataset.episodeStart);
+    episodePlayer.muted = false;
+    episodePlayer.play().catch(() => {});
+    if (event.detail > 0) {
+      episodePlayer.focus({preventScroll: true});
+      episodePlayer.scrollIntoView({block: 'center', behavior: 'auto'});
+    }
+  });
+}
 </script>
 <script>
 const chapterCast = document.getElementById('chapter-cast');
