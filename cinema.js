@@ -4,6 +4,7 @@ const radioButton = document.querySelector('#radio-button');
 const introDialog = document.querySelector('#intro-dialog');
 const introVideo = document.querySelector('#intro-video');
 const introTitle = document.querySelector('#intro-title');
+const introPrev = document.querySelector('#intro-prev');
 const introNext = document.querySelector('#intro-next');
 const introShare = document.querySelector('#intro-share');
 const introShareStatus = document.querySelector('#intro-share-status');
@@ -116,10 +117,13 @@ for (const button of document.querySelectorAll('[data-intro]')) {
   });
 }
 
-introNext.addEventListener('click', () => {
-  const next = crewIntros[(introIndex + 1) % crewIntros.length];
-  if (next) playIntro(next);
-});
+for (const [control, step] of [[introPrev, -1], [introNext, 1]]) {
+  control.addEventListener('click', () => {
+    const index = (introIndex + step + crewIntros.length) % crewIntros.length;
+    const intro = crewIntros[index];
+    if (intro) playIntro(intro);
+  });
+}
 
 introDialog.addEventListener('close', () => {
   introVideo.pause();
