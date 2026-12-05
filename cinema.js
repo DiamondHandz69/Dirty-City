@@ -9,6 +9,7 @@ const introNext = document.querySelector('#intro-next');
 const introShare = document.querySelector('#intro-share');
 const introShareStatus = document.querySelector('#intro-share-status');
 const crewIntros = [...document.querySelectorAll('.crew-grid .intro-link[data-intro]')];
+const introNavigation = [[introPrev, -1, 'Previous intro'], [introNext, 1, 'Next intro']];
 const videos = [...document.querySelectorAll('video')];
 const videoErrors = new Map();
 let radioEnabled = false;
@@ -115,9 +116,17 @@ for (const video of videos) {
   });
 }
 
+function adjacentIntro(step) {
+  return crewIntros[(introIndex + step + crewIntros.length) % crewIntros.length];
+}
+
 function playIntro(button) {
   introIndex = crewIntros.findIndex(intro => intro.dataset.intro === button.dataset.intro);
   introTitle.textContent = button.dataset.name;
+  for (const [control, step, label] of introNavigation) {
+    const name = adjacentIntro(step)?.dataset.name;
+    control.setAttribute('aria-label', name ? label + ': ' + name : label);
+  }
   const castCard = crewIntros[introIndex]?.closest('.cast-card');
   introShare.disabled = !castCard;
   introShare.dataset.shareUrl = castCard?.id ?? '';
@@ -142,10 +151,9 @@ for (const trigger of document.querySelectorAll('[data-intro]')) {
   });
 }
 
-for (const [control, step] of [[introPrev, -1], [introNext, 1]]) {
+for (const [control, step] of introNavigation) {
   control.addEventListener('click', () => {
-    const index = (introIndex + step + crewIntros.length) % crewIntros.length;
-    const intro = crewIntros[index];
+    const intro = adjacentIntro(step);
     if (intro) playIntro(intro);
   });
 }
