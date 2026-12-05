@@ -86,12 +86,27 @@ for (const video of videos) {
     const message = document.createElement('p');
     message.className = 'media-error';
     message.setAttribute('role', 'status');
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'intro-link';
+    retry.textContent = 'Retry playback';
+    retry.addEventListener('click', () => {
+      const position = video.currentTime;
+      video.focus({preventScroll: true});
+      video.load();
+      if (position > 0) video.currentTime = position;
+      video.play().catch(() => {});
+    });
+
     const link = document.createElement('a');
     link.href = video.src;
     link.textContent = 'Open the MP4 directly';
     const label = video.getAttribute('aria-label');
-    if (label) link.setAttribute('aria-label', 'Open the MP4 directly: ' + label);
-    message.append('Video could not load. ', link);
+    if (label) {
+      retry.setAttribute('aria-label', 'Retry playback: ' + label);
+      link.setAttribute('aria-label', 'Open the MP4 directly: ' + label);
+    }
+    message.append('Video could not load. ', retry, ' ', link);
     const copy = video.nextElementSibling;
     if (copy?.matches('.feature-copy, .scene-card-copy')) copy.append(message);
     else video.after(message);
