@@ -61,7 +61,7 @@
 <style>
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
 .hero-actions > a{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
-#dc-film-feature,#cast-reel,#launch,#episode-radio-cue{scroll-margin-top:80px}
+#dc-film-feature,#cast-reel,#launch,#episode-radio-cue,#chapter-two-cold-open{scroll-margin-top:80px}
 .token-panel{padding:clamp(20px,4vw,38px);background:var(--panel);border:1px solid var(--edge);border-top:2px solid var(--red)}
 .token-panel .token-emblems{margin-top:0}
 .token-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin:20px 0 0}
@@ -92,7 +92,7 @@
 </style>
 <style>
 .watch-lede{max-width:55ch;margin-bottom:0}
-.watch-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 20px}
+.watch-menu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 20px}
 .watch-menu a{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:78px;padding:12px 14px;border:1px solid var(--edge);border-top:2px solid var(--red);background:linear-gradient(135deg,#29151e,var(--panel));text-decoration:none;overflow-wrap:anywhere}
 .watch-menu a:hover,.watch-menu a:focus-visible{border-color:#ff9c9f;background:#382029}
 .watch-menu small{color:#ff9c9f;font-size:.7rem;font-weight:850;letter-spacing:.075em}
@@ -188,6 +188,7 @@
 <a href="#dc-film-feature"><small>02 · EPISODE PREVIEW</small><strong>The continuous cut</strong></a>
 <a href="#cast-reel"><small>03 · CAST REEL</small><strong>Meet all nine</strong></a>
 <a href="#scene-library"><small>04 · SCENES</small><strong>Explore the footage</strong></a>
+<a href="#chapter-two-cold-open"><small>05 · CHAPTER TWO</small><strong>Two Cases</strong></a>
 </nav>
 <article class="feature" id="dc-film-feature"><video id="episode-one-video" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist continuous cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3>The continuous cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature">▶ Play Episode 1 preview</button><span id="episode-buffer-status" class="watch-note" role="status"></span><p class="watch-note">Preview cut · Full 15-minute episode in production</p><button type="button" class="intro-link" id="episode-radio-cue" data-episode-start="24.8" aria-controls="episode-one-video">Play the radio exchange</button>
 <details class="episode-scenes">
@@ -219,7 +220,10 @@
 </div>
 <article class="feature" id="chapter-two-cold-open">
 <video controls playsinline preload="none" poster="assets/movie/chapter-two-cold-open-poster.webp" src="assets/movie/dirty-city-episode-2-cold-open.mp4" aria-label="The Missing Cargo cold open"></video>
-<div class="feature-copy"><p class="eyebrow">Chapter Two footage · 8 seconds</p><h3>Two Cases</h3><p>After the harbor blackout, two identical cases turn up in an empty waterfront diner.</p><button type="button" class="primary cinema-play" data-cinema-play="chapter-two-cold-open">▶ Play cold open</button></div>
+<div class="feature-copy"><p class="eyebrow">Chapter Two footage · 8 seconds</p><h3>Two Cases</h3><p>After the harbor blackout, two identical cases turn up in an empty waterfront diner.</p><button type="button" class="primary cinema-play" data-cinema-play="chapter-two-cold-open">▶ Play cold open</button>
+<button type="button" class="intro-link" data-share-url="#chapter-two-cold-open" data-share-title="Two Cases — Chapter Two cold open | Dirty City" data-share-status="cold-open-share-status">Share cold open</button>
+<a class="intro-link" href="assets/movie/dirty-city-episode-2-cold-open.mp4" download="Dirty-City-Two-Cases.mp4">Download cold open (MP4)</a>
+<p id="cold-open-share-status" role="status" class="watch-note"></p></div>
 </article>
 <details class="chapter-cast" id="chapter-cast">
 <summary>Reveal the nine new characters <span class="chapter-count">09 FILES</span></summary>
