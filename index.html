@@ -359,7 +359,9 @@ function openLinkedChapterCast() {
   } else if (target?.matches('.chapter-cast-grid li') && chapterCast.contains(target)) {
     chapterCast.open = true;
     requestAnimationFrame(() => {
-      if (location.hash === '#' + target.id) target.scrollIntoView({block: 'start'});
+      if (location.hash !== '#' + target.id) return;
+      target.querySelector('h3 a')?.focus({preventScroll: true});
+      target.scrollIntoView({block: 'start'});
     });
   }
 }
