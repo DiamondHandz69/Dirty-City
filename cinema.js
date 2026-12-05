@@ -21,7 +21,12 @@ function isPlayingWithSound(video) {
 }
 
 function syncRadio() {
-  if (!radioEnabled || videos.some(isPlayingWithSound)) {
+  const filmHasSound = radioEnabled && videos.some(isPlayingWithSound);
+  if (radioEnabled) {
+    const label = filmHasSound ? 'Radio paused' : 'Radio on';
+    if (radioButton.textContent !== label) radioButton.textContent = label;
+  }
+  if (!radioEnabled || filmHasSound) {
     radioPlayAttempt = null;
     radio.pause();
     return;
