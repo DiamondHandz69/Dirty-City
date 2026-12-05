@@ -16,3 +16,12 @@ The standalone `the-convoy-final.mp4` and `the-escape-final.mp4` also show the m
 - Start with the three opening ranges. Keep La Jefa's original dialogue, timing, voice and audio track. Preserve the Dirty-to-La-Jefa cut at 00:32.938 and the radio shortcut's 00:24.800 lead-in.
 - Leave the clue, Connect's manifest and Dread's blackout in the private Radio-to-Blackout continuity review until their production footage is ready. The freight-tag insert is a placeholder for La Jefa spotting the clue.
 - Verify faces, wardrobe, geography and sound against the current episode. Compare the radio section's decoded frames and audio packet hashes. Check the episode player, download and chapter starts against the finished cut before release.
+
+Run the radio audio check against the approved cut before releasing a continuation.
+The check compares the first audio track, including packet contents and timestamps
+from the 00:24.800 lead-in through the end of the approved cut. It requires Python
+and `ffprobe`.
+
+```sh
+python scripts/check-episode-radio.py assets/movie/dirty-city-episode-1-radio-cut.mp4 candidate.mp4
+```
