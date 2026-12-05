@@ -2,8 +2,10 @@
 """Check the homepage's media paths and playback targets at a Git revision."""
 import argparse
 from collections import Counter
+from decimal import Decimal
 from html.parser import HTMLParser
 import posixpath
+import re
 import subprocess
 from urllib.parse import unquote, urlsplit
 
@@ -14,18 +16,34 @@ class Homepage(HTMLParser):
         self.tags = []
         self.crew_intros = []
         self.in_cast_card = False
+        self.details = []
+        self.episode_scene_starts = []
+        self.in_episode_video = False
+        self.episode_chapter_tracks = []
         self.feed(html)
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append((tag, attrs))
+        if tag == "video":
+            self.in_episode_video = attrs.get("id") == "episode-one-video"
+        if self.in_episode_video and tag == "track" and attrs.get("kind") == "chapters":
+            self.episode_chapter_tracks.append(attrs.get("src") or "")
+        if tag == "details":
+            self.details.append("episode-scenes" in (attrs.get("class") or "").split())
+        if "data-episode-start" in attrs and any(self.details):
+            self.episode_scene_starts.append(attrs["data-episode-start"])
         if tag == "article":
             self.in_cast_card = "cast-card" in (attrs.get("class") or "").split()
         if self.in_cast_card and tag in ("a", "button") and "intro-link" in (attrs.get("class") or "").split():
             self.crew_intros.append(attrs.get("data-intro"))
 
     def handle_endtag(self, tag):
+        if tag == "video":
+            self.in_episode_video = False
+        if tag == "details" and self.details:
+            self.details.pop()
         if tag == "article":
             self.in_cast_card = False
 
@@ -41,6 +59,21 @@ def local_path(url):
     if parts.scheme and parts.scheme not in ("http", "https"):
         return None
     return posixpath.normpath(unquote(parts.path).lstrip("/"))
+
+
+def check_episode_chapters(scene_starts, vtt):
+    cue_starts = []
+    # Native chapter timestamps may include hours or start at minutes.
+    pattern = r"^(?:(\d{2,}):)?([0-5]\d):([0-5]\d\.\d{3})[ \t]+-->[ \t]+"
+    for hours, minutes, seconds in re.findall(pattern, vtt, re.MULTILINE):
+        cue_starts.append(int(hours or 0) * 3600 + int(minutes) * 60 + Decimal(seconds))
+
+    if not scene_starts or any(not re.fullmatch(r"\d+(?:\.\d+)?", start or "") for start in scene_starts):
+        return ["Episode 1 scene menu needs valid start times"]
+    if [Decimal(start) for start in scene_starts] != cue_starts:
+        native = ", ".join(map(str, cue_starts)) or "none"
+        return [f"Episode 1 scene menu starts ({', '.join(scene_starts)}) differ from its chapter track ({native})"]
+    return []
 
 
 def check(homepage, tracked):
@@ -88,10 +121,16 @@ def main():
     homepage = Homepage(git("show", f"{commit}:index.html"))
     tracked = set(git("ls-tree", "-r", "--name-only", "-z", commit).split("\0"))
     errors, count = check(homepage, tracked)
+    chapter_paths = [local_path(src) for src in homepage.episode_chapter_tracks]
+    if len(chapter_paths) != 1 or chapter_paths[0] not in tracked:
+        errors.append("Expected one tracked Episode 1 chapter file")
+    else:
+        vtt = git("show", f"{commit}:{chapter_paths[0]}")
+        errors.extend(check_episode_chapters(homepage.episode_scene_starts, vtt))
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"Verified {count} tracked media paths, nine crew intros, and homepage control targets.")
+    print(f"Verified {count} tracked media paths, nine crew intros, homepage control targets, and Episode 1 scene times.")
     return 0
 
 
