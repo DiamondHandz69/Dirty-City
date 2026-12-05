@@ -215,12 +215,16 @@ for (const button of document.querySelectorAll('[data-share-url]')) {
     const shareTarget = button.dataset.shareUrl;
     url.hash = shareTarget;
     const status = document.getElementById(button.dataset.shareStatus);
-    try {
-      if (navigator.share) {
+    if (navigator.share) {
+      try {
         const title = button.dataset.shareTitle || (url.hash === '#launch' ? '$DIRTY launch | Dirty City' : 'DIRTY CITY');
         await navigator.share({title, url: url.href});
         return;
+      } catch (error) {
+        if (error.name === 'AbortError' || button.dataset.shareUrl !== shareTarget) return;
       }
+    }
+    try {
       await navigator.clipboard.writeText(url.href);
       if (button.dataset.shareUrl === shareTarget) status.textContent = 'Link copied.';
     } catch (error) {
