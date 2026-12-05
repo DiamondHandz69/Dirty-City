@@ -19,6 +19,7 @@
 .episode-scenes{margin:12px 0}
 .episode-scenes ul{margin:8px 0 0;padding-inline-start:24px}
 .episode-scenes button{min-height:44px;text-align:start}
+.episode-scenes button[aria-current="true"]{border-color:var(--red);box-shadow:inset 3px 0 var(--red);text-decoration:underline}
 .episode-scenes li+li{margin-top:8px}
 .episode-scenes li p{margin:0}
 .episode-scenes time{font-variant-numeric:tabular-nums}
@@ -306,6 +307,30 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
 
 const episodePlayer = document.getElementById('episode-one-video');
 const episodeNextWatch = document.getElementById('episode-next-watch');
+const episodeScenes = Array.from(document.querySelectorAll('.episode-scenes [data-episode-start]'), button => ({
+  button,
+  start: Number(button.dataset.episodeStart)
+}));
+let currentEpisodeScene;
+
+function updateEpisodeScene() {
+  let scene;
+  if (episodePlayer.readyState > 0) {
+    for (const candidate of episodeScenes) {
+      if (candidate.start > episodePlayer.currentTime) break;
+      scene = candidate.button;
+    }
+  }
+  if (scene === currentEpisodeScene) return;
+  currentEpisodeScene?.removeAttribute('aria-current');
+  scene?.setAttribute('aria-current', 'true');
+  currentEpisodeScene = scene;
+}
+
+for (const event of ['loadedmetadata', 'timeupdate', 'seeked', 'ended', 'emptied']) {
+  episodePlayer.addEventListener(event, updateEpisodeScene);
+}
+updateEpisodeScene();
 
 episodePlayer.addEventListener('ended', () => {
   episodeNextWatch.hidden = false;
