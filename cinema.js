@@ -8,6 +8,7 @@ const introPrev = document.querySelector('#intro-prev');
 const introNext = document.querySelector('#intro-next');
 const introShare = document.querySelector('#intro-share');
 const introShareStatus = document.querySelector('#intro-share-status');
+const introDownload = document.querySelector('#intro-download');
 const crewIntros = [...document.querySelectorAll('.crew-grid .intro-link[data-intro]')];
 const introNavigation = [[introPrev, -1, 'Previous intro'], [introNext, 1, 'Next intro']];
 const videos = [...document.querySelectorAll('video')];
@@ -134,7 +135,10 @@ function playIntro(button) {
   introShareStatus.textContent = '';
   introVideo.setAttribute('aria-label', button.dataset.name + ' intro');
   introVideo.poster = button.dataset.poster;
-  introVideo.src = 'assets/movie/' + button.dataset.intro + '.mp4';
+  const source = 'assets/movie/' + button.dataset.intro + '.mp4';
+  introVideo.src = source;
+  introDownload.href = source;
+  introDownload.setAttribute('aria-label', 'Download MP4: ' + button.dataset.name + ' intro');
   if (!introDialog.open) introDialog.showModal();
   introVideo.play().catch(() => {});
 }
