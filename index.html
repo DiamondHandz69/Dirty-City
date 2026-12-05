@@ -23,6 +23,7 @@
 .episode-scenes li+li{margin-top:8px}
 .episode-scenes li p{margin:0}
 .episode-scenes time{font-variant-numeric:tabular-nums}
+#episode-buffer-status{display:block;margin:0}
 .intro-actions{display:flex;gap:6px;flex:none}
 .intro-actions button{min-height:44px}
 .intro-share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
@@ -188,7 +189,7 @@
 <a href="#cast-reel"><small>03 · CAST REEL</small><strong>Meet all nine</strong></a>
 <a href="#scene-library"><small>04 · SCENES</small><strong>Explore the footage</strong></a>
 </nav>
-<article class="feature" id="dc-film-feature"><video id="episode-one-video" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist continuous cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3>The continuous cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature">▶ Play Episode 1 preview</button><p class="watch-note">Preview cut · Full 15-minute episode in production</p><button type="button" class="intro-link" id="episode-radio-cue" data-episode-start="24.8" aria-controls="episode-one-video">Play the radio exchange</button>
+<article class="feature" id="dc-film-feature"><video id="episode-one-video" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist continuous cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3>The continuous cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature">▶ Play Episode 1 preview</button><span id="episode-buffer-status" class="watch-note" role="status"></span><p class="watch-note">Preview cut · Full 15-minute episode in production</p><button type="button" class="intro-link" id="episode-radio-cue" data-episode-start="24.8" aria-controls="episode-one-video">Play the radio exchange</button>
 <details class="episode-scenes">
 <summary>Jump to an Episode 1 scene</summary>
 <ul>
@@ -307,6 +308,27 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
 
 const episodePlayer = document.getElementById('episode-one-video');
 const episodeNextWatch = document.getElementById('episode-next-watch');
+const episodeBufferStatus = document.getElementById('episode-buffer-status');
+let episodeBufferTimer;
+
+episodePlayer.addEventListener('waiting', () => {
+  if (episodePlayer.paused || episodeBufferTimer || episodeBufferStatus.textContent) return;
+  episodeBufferTimer = setTimeout(() => {
+    episodeBufferTimer = undefined;
+    if (!episodePlayer.paused && episodePlayer.readyState < episodePlayer.HAVE_FUTURE_DATA) {
+      episodeBufferStatus.textContent = 'Buffering Episode 1…';
+    }
+  }, 450);
+});
+
+for (const event of ['playing', 'pause', 'ended', 'emptied', 'error']) {
+  episodePlayer.addEventListener(event, () => {
+    clearTimeout(episodeBufferTimer);
+    episodeBufferTimer = undefined;
+    episodeBufferStatus.textContent = '';
+  });
+}
+
 const episodeScenes = Array.from(document.querySelectorAll('.episode-scenes [data-episode-start]'), button => ({
   button,
   start: Number(button.dataset.episodeStart)
