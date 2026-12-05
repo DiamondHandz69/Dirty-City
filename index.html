@@ -367,6 +367,8 @@ function openLinkedChapterCast() {
 }
 
 openLinkedChapterCast();
+// Restore focus after the browser finishes its initial fragment navigation.
+window.addEventListener('pageshow', openLinkedChapterCast, {once: true});
 window.addEventListener('hashchange', openLinkedChapterCast);
 
 document.getElementById('reveal-chapter').addEventListener('click', function (event) {
