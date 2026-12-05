@@ -40,6 +40,10 @@
 .chapter-cast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0;margin:12px 0 0;list-style:none}
 .chapter-cast-grid li{padding:18px;background:var(--panel);border:1px solid var(--edge);border-top:2px solid var(--red)}
 .chapter-cast-grid p:last-child{margin-bottom:0}
+.chapter-cast-grid li{scroll-margin-top:90px}
+.chapter-cast-grid li:target{outline:2px solid var(--red);outline-offset:2px}
+.chapter-cast-grid h3 a{color:inherit;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:.15em}
+.chapter-cast-grid h3 a:hover{text-decoration-color:currentColor}
 .chapter-cast-role{font-weight:700}
 </style>
 <style>
@@ -218,15 +222,15 @@
 <details class="chapter-cast" id="chapter-cast">
 <summary>Reveal the nine new characters <span class="chapter-count">09 FILES</span></summary>
 <ul class="chapter-cast-grid">
-<li><p class="eyebrow">Canada</p><h3>Whitewake</h3><p class="chapter-cast-role">Elias Kalluk · The Pilot</p><p>A distress call from a sealed terminal brings his rescue helicopter into the blackout.</p></li>
-<li><p class="eyebrow">Portugal</p><h3>Black Tide</h3><p class="chapter-cast-role">Inês Vale · The Salvage Captain</p><p>A burning freighter bears the name of the ship she watched sink six years ago.</p></li>
-<li><p class="eyebrow">India</p><h3>Floodline</h3><p class="chapter-cast-role">Anika Rao · The Demolition Chief</p><p>She calls off the implosion when someone starts hammering from a floor missing from the blueprints.</p></li>
-<li><p class="eyebrow">Poland</p><h3>Railkey</h3><p class="chapter-cast-role">Marek Wrona · The Freight Engineer</p><p>His missing brother’s voice comes over the radio of a runaway freight train.</p></li>
-<li><p class="eyebrow">South Korea</p><h3>Nightframe</h3><p class="chapter-cast-role">Han Seo-jin · The Aerial Camera Operator</p><p>Her camera catches the cargo transfer seconds before the dock lights go out.</p></li>
-<li><p class="eyebrow">Brazil</p><h3>Mirrorglass</h3><p class="chapter-cast-role">Camila Vilar · The Recovery Diver</p><p>A painting in her mother’s last photograph leads her into a flooded cargo hold.</p></li>
-<li><p class="eyebrow">Argentina</p><h3>Red Ink</h3><p class="chapter-cast-role">Lucía Ferreyra · The Forensic Auditor</p><p>She finds nine names on the manifest for an empty shipment. Hers is last.</p></li>
-<li><p class="eyebrow">Kenya</p><h3>Low Signal</h3><p class="chapter-cast-role">Wanjiku Njoroge · The Emergency Broadcaster</p><p>She takes over the emergency broadcast and hears her own voice answer from inside the terminal.</p></li>
-<li><p class="eyebrow">Türkiye</p><h3>Afterbell</h3><p class="chapter-cast-role">Selin Aras · The Port Fire Chief</p><p>Inside the burning terminal, she opens the silver case and finds a hotel room key.</p></li>
+<li id="chapter-whitewake"><p class="eyebrow">Canada</p><h3><a href="#chapter-whitewake">Whitewake</a></h3><p class="chapter-cast-role">Elias Kalluk · The Pilot</p><p>A distress call from a sealed terminal brings his rescue helicopter into the blackout.</p></li>
+<li id="chapter-black-tide"><p class="eyebrow">Portugal</p><h3><a href="#chapter-black-tide">Black Tide</a></h3><p class="chapter-cast-role">Inês Vale · The Salvage Captain</p><p>A burning freighter bears the name of the ship she watched sink six years ago.</p></li>
+<li id="chapter-floodline"><p class="eyebrow">India</p><h3><a href="#chapter-floodline">Floodline</a></h3><p class="chapter-cast-role">Anika Rao · The Demolition Chief</p><p>She calls off the implosion when someone starts hammering from a floor missing from the blueprints.</p></li>
+<li id="chapter-railkey"><p class="eyebrow">Poland</p><h3><a href="#chapter-railkey">Railkey</a></h3><p class="chapter-cast-role">Marek Wrona · The Freight Engineer</p><p>His missing brother’s voice comes over the radio of a runaway freight train.</p></li>
+<li id="chapter-nightframe"><p class="eyebrow">South Korea</p><h3><a href="#chapter-nightframe">Nightframe</a></h3><p class="chapter-cast-role">Han Seo-jin · The Aerial Camera Operator</p><p>Her camera catches the cargo transfer seconds before the dock lights go out.</p></li>
+<li id="chapter-mirrorglass"><p class="eyebrow">Brazil</p><h3><a href="#chapter-mirrorglass">Mirrorglass</a></h3><p class="chapter-cast-role">Camila Vilar · The Recovery Diver</p><p>A painting in her mother’s last photograph leads her into a flooded cargo hold.</p></li>
+<li id="chapter-red-ink"><p class="eyebrow">Argentina</p><h3><a href="#chapter-red-ink">Red Ink</a></h3><p class="chapter-cast-role">Lucía Ferreyra · The Forensic Auditor</p><p>She finds nine names on the manifest for an empty shipment. Hers is last.</p></li>
+<li id="chapter-low-signal"><p class="eyebrow">Kenya</p><h3><a href="#chapter-low-signal">Low Signal</a></h3><p class="chapter-cast-role">Wanjiku Njoroge · The Emergency Broadcaster</p><p>She takes over the emergency broadcast and hears her own voice answer from inside the terminal.</p></li>
+<li id="chapter-afterbell"><p class="eyebrow">Türkiye</p><h3><a href="#chapter-afterbell">Afterbell</a></h3><p class="chapter-cast-role">Selin Aras · The Port Fire Chief</p><p>Inside the burning terminal, she opens the silver case and finds a hotel room key.</p></li>
 </ul>
 </details>
 </section>
@@ -324,7 +328,15 @@ const chapterCast = document.getElementById('chapter-cast');
 const chapterSummary = chapterCast.querySelector('summary');
 
 function openLinkedChapterCast() {
-  if (location.hash === '#chapter-cast') chapterCast.open = true;
+  const target = document.getElementById(location.hash.slice(1));
+  if (target === chapterCast) {
+    chapterCast.open = true;
+  } else if (target?.matches('.chapter-cast-grid li') && chapterCast.contains(target)) {
+    chapterCast.open = true;
+    requestAnimationFrame(() => {
+      if (location.hash === '#' + target.id) target.scrollIntoView({block: 'start'});
+    });
+  }
 }
 
 openLinkedChapterCast();
