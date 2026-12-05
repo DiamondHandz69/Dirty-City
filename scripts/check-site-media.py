@@ -22,7 +22,7 @@ class Homepage(HTMLParser):
         self.tags.append((tag, attrs))
         if tag == "article":
             self.in_cast_card = "cast-card" in (attrs.get("class") or "").split()
-        if self.in_cast_card and tag == "button" and "intro-link" in (attrs.get("class") or "").split():
+        if self.in_cast_card and tag in ("a", "button") and "intro-link" in (attrs.get("class") or "").split():
             self.crew_intros.append(attrs.get("data-intro"))
 
     def handle_endtag(self, tag):
@@ -56,7 +56,10 @@ def check(homepage, tracked):
                 media_paths.add(attrs[attribute])
         if attrs.get("data-intro"):
             clip = attrs["data-intro"]
-            media_paths.add(f"assets/movie/{clip}.mp4")
+            clip_path = f"assets/movie/{clip}.mp4"
+            media_paths.add(clip_path)
+            if tag == "a" and local_path(attrs.get("href") or "") != clip_path:
+                errors.append(f"Intro link does not open {clip_path}")
 
         href = attrs.get("href", "")
         if href.startswith("#") and len(href) > 1 and unquote(href[1:]) not in ids:
@@ -70,7 +73,7 @@ def check(homepage, tracked):
 
     crew_intros = homepage.crew_intros
     if len(crew_intros) != 9 or len(set(crew_intros)) != 9 or None in crew_intros:
-        errors.append("Expected nine distinct crew intro buttons")
+        errors.append("Expected nine distinct crew intro controls")
 
     local = {local_path(url) for url in media_paths} - {None}
     errors.extend(f"Missing tracked media path {path}" for path in sorted(local - tracked))

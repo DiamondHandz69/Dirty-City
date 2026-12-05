@@ -115,10 +115,15 @@ function playIntro(button) {
   introVideo.play().catch(() => {});
 }
 
-for (const button of document.querySelectorAll('[data-intro]')) {
-  button.addEventListener('click', () => {
-    introTrigger = button;
-    playIntro(button);
+for (const trigger of document.querySelectorAll('[data-intro]')) {
+  trigger.addEventListener('click', event => {
+    if (typeof introDialog.showModal !== 'function') return;
+    if (trigger.tagName === 'A') {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+      event.preventDefault();
+    }
+    introTrigger = trigger;
+    playIntro(trigger);
   });
 }
 
