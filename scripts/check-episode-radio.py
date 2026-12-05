@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify that an Episode 1 continuation preserves the approved radio audio."""
+"""Verify that an Episode 1 continuation preserves the approved radio exchange."""
 import argparse
 from fractions import Fraction
 import json
@@ -8,6 +8,7 @@ import sys
 
 
 RADIO_LEAD_IN = Fraction("24.800")
+MAX_PICTURE_OFFSET_US = 1000
 
 
 def probe_audio(path):
@@ -39,10 +40,41 @@ def radio_window(packets, end):
     ]
 
 
+def probe_picture(path, end):
+    output = subprocess.check_output([
+        "ffmpeg", "-nostdin", "-v", "error", "-xerror", "-copyts", "-i", str(path),
+        "-map", "0:v:0", "-vf", f"trim=start={float(RADIO_LEAD_IN):.3f}:end={float(end):.6f}",
+        "-fps_mode", "passthrough", "-enc_time_base", "1:1000000", "-f", "framehash", "-",
+    ], text=True)
+    layout = tuple(line for line in output.splitlines() if line.startswith(("#dimensions", "#sar")))
+    frames = []
+    for line in output.splitlines():
+        if line and not line.startswith("#"):
+            _, _, pts, _, _, checksum = line.split(",")
+            frames.append((int(pts), checksum.strip()))
+    if not frames:
+        raise ValueError(f"No decoded picture in the radio window of {path}")
+    return layout, frames
+
+
+def compare_picture(reference, candidate, end):
+    layout, expected = probe_picture(reference, end)
+    candidate_layout, actual = probe_picture(candidate, end)
+    if layout != candidate_layout or len(expected) != len(actual):
+        raise ValueError(f"Radio picture layout or frame count differs ({len(expected)} vs. {len(actual)} frames).")
+    for (time, checksum), (candidate_time, candidate_checksum) in zip(expected, actual):
+        # MP4 edit lists can round the displayed video timeline to a millisecond.
+        if checksum != candidate_checksum or abs(time - candidate_time) > MAX_PICTURE_OFFSET_US:
+            raise ValueError(f"Radio picture or timing differs at {time / 1000000:.6f}s in the reference.")
+    offset = max(abs(time - candidate_time) for (time, _), (candidate_time, _) in zip(expected, actual))
+    print(f"Verified {len(expected)} decoded video frames. Largest timestamp difference: {offset} µs.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", help="approved Episode 1 radio cut")
     parser.add_argument("candidate", help="proposed continuation or replacement cut")
+    parser.add_argument("--picture", action="store_true", help="also compare decoded video frames and timing")
     args = parser.parse_args()
 
     try:
@@ -73,6 +105,12 @@ def main():
 
     print(f"Verified {len(expected)} original audio packets and timestamps from "
           f"{float(RADIO_LEAD_IN):.3f}s through {float(end):.6f}s.")
+    if args.picture:
+        try:
+            compare_picture(args.reference, args.candidate, end)
+        except (OSError, subprocess.CalledProcessError, ValueError) as error:
+            print(f"Could not verify the picture: {error}", file=sys.stderr)
+            return 1
     return 0
 
 

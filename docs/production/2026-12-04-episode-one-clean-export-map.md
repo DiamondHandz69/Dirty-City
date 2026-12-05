@@ -25,3 +25,7 @@ and `ffprobe`.
 ```sh
 python scripts/check-episode-radio.py assets/movie/dirty-city-episode-1-radio-cut.mp4 candidate.mp4
 ```
+
+Add `--picture` to compare the decoded radio shots as well. This requires `ffmpeg`
+and checks frame contents, dimensions, aspect ratio, and timestamps with up to
+one millisecond of tolerance for MP4 edit-list rounding.
