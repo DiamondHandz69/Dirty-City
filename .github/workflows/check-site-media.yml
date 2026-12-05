@@ -1,0 +1,36 @@
+name: Check site media
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - 'assets/**'
+      - scripts/check-site-media.py
+      - .github/workflows/check-site-media.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - index.html
+      - 'assets/**'
+      - scripts/check-site-media.py
+      - .github/workflows/check-site-media.yml
+
+permissions:
+  contents: read
+
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /index.html
+            /scripts/check-site-media.py
+          sparse-checkout-cone-mode: false
+      - name: Check homepage media and playback targets
+        run: python3 scripts/check-site-media.py
