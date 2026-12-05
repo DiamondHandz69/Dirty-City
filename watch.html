@@ -14,10 +14,14 @@
 </main>
 <script>
 const oldLink = location.hash.slice(1);
-const intros = ['dirty', 'la-jefa', 'dread', 'nadya', 'tank', 'the-jobber'];
-const character = intros.find(slug => oldLink === slug + '-intro');
-const scenes = ['the-convoy-final', 'the-escape-final', 'the-boss-final'];
-const section = character || (scenes.includes(oldLink) ? oldLink : 'watch');
+const crew = ['dirty', 'la-jefa', 'dread', 'nadya', 'sheikh', 'connect', 'tank', 'the-jobber', 'outlaw'];
+const character = crew.find(slug => oldLink === slug || oldLink === slug + '-intro');
+const playbackSections = [
+  'opening', 'dc-film-feature', 'episode-radio-cue', 'cast-reel', 'scene-library',
+  'the-convoy-final', 'the-escape-final', 'the-boss-final',
+  'next-chapter', 'chapter-two-cold-open'
+];
+const section = character || (playbackSections.includes(oldLink) ? oldLink : 'watch');
 location.replace('./#' + section);
 </script>
 </body>
