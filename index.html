@@ -368,6 +368,17 @@ episodePlayer.addEventListener('ended', () => {
   episodeNextWatch.hidden = false;
 });
 
+const episodeRadioCue = document.getElementById('episode-radio-cue');
+
+function cueLinkedRadioExchange() {
+  if (location.hash === '#episode-radio-cue' && episodePlayer.paused) {
+    episodePlayer.currentTime = Number(episodeRadioCue.dataset.episodeStart);
+  }
+}
+
+cueLinkedRadioExchange();
+window.addEventListener('hashchange', cueLinkedRadioExchange);
+
 for (const cue of document.querySelectorAll('#dc-film-feature [data-episode-start]')) {
   cue.addEventListener('click', function (event) {
     episodePlayer.currentTime = Number(cue.dataset.episodeStart);
