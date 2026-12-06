@@ -280,26 +280,32 @@ if (teaserSound) {
   updateTeaserSound();
 }
 
+const shareRequests = new WeakMap();
 for (const button of document.querySelectorAll('[data-share-url]')) {
   button.addEventListener('click', async () => {
     const url = new URL('./', location.href);
     const shareTarget = button.dataset.shareUrl;
     url.hash = shareTarget;
     const status = document.getElementById(button.dataset.shareStatus);
+    const request = Symbol();
+    shareRequests.set(status, request);
+    status.textContent = '';
+    const isCurrentShare = () => shareRequests.get(status) === request && button.dataset.shareUrl === shareTarget;
+
     if (navigator.share) {
       try {
         const title = button.dataset.shareTitle || (url.hash === '#launch' ? '$DIRTY launch | Dirty City' : 'DIRTY CITY');
         await navigator.share({title, url: url.href});
         return;
       } catch (error) {
-        if (error.name === 'AbortError' || button.dataset.shareUrl !== shareTarget) return;
+        if (error.name === 'AbortError' || !isCurrentShare()) return;
       }
     }
     try {
       await navigator.clipboard.writeText(url.href);
-      if (button.dataset.shareUrl === shareTarget) status.textContent = 'Link copied.';
+      if (isCurrentShare()) status.textContent = 'Link copied.';
     } catch (error) {
-      if (error.name !== 'AbortError' && button.dataset.shareUrl === shareTarget) {
+      if (error.name !== 'AbortError' && isCurrentShare()) {
         const link = document.createElement('a');
         link.href = url.href;
         link.textContent = url.href;
