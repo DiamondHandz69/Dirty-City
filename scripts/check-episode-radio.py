@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify that an Episode 1 continuation preserves the approved radio exchange."""
+"""Verify that an Episode 1 continuation preserves the radio exchange or entire approved opening."""
 import argparse
 from fractions import Fraction
 import json
@@ -8,6 +8,7 @@ import sys
 
 
 RADIO_LEAD_IN = Fraction("24.800")
+EPISODE_START = Fraction(0)
 MAX_PICTURE_OFFSET_US = 1000
 
 
@@ -31,19 +32,19 @@ def probe_audio(path):
     return config, packets
 
 
-def radio_window(packets, end):
+def audio_window(packets, start, end):
     # Include the packet already playing at the start. A pickup can start
     # exactly at the end of the approved audio without changing this window.
     return [
         packet for packet in packets
-        if packet[0] + packet[1] > RADIO_LEAD_IN and packet[0] < end
+        if packet[0] + packet[1] > start and packet[0] < end
     ]
 
 
-def probe_picture(path, end):
+def probe_picture(path, start, end):
     output = subprocess.check_output([
         "ffmpeg", "-nostdin", "-v", "error", "-xerror", "-copyts", "-i", str(path),
-        "-map", "0:v:0", "-vf", f"trim=start={float(RADIO_LEAD_IN):.3f}:end={float(end):.6f}",
+        "-map", "0:v:0", "-vf", f"trim=start={float(start):.3f}:end={float(end):.6f}",
         "-fps_mode", "passthrough", "-enc_time_base", "1:1000000", "-f", "framehash", "-",
     ], text=True)
     layout = tuple(line for line in output.splitlines() if line.startswith(("#dimensions", "#sar")))
@@ -53,19 +54,19 @@ def probe_picture(path, end):
             _, _, pts, _, _, checksum = line.split(",")
             frames.append((int(pts), checksum.strip()))
     if not frames:
-        raise ValueError(f"No decoded picture in the radio window of {path}")
+        raise ValueError(f"No decoded picture in the selected window of {path}")
     return layout, frames
 
 
-def compare_picture(reference, candidate, end):
-    layout, expected = probe_picture(reference, end)
-    candidate_layout, actual = probe_picture(candidate, end)
+def compare_picture(reference, candidate, start, end):
+    layout, expected = probe_picture(reference, start, end)
+    candidate_layout, actual = probe_picture(candidate, start, end)
     if layout != candidate_layout or len(expected) != len(actual):
-        raise ValueError(f"Radio picture layout or frame count differs ({len(expected)} vs. {len(actual)} frames).")
+        raise ValueError(f"Picture layout or frame count differs ({len(expected)} vs. {len(actual)} frames).")
     for (time, checksum), (candidate_time, candidate_checksum) in zip(expected, actual):
         # MP4 edit lists can round the displayed video timeline to a millisecond.
         if checksum != candidate_checksum or abs(time - candidate_time) > MAX_PICTURE_OFFSET_US:
-            raise ValueError(f"Radio picture or timing differs at {time / 1000000:.6f}s in the reference.")
+            raise ValueError(f"Picture or timing differs at {time / 1000000:.6f}s in the reference.")
     offset = max(abs(time - candidate_time) for (time, _), (candidate_time, _) in zip(expected, actual))
     print(f"Verified {len(expected)} decoded video frames. Largest timestamp difference: {offset} µs.")
 
@@ -75,7 +76,10 @@ def main():
     parser.add_argument("reference", help="approved Episode 1 radio cut")
     parser.add_argument("candidate", help="proposed continuation or replacement cut")
     parser.add_argument("--picture", action="store_true", help="also compare decoded video frames and timing")
+    parser.add_argument("--opening", action="store_true",
+                        help="compare audio and picture from 0:00 through the end of the radio cut")
     args = parser.parse_args()
+    start = EPISODE_START if args.opening else RADIO_LEAD_IN
 
     try:
         reference_config, reference_packets = probe_audio(args.reference)
@@ -89,25 +93,25 @@ def main():
         return 1
 
     end = max(pts + duration for pts, duration, _ in reference_packets)
-    expected = radio_window(reference_packets, end)
-    actual = radio_window(candidate_packets, end)
+    expected = audio_window(reference_packets, start, end)
+    actual = audio_window(candidate_packets, start, end)
     if not expected:
-        print("The reference has no audio in the radio window.", file=sys.stderr)
+        print("The reference has no audio in the selected window.", file=sys.stderr)
         return 1
 
     for before, after in zip(expected, actual):
         if before != after:
-            print(f"Radio audio differs at {float(before[0]):.6f}s in the reference.", file=sys.stderr)
+            print(f"Audio differs at {float(before[0]):.6f}s in the reference.", file=sys.stderr)
             return 1
     if len(expected) != len(actual):
-        print(f"Radio packet count differs: expected {len(expected)}, found {len(actual)}.", file=sys.stderr)
+        print(f"Audio packet count differs: expected {len(expected)}, found {len(actual)}.", file=sys.stderr)
         return 1
 
     print(f"Verified {len(expected)} original audio packets and timestamps from "
-          f"{float(RADIO_LEAD_IN):.3f}s through {float(end):.6f}s.")
-    if args.picture:
+          f"{float(start):.3f}s through {float(end):.6f}s.")
+    if args.picture or args.opening:
         try:
-            compare_picture(args.reference, args.candidate, end)
+            compare_picture(args.reference, args.candidate, start, end)
         except (OSError, subprocess.CalledProcessError, ValueError) as error:
             print(f"Could not verify the picture: {error}", file=sys.stderr)
             return 1
