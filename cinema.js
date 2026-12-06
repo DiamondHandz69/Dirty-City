@@ -25,7 +25,9 @@ function isPlayingWithSound(video) {
 function syncRadio() {
   const filmHasSound = radioEnabled && videos.some(isPlayingWithSound);
   if (radioEnabled) {
-    const label = filmHasSound ? 'Radio paused' : 'Radio on';
+    let label = 'Radio on';
+    if (filmHasSound) label = 'Radio paused';
+    else if (radio.paused || radioPlayAttempt) label = 'Loading radio…';
     if (radioButton.textContent !== label) radioButton.textContent = label;
   }
   if (!radioEnabled || filmHasSound) {
@@ -39,7 +41,9 @@ function syncRadio() {
   radioPlayAttempt = attempt;
   attempt.then(
     () => {
-      if (radioPlayAttempt === attempt) radioPlayAttempt = null;
+      if (radioPlayAttempt !== attempt) return;
+      radioPlayAttempt = null;
+      syncRadio();
     },
     () => {
       if (radioPlayAttempt === attempt) setRadio(false, 'Retry radio');
@@ -47,10 +51,10 @@ function syncRadio() {
   );
 }
 
-function setRadio(enabled, label = enabled ? 'Radio on' : 'Radio off') {
+function setRadio(enabled, label = 'Radio off') {
   radioEnabled = enabled;
   radioButton.setAttribute('aria-pressed', String(enabled));
-  radioButton.textContent = label;
+  if (!enabled) radioButton.textContent = label;
   syncRadio();
 }
 
