@@ -177,20 +177,38 @@ function canAutoplayTrailer() {
 function autoplayTrailer() {
   if (!canAutoplayTrailer() || opening.currentTime > 0 || videos.some(video => !video.paused)) return;
   opening.muted = true;
-  opening.play().catch(() => {});
+  return opening.play();
 }
 
 if (canAutoplayTrailer()) {
   if ('IntersectionObserver' in window) {
+    let automaticPreview = false;
     const observer = new IntersectionObserver(([entry]) => {
+      if (automaticPreview) {
+        if (!entry.isIntersecting && opening.muted) {
+          observer.disconnect();
+          opening.pause();
+        }
+        return;
+      }
       if (entry.intersectionRatio < 0.25) return;
-      observer.disconnect();
-      autoplayTrailer();
-    }, {threshold: 0.25});
-    opening.addEventListener('play', () => observer.disconnect(), {once: true});
+      automaticPreview = true;
+      const playback = autoplayTrailer();
+      if (playback) playback.catch(() => observer.disconnect());
+      else observer.disconnect();
+    }, {threshold: [0, 0.25]});
+    opening.addEventListener('play', () => {
+      if (!automaticPreview) observer.disconnect();
+    }, {once: true});
+    for (const event of ['pointerdown', 'seeking', 'pause', 'ended', 'error']) {
+      opening.addEventListener(event, () => observer.disconnect(), {once: true});
+    }
+    opening.addEventListener('volumechange', () => {
+      if (!opening.muted) observer.disconnect();
+    });
     observer.observe(opening);
   } else {
-    autoplayTrailer();
+    autoplayTrailer()?.catch(() => {});
   }
 }
 
