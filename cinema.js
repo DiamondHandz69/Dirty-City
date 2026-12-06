@@ -281,7 +281,11 @@ for (const button of document.querySelectorAll('[data-share-url]')) {
       if (button.dataset.shareUrl === shareTarget) status.textContent = 'Link copied.';
     } catch (error) {
       if (error.name !== 'AbortError' && button.dataset.shareUrl === shareTarget) {
-        status.textContent = url.href;
+        const link = document.createElement('a');
+        link.href = url.href;
+        link.textContent = url.href;
+        link.className = 'share-fallback';
+        status.replaceChildren('Open or copy this link. ', link);
       }
     }
   });
