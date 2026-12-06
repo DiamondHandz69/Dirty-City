@@ -6,6 +6,7 @@ from decimal import Decimal
 from html.parser import HTMLParser
 import posixpath
 import re
+import struct
 import subprocess
 from urllib.parse import unquote, urlsplit
 
@@ -59,6 +60,30 @@ def local_path(url):
     if parts.scheme and parts.scheme not in ("http", "https"):
         return None
     return posixpath.normpath(unquote(parts.path).lstrip("/"))
+
+
+def mp4_has_fast_start(data):
+    """Check that the top-level movie metadata precedes the first media payload."""
+    offset = 0
+    found_metadata = False
+    while offset + 8 <= len(data):
+        size, box_type = struct.unpack_from(">I4s", data, offset)
+        header_size = 8
+        if size == 1:
+            header_size = 16
+            if offset + header_size > len(data):
+                return False
+            size = struct.unpack_from(">Q", data, offset + 8)[0]
+        elif size == 0:
+            size = len(data) - offset
+        if size < header_size or offset + size > len(data):
+            return False
+        if box_type == b"mdat":
+            return found_metadata
+        if box_type == b"moov":
+            found_metadata = True
+        offset += size
+    return False
 
 
 def check_episode_chapters(scene_starts, vtt):
@@ -161,10 +186,21 @@ def main():
     else:
         vtt = git("show", f"{commit}:{chapter_paths[0]}")
         errors.extend(check_episode_chapters(homepage.episode_scene_starts, vtt))
+    episode_sources = [
+        local_path(attrs.get("src") or "") for tag, attrs in homepage.tags
+        if tag == "video" and attrs.get("id") == "episode-one-video"
+    ]
+    if len(episode_sources) != 1 or episode_sources[0] not in tracked:
+        errors.append("Expected one tracked Episode 1 video source")
+    else:
+        path = episode_sources[0]
+        movie = subprocess.check_output(["git", "show", f"{commit}:{path}"])
+        if not mp4_has_fast_start(movie):
+            errors.append(f"{path} needs MP4 fast start for web playback. Re-export with -movflags +faststart.")
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"Verified {count} tracked media paths, nine matching crew portrait and text intro controls, homepage control targets, and Episode 1 scene times.")
+    print(f"Verified {count} tracked media paths, nine matching crew portrait and text intro controls, homepage control targets, and Episode 1 chapter timing and MP4 fast start.")
     return 0
 
 
