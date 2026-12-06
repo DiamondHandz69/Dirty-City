@@ -220,7 +220,7 @@
 <h2 id="next-chapter-title">The Missing Cargo</h2>
 <p>Connect finds his signature twice on the manifest for the missing shipment. When the harbor goes dark, Whitewake flies in to answer a distress call from inside a sealed terminal.</p>
 <blockquote>“Connect, I found your cargo. It just asked for you by name.”<br><cite>Whitewake, over the radio</cite></blockquote>
-<div class="chapter-actions"><a class="primary" href="#chapter-cast" id="reveal-chapter">Meet the next nine</a><a class="intro-link" href="assets/movie/connect-intro-cinematic.mp4" data-intro="connect-intro-cinematic" data-name="CONNECT" data-poster="assets/crew/realistic/connect.webp">Watch Connect’s intro</a><button type="button" class="intro-link" data-share-url="#next-chapter" data-share-title="The Missing Cargo — Chapter Two preview | Dirty City" data-share-status="chapter-share-status">Share Chapter Two preview</button></div><p class="chapter-note">Story preview · Chapter Two in production</p><p id="chapter-share-status" role="status" class="chapter-note"></p>
+<div class="chapter-actions"><a class="primary" href="#chapter-cast" id="reveal-chapter" aria-controls="chapter-cast">Meet the next nine</a><a class="intro-link" href="assets/movie/connect-intro-cinematic.mp4" data-intro="connect-intro-cinematic" data-name="CONNECT" data-poster="assets/crew/realistic/connect.webp">Watch Connect’s intro</a><button type="button" class="intro-link" data-share-url="#next-chapter" data-share-title="The Missing Cargo — Chapter Two preview | Dirty City" data-share-status="chapter-share-status">Share Chapter Two preview</button></div><p class="chapter-note">Story preview · Chapter Two in production</p><p id="chapter-share-status" role="status" class="chapter-note"></p>
 </div>
 <div class="chapter-transmission" aria-label="Fictional story transmission: harbor blackout, missing cargo, unknown distress signal"><div class="transmission-top"><span>DIRTY CITY // 02</span><span class="signal-dot">SIGNAL LOST</span></div><div class="transmission-center"><span>HARBOR DISTRICT</span><strong>BLACK<br>OUT.</strong><span>INCOMING DISTRESS CALL</span></div><div class="transmission-bottom"><span>MANIFEST / 02</span><span>STATUS: UNKNOWN</span></div></div>
 </div>
@@ -394,30 +394,43 @@ for (const cue of document.querySelectorAll('#dc-film-feature [data-episode-star
 <script>
 const chapterCast = document.getElementById('chapter-cast');
 const chapterSummary = chapterCast.querySelector('summary');
+const revealChapter = document.getElementById('reveal-chapter');
+
+function syncChapterDisclosure() {
+  revealChapter.setAttribute('aria-expanded', String(chapterCast.open));
+}
 
 function openLinkedChapterCast() {
-  const target = document.getElementById(location.hash.slice(1));
+  const hash = location.hash;
+  const target = document.getElementById(hash.slice(1));
+  let focusTarget;
   if (target === chapterCast) {
-    chapterCast.open = true;
+    focusTarget = chapterSummary;
   } else if (target?.matches('.chapter-cast-grid li') && chapterCast.contains(target)) {
-    chapterCast.open = true;
-    requestAnimationFrame(() => {
-      if (location.hash !== '#' + target.id) return;
-      target.querySelector('h3 a')?.focus({preventScroll: true});
-      target.scrollIntoView({block: 'start'});
-    });
+    focusTarget = target.querySelector('h3 a');
+  } else {
+    return;
   }
+
+  chapterCast.open = true;
+  requestAnimationFrame(() => {
+    if (location.hash !== hash || !chapterCast.open) return;
+    focusTarget?.focus({preventScroll: true});
+    target.scrollIntoView({block: 'start'});
+  });
 }
 
 openLinkedChapterCast();
+syncChapterDisclosure();
+chapterCast.addEventListener('toggle', syncChapterDisclosure);
 // Restore focus after the browser finishes its initial fragment navigation.
 window.addEventListener('pageshow', openLinkedChapterCast, {once: true});
 window.addEventListener('hashchange', openLinkedChapterCast);
 
-document.getElementById('reveal-chapter').addEventListener('click', function (event) {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+revealChapter.addEventListener('click', event => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   chapterCast.open = true;
-  requestAnimationFrame(() => chapterSummary.focus({preventScroll: true}));
+  if (location.hash === '#chapter-cast') openLinkedChapterCast();
 });
 </script>
 </body>
