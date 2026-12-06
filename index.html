@@ -19,8 +19,8 @@
 <style>
 .episode-scenes{margin:12px 0}
 .episode-scenes ul{margin:8px 0 0;padding-inline-start:24px}
-.episode-scenes button{min-height:44px;text-align:start}
-.episode-scenes button[aria-current="true"]{border-color:var(--red);box-shadow:inset 3px 0 var(--red);text-decoration:underline}
+#dc-film-feature a[data-episode-start]{display:inline-flex;align-items:center;min-height:44px;text-align:start}
+.episode-scenes a[aria-current="true"]{border-color:var(--red);box-shadow:inset 3px 0 var(--red);text-decoration:underline}
 .episode-scenes li+li{margin-top:8px}
 .episode-scenes li p{margin:0}
 .episode-scenes time{font-variant-numeric:tabular-nums}
@@ -201,14 +201,14 @@
 <a href="#scene-library"><small>04 · SCENES</small><strong>Explore the footage</strong></a>
 <a href="#chapter-two-cold-open"><small>05 · CHAPTER TWO</small><strong>Two Cases</strong></a>
 </nav>
-<article class="feature" id="dc-film-feature"><video id="episode-one-video" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist continuous cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3>The continuous cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature">▶ Play Episode 1 preview</button><span id="episode-buffer-status" class="watch-note" role="status"></span><p class="watch-note">Preview cut · Full 15-minute episode in production</p><button type="button" class="intro-link" id="episode-radio-cue" data-episode-start="24.8" aria-controls="episode-one-video">Play the radio exchange</button>
+<article class="feature" id="dc-film-feature"><video id="episode-one-video" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist continuous cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3>The continuous cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature">▶ Play Episode 1 preview</button><span id="episode-buffer-status" class="watch-note" role="status"></span><p class="watch-note">Preview cut · Full 15-minute episode in production</p><a class="intro-link" id="episode-radio-cue" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=24.8" data-episode-start="24.8" aria-controls="episode-one-video">Play the radio exchange</a>
 <details class="episode-scenes">
 <summary>Jump to an Episode 1 scene</summary>
 <ul>
-<li><button type="button" class="intro-link" data-episode-start="0" aria-controls="episode-one-video">Dirty arrives</button> <time datetime="PT0S">0:00</time><p>An SUV pulls up on a neon-lit street. Dirty steps out in a fur-trimmed coat.</p></li>
-<li><button type="button" class="intro-link" data-episode-start="7.521" aria-controls="episode-one-video">The convoy</button> <time datetime="PT7.521S">0:07</time><p>Two SUVs flank a cargo truck. Flames erupt at the warehouse behind them.</p></li>
-<li><button type="button" class="intro-link" data-episode-start="17.688" aria-controls="episode-one-video">The escape</button> <time datetime="PT17.688S">0:17</time><p>An SUV races past the warehouse and disappears into a tunnel.</p></li>
-<li><button type="button" class="intro-link" data-episode-start="25.021" aria-controls="episode-one-video">Dirty and La Jefa's radio exchange</button> <time datetime="PT25.021S">0:25</time><p>Dirty lifts his radio. La Jefa answers from behind a rain-streaked windshield.</p></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=0" data-episode-start="0" aria-controls="episode-one-video">Dirty arrives</a> <time datetime="PT0S">0:00</time><p>An SUV pulls up on a neon-lit street. Dirty steps out in a fur-trimmed coat.</p></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=7.521" data-episode-start="7.521" aria-controls="episode-one-video">The convoy</a> <time datetime="PT7.521S">0:07</time><p>Two SUVs flank a cargo truck. Flames erupt at the warehouse behind them.</p></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=17.688" data-episode-start="17.688" aria-controls="episode-one-video">The escape</a> <time datetime="PT17.688S">0:17</time><p>An SUV races past the warehouse and disappears into a tunnel.</p></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=25.021" data-episode-start="25.021" aria-controls="episode-one-video">Dirty and La Jefa's radio exchange</a> <time datetime="PT25.021S">0:25</time><p>Dirty lifts his radio. La Jefa answers from behind a rain-streaked windshield.</p></li>
 </ul>
 </details>
 <a class="intro-link" href="#next-chapter">Read the Chapter Two preview</a><div id="episode-next-watch" class="watch-note" hidden>
@@ -348,9 +348,9 @@ for (const event of ['playing', 'pause', 'ended', 'emptied', 'error']) {
   });
 }
 
-const episodeScenes = Array.from(document.querySelectorAll('.episode-scenes [data-episode-start]'), button => ({
-  button,
-  start: Number(button.dataset.episodeStart)
+const episodeScenes = Array.from(document.querySelectorAll('.episode-scenes [data-episode-start]'), link => ({
+  link,
+  start: Number(link.dataset.episodeStart)
 }));
 let currentEpisodeScene;
 
@@ -359,7 +359,7 @@ function updateEpisodeScene() {
   if (episodePlayer.readyState > 0) {
     for (const candidate of episodeScenes) {
       if (candidate.start > episodePlayer.currentTime) break;
-      scene = candidate.button;
+      scene = candidate.link;
     }
   }
   if (scene === currentEpisodeScene) return;
@@ -389,7 +389,9 @@ cueLinkedRadioExchange();
 window.addEventListener('hashchange', cueLinkedRadioExchange);
 
 for (const cue of document.querySelectorAll('#dc-film-feature [data-episode-start]')) {
-  cue.addEventListener('click', function (event) {
+  cue.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+    event.preventDefault();
     episodePlayer.currentTime = Number(cue.dataset.episodeStart);
     episodePlayer.muted = false;
     episodePlayer.play().catch(() => {});
