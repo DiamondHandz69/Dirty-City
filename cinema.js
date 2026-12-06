@@ -1,6 +1,7 @@
 const opening = document.querySelector('#opening');
 const radio = document.querySelector('#radio');
 const radioButton = document.querySelector('#radio-button');
+const radioStatus = document.querySelector('#radio-status');
 const introDialog = document.querySelector('#intro-dialog');
 const introVideo = document.querySelector('#intro-video');
 const introTitle = document.querySelector('#intro-title');
@@ -22,13 +23,19 @@ function isPlayingWithSound(video) {
   return !video.paused && !video.ended && !video.muted && video.volume > 0;
 }
 
+function showRadioStatus(label) {
+  if (radioButton.textContent === label) return;
+  radioButton.textContent = label;
+  if (radioStatus) radioStatus.textContent = label;
+}
+
 function syncRadio() {
   const filmHasSound = radioEnabled && videos.some(isPlayingWithSound);
   if (radioEnabled) {
     let label = 'Radio on';
     if (filmHasSound) label = 'Radio paused';
     else if (radio.paused || radioPlayAttempt) label = 'Loading radio…';
-    if (radioButton.textContent !== label) radioButton.textContent = label;
+    showRadioStatus(label);
   }
   if (!radioEnabled || filmHasSound) {
     radioPlayAttempt = null;
@@ -54,7 +61,7 @@ function syncRadio() {
 function setRadio(enabled, label = 'Radio off') {
   radioEnabled = enabled;
   radioButton.setAttribute('aria-pressed', String(enabled));
-  if (!enabled) radioButton.textContent = label;
+  if (!enabled) showRadioStatus(label);
   syncRadio();
 }
 

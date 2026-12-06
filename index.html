@@ -15,7 +15,7 @@
 <title>DIRTY CITY | The Christmas Heist</title>
 <link rel="preload" as="image" href="assets/movie/launch-poster.webp" fetchpriority="high">
 <link rel="stylesheet" href="cinema.css?v=heist-embers">
-<script src="cinema.js?v=trailer-sound-feedback" defer></script>
+<script src="cinema.js?v=radio-accessibility" defer></script>
 <style>
 .episode-scenes{margin:12px 0}
 .episode-scenes ul{margin:8px 0 0;padding-inline-start:24px}
@@ -169,7 +169,7 @@
 <header class="header"><nav class="wrap nav" aria-label="Main navigation">
 <a class="brand" href="#home">DIRTY<span>CITY</span></a>
 <div class="nav-links"><a href="#watch">Watch</a><a href="#crew">Crew</a><a href="#launch">$DIRTY</a></div>
-<button type="button" id="radio-button" aria-pressed="false">Radio off</button>
+<button type="button" id="radio-button" aria-label="Radio" aria-pressed="false">Radio off</button><span id="radio-status" class="sr-only" role="status"></span>
 </nav></header>
 <main id="main" tabindex="-1">
 <section class="hero" id="home" aria-labelledby="hero-title">
