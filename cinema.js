@@ -236,6 +236,7 @@ if (canAutoplayTrailer()) {
 
 const teaserSound = document.querySelector('#teaser-sound');
 if (teaserSound) {
+  const teaserSoundStatus = document.querySelector('#teaser-sound-status');
   const updateTeaserSound = () => {
     teaserSound.textContent = opening.ended
       ? 'Replay trailer with sound'
@@ -247,7 +248,13 @@ if (teaserSound) {
     opening.addEventListener(event, updateTeaserSound);
   }
 
+  const clearTeaserSoundStatus = () => {
+    if (teaserSoundStatus) teaserSoundStatus.textContent = '';
+  };
+  opening.addEventListener('playing', clearTeaserSoundStatus);
+
   teaserSound.addEventListener('click', () => {
+    clearTeaserSoundStatus();
     if (isPlayingWithSound(opening)) {
       opening.muted = true;
       return;
@@ -255,7 +262,12 @@ if (teaserSound) {
     if (opening.volume === 0) opening.volume = 1;
     opening.muted = false;
     if (opening.ended) opening.currentTime = 0;
-    opening.play().catch(updateTeaserSound);
+    opening.play().catch(error => {
+      updateTeaserSound();
+      if (teaserSoundStatus && error.name === 'NotAllowedError' && opening.paused) {
+        teaserSoundStatus.textContent = 'Playback was blocked. Try Play in the video player.';
+      }
+    });
   });
 
   updateTeaserSound();
