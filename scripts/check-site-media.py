@@ -14,8 +14,8 @@ class Homepage(HTMLParser):
     def __init__(self, html):
         super().__init__()
         self.tags = []
-        self.crew_intros = []
-        self.in_cast_card = False
+        self.cast_cards = {}
+        self.cast_card = None
         self.details = []
         self.episode_scene_starts = []
         self.in_episode_video = False
@@ -34,10 +34,10 @@ class Homepage(HTMLParser):
             self.details.append("episode-scenes" in (attrs.get("class") or "").split())
         if "data-episode-start" in attrs and any(self.details):
             self.episode_scene_starts.append(attrs["data-episode-start"])
-        if tag == "article":
-            self.in_cast_card = "cast-card" in (attrs.get("class") or "").split()
-        if self.in_cast_card and tag in ("a", "button") and "intro-link" in (attrs.get("class") or "").split():
-            self.crew_intros.append(attrs.get("data-intro"))
+        if tag == "article" and "cast-card" in (attrs.get("class") or "").split():
+            self.cast_card = self.cast_cards.setdefault(attrs.get("id"), [])
+        if self.cast_card is not None:
+            self.cast_card.append((tag, attrs))
 
     def handle_endtag(self, tag):
         if tag == "video":
@@ -45,7 +45,7 @@ class Homepage(HTMLParser):
         if tag == "details" and self.details:
             self.details.pop()
         if tag == "article":
-            self.in_cast_card = False
+            self.cast_card = None
 
 
 def git(*args):
@@ -76,6 +76,43 @@ def check_episode_chapters(scene_starts, vtt):
     return []
 
 
+def check_cast_cards(cast_cards):
+    errors = []
+    if len(cast_cards) != 9 or None in cast_cards:
+        errors.append("Expected nine crew cards with IDs")
+
+    intro_clips = set()
+    for card_id, tags in cast_cards.items():
+        controls = {}
+        for control_class in ("portrait-button", "intro-link"):
+            candidates = [
+                attrs for tag, attrs in tags
+                if tag in ("a", "button") and control_class in (attrs.get("class") or "").split()
+            ]
+            if len(candidates) != 1 or not candidates[0].get("data-intro"):
+                errors.append(f"Crew card #{card_id} needs one {control_class} intro control")
+            else:
+                controls[control_class] = candidates[0]
+
+        if len(controls) != 2:
+            continue
+        portrait = controls["portrait-button"]
+        intro = controls["intro-link"]
+        intro_clips.add(intro["data-intro"])
+        for attribute in ("data-intro", "data-name", "data-poster"):
+            if not portrait.get(attribute) or portrait[attribute] != intro.get(attribute):
+                errors.append(f"Crew card #{card_id} intro controls disagree on {attribute}")
+
+        portrait_image = portrait.get("data-poster")
+        if portrait_image and not any(
+            tag == "img" and attrs.get("src") == portrait_image for tag, attrs in tags
+        ):
+            errors.append(f"Crew card #{card_id} intro poster differs from its card art")
+    if len(intro_clips) != 9:
+        errors.append("Expected nine distinct crew intro clips")
+    return errors
+
+
 def check(homepage, tracked):
     ids = Counter(attrs["id"] for _, attrs in homepage.tags if attrs.get("id"))
     errors = [f"Duplicate homepage ID #{name}" for name, count in ids.items() if count > 1]
@@ -104,10 +141,7 @@ def check(homepage, tracked):
                 if target not in ids:
                     errors.append(f"{attribute} points to missing #{target}")
 
-    crew_intros = homepage.crew_intros
-    if len(crew_intros) != 9 or len(set(crew_intros)) != 9 or None in crew_intros:
-        errors.append("Expected nine distinct crew intro controls")
-
+    errors.extend(check_cast_cards(homepage.cast_cards))
     local = {local_path(url) for url in media_paths} - {None}
     errors.extend(f"Missing tracked media path {path}" for path in sorted(local - tracked))
     return sorted(set(errors)), len(local)
@@ -130,7 +164,7 @@ def main():
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"Verified {count} tracked media paths, nine crew intros, homepage control targets, and Episode 1 scene times.")
+    print(f"Verified {count} tracked media paths, nine matching crew portrait and text intro controls, homepage control targets, and Episode 1 scene times.")
     return 0
 
 
