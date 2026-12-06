@@ -185,34 +185,52 @@ function autoplayTrailer() {
 }
 
 if (canAutoplayTrailer()) {
-  if ('IntersectionObserver' in window) {
-    let automaticPreview = false;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (automaticPreview) {
-        if (!entry.isIntersecting && opening.muted) {
-          observer.disconnect();
-          opening.pause();
-        }
-        return;
-      }
-      if (entry.intersectionRatio < 0.25) return;
-      automaticPreview = true;
-      const playback = autoplayTrailer();
-      if (playback) playback.catch(() => observer.disconnect());
-      else observer.disconnect();
-    }, {threshold: [0, 0.25]});
-    opening.addEventListener('play', () => {
-      if (!automaticPreview) observer.disconnect();
-    }, {once: true});
-    for (const event of ['pointerdown', 'seeking', 'pause', 'ended', 'error']) {
-      opening.addEventListener(event, () => observer.disconnect(), {once: true});
+  let automaticPreview = false;
+  let enoughOnscreen = !('IntersectionObserver' in window);
+  let observer;
+
+  function stopWatchingPreview() {
+    observer?.disconnect();
+    document.removeEventListener('visibilitychange', updateAutomaticPreview);
+  }
+
+  function pauseAutomaticPreview() {
+    stopWatchingPreview();
+    if (opening.muted && !opening.paused) opening.pause();
+  }
+
+  function updateAutomaticPreview() {
+    if (document.hidden) {
+      if (automaticPreview) pauseAutomaticPreview();
+      return;
     }
-    opening.addEventListener('volumechange', () => {
-      if (!opening.muted) observer.disconnect();
-    });
+    if (automaticPreview || !enoughOnscreen) return;
+    automaticPreview = true;
+    const playback = autoplayTrailer();
+    if (playback) playback.catch(stopWatchingPreview);
+    else stopWatchingPreview();
+  }
+
+  opening.addEventListener('play', () => {
+    if (!automaticPreview) stopWatchingPreview();
+  }, {once: true});
+  for (const event of ['pointerdown', 'seeking', 'pause', 'ended', 'error']) {
+    opening.addEventListener(event, stopWatchingPreview, {once: true});
+  }
+  opening.addEventListener('volumechange', () => {
+    if (!opening.muted) stopWatchingPreview();
+  });
+
+  document.addEventListener('visibilitychange', updateAutomaticPreview);
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(([entry]) => {
+      enoughOnscreen = entry.intersectionRatio >= 0.25;
+      if (automaticPreview && !entry.isIntersecting) pauseAutomaticPreview();
+      else updateAutomaticPreview();
+    }, {threshold: [0, 0.25]});
     observer.observe(opening);
   } else {
-    autoplayTrailer()?.catch(() => {});
+    updateAutomaticPreview();
   }
 }
 
