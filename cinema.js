@@ -4,6 +4,7 @@ const radioButton = document.querySelector('#radio-button');
 const radioStatus = document.querySelector('#radio-status');
 const introDialog = document.querySelector('#intro-dialog');
 const introVideo = document.querySelector('#intro-video');
+const introPlaybackStatus = document.querySelector('#intro-playback-status');
 const introTitle = document.querySelector('#intro-title');
 const introPrev = document.querySelector('#intro-prev');
 const introNext = document.querySelector('#intro-next');
@@ -19,6 +20,7 @@ let radioPlayAttempt = null;
 let radioBuffering = false;
 let introTrigger;
 let introIndex = -1;
+let introPlayAttempt;
 
 function isPlayingWithSound(video) {
   return !video.paused && !video.ended && !video.muted && video.volume > 0;
@@ -147,6 +149,7 @@ function adjacentIntro(step) {
 }
 
 function playIntro(button) {
+  introPlaybackStatus.textContent = '';
   introIndex = crewIntros.findIndex(intro => intro.dataset.intro === button.dataset.intro);
   introTitle.textContent = button.dataset.name;
   for (const [control, step, label] of introNavigation) {
@@ -165,7 +168,20 @@ function playIntro(button) {
   introDownload.href = source;
   introDownload.setAttribute('aria-label', 'Download MP4: ' + button.dataset.name + ' intro');
   if (!introDialog.open) introDialog.showModal();
-  introVideo.play().catch(() => {});
+  const attempt = introVideo.play();
+  introPlayAttempt = attempt;
+  attempt.catch(error => {
+    if (error.name !== 'NotAllowedError' || introPlayAttempt !== attempt || !introDialog.open
+        || !introVideo.paused || introVideo.error) return;
+    const directLink = document.createElement('a');
+    directLink.href = source;
+    directLink.textContent = 'Open ' + button.dataset.name + ' intro directly';
+    introPlaybackStatus.replaceChildren('Playback was blocked. Try Play in the video player or ', directLink, '.');
+  });
+}
+
+for (const event of ['playing', 'error']) {
+  introVideo.addEventListener(event, () => { introPlaybackStatus.textContent = ''; });
 }
 
 for (const trigger of document.querySelectorAll('[data-intro]')) {
@@ -188,6 +204,8 @@ for (const [control, step] of introNavigation) {
 }
 
 introDialog.addEventListener('close', () => {
+  introPlayAttempt = null;
+  introPlaybackStatus.textContent = '';
   introVideo.pause();
   introVideo.removeAttribute('src');
   introVideo.load();

@@ -15,7 +15,7 @@
 <title>DIRTY CITY | The Christmas Heist</title>
 <link rel="preload" as="image" href="assets/movie/launch-poster.webp" fetchpriority="high">
 <link rel="stylesheet" href="cinema.css?v=heist-embers">
-<script src="cinema.js?v=radio-buffering" defer></script>
+<script src="cinema.js?v=intro-playback" defer></script>
 <style>
 .episode-scenes{margin:12px 0}
 .episode-scenes ul{margin:8px 0 0;padding-inline-start:24px}
@@ -39,7 +39,7 @@
 .intro-share button,.intro-share a{min-height:44px}
 .intro-share a{display:inline-flex;align-items:center}
 .intro-share [role=status]{margin:0;overflow-wrap:anywhere}
-#teaser-sound-status:empty{margin:0}
+#teaser-sound-status:empty,#intro-playback-status:empty{margin:0}
 #teaser-sound{margin-top:8px;padding:7px 12px;background:var(--panel);border:1px solid #785058;font-weight:700}
 .token-emblems{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
 .token-emblem{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;background:var(--panel);border:1px solid var(--edge);border-radius:5px;color:var(--ink);font-size:.875rem;font-weight:750}
@@ -291,7 +291,7 @@
 </main>
 <footer class="wrap footer"><span>DIRTY CITY · Original fiction</span><span>Music: <a href="https://commons.wikimedia.org/wiki/File:Griphop_(ISRC_USUAN1100413).mp3">“Griphop”</a> by <a href="https://incompetech.com/">Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></span></footer>
 <audio id="radio" loop preload="none" src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Griphop_%28ISRC_USUAN1100413%29.mp3"></audio>
-<dialog id="intro-dialog" aria-labelledby="intro-title"><div class="dialog-head"><h2 id="intro-title" aria-live="polite"></h2><form method="dialog" class="intro-actions"><button aria-label="Close intro" autofocus>Close</button></form></div><video id="intro-video" controls playsinline preload="none" aria-label="Character intro"></video><div class="intro-share"><button id="intro-prev" type="button" class="intro-link" aria-label="Previous intro" aria-controls="intro-video">Previous</button><button id="intro-next" type="button" class="intro-link" aria-controls="intro-video">Next intro</button><button id="intro-share" type="button" class="intro-link" aria-label="Share character" data-share-url="" data-share-status="intro-share-status">Share</button><a id="intro-download" class="intro-link" download>Download MP4</a><p id="intro-share-status" role="status"></p></div></dialog>
+<dialog id="intro-dialog" aria-labelledby="intro-title"><div class="dialog-head"><h2 id="intro-title" aria-live="polite"></h2><form method="dialog" class="intro-actions"><button aria-label="Close intro" autofocus>Close</button></form></div><video id="intro-video" controls playsinline preload="none" aria-label="Character intro"></video><p id="intro-playback-status" role="status"></p><div class="intro-share"><button id="intro-prev" type="button" class="intro-link" aria-label="Previous intro" aria-controls="intro-video">Previous</button><button id="intro-next" type="button" class="intro-link" aria-controls="intro-video">Next intro</button><button id="intro-share" type="button" class="intro-link" aria-label="Share character" data-share-url="" data-share-status="intro-share-status">Share</button><a id="intro-download" class="intro-link" download>Download MP4</a><p id="intro-share-status" role="status"></p></div></dialog>
 <script>
 for (const control of document.querySelectorAll('[data-cinema-play]')) {
   const player = document.getElementById(control.dataset.cinemaPlay)?.querySelector('video');
