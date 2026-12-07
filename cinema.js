@@ -101,6 +101,21 @@ if (soundtrack) {
   for (const event of ['pause', 'ended', 'volumechange', 'error']) {
     soundtrack.addEventListener(event, syncRadio);
   }
+
+  const status = document.querySelector('#soundtrack-playback-status');
+  if (status) {
+    soundtrack.addEventListener('waiting', () => {
+      if (!soundtrack.paused && !soundtrack.error) status.textContent = 'Buffering soundtrack…';
+    });
+    soundtrack.addEventListener('error', () => {
+      status.textContent = 'The player could not load the soundtrack. Try Open MP3 below.';
+    });
+    for (const event of ['playing', 'pause', 'ended', 'loadstart', 'emptied']) {
+      soundtrack.addEventListener(event, () => {
+        if (!soundtrack.error) status.textContent = '';
+      });
+    }
+  }
 }
 
 for (const video of videos) {
