@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify that an Episode 1 continuation preserves the radio exchange or entire approved opening."""
+"""Verify that an Episode 1 continuation preserves approved radio footage."""
 import argparse
 from fractions import Fraction
 import json
@@ -8,6 +8,8 @@ import sys
 
 
 RADIO_LEAD_IN = Fraction("24.800")
+# The approved radio cut switches from Dirty to La Jefa on the frame at 32.937663s.
+LA_JEFA_LEAD_IN = Fraction("32.937")
 EPISODE_START = Fraction(0)
 MAX_PICTURE_OFFSET_US = 1000
 
@@ -76,10 +78,14 @@ def main():
     parser.add_argument("reference", help="approved Episode 1 radio cut")
     parser.add_argument("candidate", help="proposed continuation or replacement cut")
     parser.add_argument("--picture", action="store_true", help="also compare decoded video frames and timing")
-    parser.add_argument("--opening", action="store_true",
+    window = parser.add_mutually_exclusive_group()
+    window.add_argument("--opening", action="store_const", dest="start", const=EPISODE_START,
                         help="compare audio and picture from 0:00 through the end of the radio cut")
+    window.add_argument("--la-jefa-reply", action="store_const", dest="start", const=LA_JEFA_LEAD_IN,
+                        help="compare audio and picture from La Jefa's reply through the end of the radio cut")
+    parser.set_defaults(start=RADIO_LEAD_IN)
     args = parser.parse_args()
-    start = EPISODE_START if args.opening else RADIO_LEAD_IN
+    start = args.start
 
     try:
         reference_config, reference_packets = probe_audio(args.reference)
@@ -109,7 +115,7 @@ def main():
 
     print(f"Verified {len(expected)} original audio packets and timestamps from "
           f"{float(start):.3f}s through {float(end):.6f}s.")
-    if args.picture or args.opening:
+    if args.picture or start != RADIO_LEAD_IN:
         try:
             compare_picture(args.reference, args.candidate, start, end)
         except (OSError, subprocess.CalledProcessError, ValueError) as error:
