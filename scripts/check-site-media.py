@@ -147,6 +147,16 @@ def check_episode_links(tags, video_path):
                 or not re.fullmatch(r"\d+(?:\.\d+)?", start)
                 or Decimal(match[1]) != Decimal(start)):
             errors.append(f"Episode 1 shortcut at {start}s must link to {video_path} at the same time")
+    for link_id, download in (("episode-open-mp4", False), ("episode-download-mp4", True)):
+        links = [attrs for tag, attrs in tags if tag == "a" and attrs.get("id") == link_id]
+        if len(links) != 1:
+            errors.append(f"Expected one Episode 1 link #{link_id}")
+            continue
+        link = links[0]
+        href = link.get("href") or ""
+        if (local_path(href) != video_path or urlsplit(href).fragment
+                or ("download" in link) != download):
+            errors.append(f"Episode 1 link #{link_id} must use the complete MP4 at {video_path}")
     return errors
 
 
