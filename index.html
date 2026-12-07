@@ -332,6 +332,30 @@ function requestCinemaPlayback(player, status, directUrl, linkText, updateLabel)
   });
 }
 
+function watchBuffering(player, playbackStatus, bufferMessage) {
+  let bufferTimer;
+  player.addEventListener('waiting', () => {
+    if (player.paused || bufferTimer || playbackStatus.textContent) return;
+    bufferTimer = setTimeout(() => {
+      bufferTimer = undefined;
+      if (!player.paused && player.readyState < player.HAVE_FUTURE_DATA && !playbackStatus.textContent) {
+        playbackStatus.textContent = bufferMessage;
+      }
+    }, 450);
+  });
+  for (const event of ['playing', 'pause', 'ended', 'emptied', 'error']) {
+    player.addEventListener(event, () => {
+      clearTimeout(bufferTimer);
+      bufferTimer = undefined;
+      if ((event !== 'pause' && event !== 'ended') || playbackStatus.textContent === bufferMessage) {
+        playbackStatus.textContent = '';
+      }
+    });
+  }
+}
+
+watchBuffering(episodePlayer, episodeBufferStatus, 'Buffering Episode 1…');
+
 for (const control of document.querySelectorAll('[data-cinema-play]')) {
   const player = document.getElementById(control.dataset.cinemaPlay)?.querySelector('video');
   if (!player) continue;
@@ -342,9 +366,7 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
     playbackStatus.className = 'watch-note cinema-play-status';
     playbackStatus.setAttribute('role', 'status');
     control.after(playbackStatus);
-    for (const event of ['playing', 'error', 'emptied']) {
-      player.addEventListener(event, () => { playbackStatus.textContent = ''; });
-    }
+    watchBuffering(player, playbackStatus, 'Buffering video…');
   }
 
   const playLabel = control.textContent;
@@ -380,25 +402,6 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
 }
 
 const episodeNextWatch = document.getElementById('episode-next-watch');
-let episodeBufferTimer;
-
-episodePlayer.addEventListener('waiting', () => {
-  if (episodePlayer.paused || episodeBufferTimer || episodeBufferStatus.textContent) return;
-  episodeBufferTimer = setTimeout(() => {
-    episodeBufferTimer = undefined;
-    if (!episodePlayer.paused && episodePlayer.readyState < episodePlayer.HAVE_FUTURE_DATA) {
-      episodeBufferStatus.textContent = 'Buffering Episode 1…';
-    }
-  }, 450);
-});
-
-for (const event of ['playing', 'pause', 'ended', 'emptied', 'error']) {
-  episodePlayer.addEventListener(event, () => {
-    clearTimeout(episodeBufferTimer);
-    episodeBufferTimer = undefined;
-    episodeBufferStatus.textContent = '';
-  });
-}
 
 const episodeScenes = Array.from(document.querySelectorAll('.episode-scenes [data-episode-start]'), link => ({
   link,
