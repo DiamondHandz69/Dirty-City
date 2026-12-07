@@ -233,6 +233,7 @@ for (const [control, step] of introNavigation) {
 }
 
 introDialog.addEventListener('close', () => {
+  if (introDialog.open) return;
   introPlayAttempt = null;
   introPlaybackStatus.textContent = '';
   introVideo.pause();
