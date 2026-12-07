@@ -235,6 +235,7 @@ function canAutoplayTrailer() {
 
 function autoplayTrailer() {
   if (!canAutoplayTrailer() || opening.currentTime > 0 || videos.some(video => !video.paused)) return;
+  if (soundtrack && !soundtrack.paused && !soundtrack.ended && !soundtrack.error) return;
   opening.muted = true;
   return opening.play();
 }
