@@ -105,7 +105,7 @@
 </style>
 <style>
 .watch-lede{max-width:55ch;margin-bottom:0}
-.watch-menu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 20px}
+.watch-menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 20px}
 .watch-menu a{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:78px;padding:12px 14px;border:1px solid var(--edge);border-top:2px solid var(--red);background:linear-gradient(135deg,#29151e,var(--panel));text-decoration:none;overflow-wrap:anywhere}
 .watch-menu a:hover,.watch-menu a:focus-visible{border-color:#ff9c9f;background:#382029}
 .watch-menu small{color:#ff9c9f;font-size:.7rem;font-weight:850;letter-spacing:.075em}
@@ -196,12 +196,13 @@
 </div>
 <section class="wrap section" id="watch" aria-labelledby="watch-title">
 <div class="section-head"><p class="eyebrow">DIRTY CITY CINEMA · SEASON ONE</p><h2 id="watch-title">Watch the heist</h2><p class="watch-lede">Enter the city, meet the crew, and follow the story. All available films play here.</p></div>
-<nav class="watch-menu" aria-label="Film library">
+<nav class="watch-menu" aria-label="Film and soundtrack">
 <a href="#opening"><small>01 · TRAILER</small><strong>The Christmas Heist</strong></a>
 <a href="#dc-film-feature"><small>02 · EPISODE PREVIEW</small><strong>The continuous cut</strong></a>
 <a href="#cast-reel"><small>03 · CAST REEL</small><strong>Meet all nine</strong></a>
 <a href="#scene-library"><small>04 · SCENES</small><strong>Explore the footage</strong></a>
 <a href="#chapter-two-cold-open"><small>05 · CHAPTER TWO</small><strong>Two Cases</strong></a>
+<a href="#soundtrack"><small>06 · SOUNDTRACK</small><strong>Last Ferry Out</strong><small>IN DEVELOPMENT</small></a>
 </nav>
 <article class="feature" id="dc-film-feature"><video id="episode-one-video" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist continuous cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3>The continuous cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature">▶ Play Episode 1 preview</button><span id="episode-buffer-status" class="watch-note" role="status"></span><p class="watch-note">Preview cut · Full 15-minute episode in production</p><a class="intro-link" id="episode-radio-cue" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=24.8" data-episode-start="24.8" aria-controls="episode-one-video">Play the radio exchange</a>
 <details class="episode-scenes">
