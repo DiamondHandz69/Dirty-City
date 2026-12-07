@@ -101,6 +101,22 @@ def check_episode_chapters(scene_starts, vtt):
     return []
 
 
+def check_episode_links(tags, video_path):
+    errors = []
+    for tag, attrs in tags:
+        if "data-episode-start" not in attrs:
+            continue
+        start = attrs["data-episode-start"] or ""
+        href = attrs.get("href") or ""
+        target = urlsplit(href).fragment
+        match = re.fullmatch(r"t=(\d+(?:\.\d+)?)", target)
+        if (tag != "a" or local_path(href) != video_path or not match
+                or not re.fullmatch(r"\d+(?:\.\d+)?", start)
+                or Decimal(match[1]) != Decimal(start)):
+            errors.append(f"Episode 1 shortcut at {start}s must link to {video_path} at the same time")
+    return errors
+
+
 def check_cast_cards(cast_cards):
     errors = []
     if len(cast_cards) != 9 or None in cast_cards:
@@ -194,13 +210,14 @@ def main():
         errors.append("Expected one tracked Episode 1 video source")
     else:
         path = episode_sources[0]
+        errors.extend(check_episode_links(homepage.tags, path))
         movie = subprocess.check_output(["git", "show", f"{commit}:{path}"])
         if not mp4_has_fast_start(movie):
             errors.append(f"{path} needs MP4 fast start for web playback. Re-export with -movflags +faststart.")
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"Verified {count} tracked media paths, nine matching crew portrait and text intro controls, homepage control targets, and Episode 1 chapter timing and MP4 fast start.")
+    print(f"Verified {count} tracked media paths, nine matching crew portrait and text intro controls, homepage control targets, and Episode 1 chapter timing, timestamp links, and MP4 fast start.")
     return 0
 
 
