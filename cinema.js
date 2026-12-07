@@ -16,6 +16,7 @@ const videos = [...document.querySelectorAll('video')];
 const videoErrors = new Map();
 let radioEnabled = false;
 let radioPlayAttempt = null;
+let radioBuffering = false;
 let introTrigger;
 let introIndex = -1;
 
@@ -35,10 +36,12 @@ function syncRadio() {
     let label = 'Radio on';
     if (filmHasSound) label = 'Radio paused';
     else if (radio.paused || radioPlayAttempt) label = 'Loading radio…';
+    else if (radioBuffering) label = 'Buffering radio…';
     showRadioStatus(label);
   }
   if (!radioEnabled || filmHasSound) {
     radioPlayAttempt = null;
+    radioBuffering = false;
     radio.pause();
     return;
   }
@@ -68,6 +71,17 @@ function setRadio(enabled, label = 'Radio off') {
 radioButton.addEventListener('click', () => {
   if (!radioEnabled && radio.error) radio.load();
   setRadio(!radioEnabled);
+});
+
+radio.addEventListener('waiting', () => {
+  if (radio.paused) return;
+  radioBuffering = true;
+  syncRadio();
+});
+
+radio.addEventListener('playing', () => {
+  radioBuffering = false;
+  syncRadio();
 });
 
 radio.addEventListener('error', () => {
