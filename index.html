@@ -30,7 +30,7 @@
   .episode-actions{flex-direction:column;align-items:stretch}
   .episode-actions .intro-link{padding-inline:8px}
 }
-#episode-buffer-status{display:block;margin:0}
+#episode-buffer-status,.cinema-play-status{display:block;margin:0}
 .share-fallback{overflow-wrap:anywhere}
 .portrait-button{text-decoration:none;text-align:center}
 .intro-actions{display:flex;gap:6px;flex:none}
@@ -293,9 +293,39 @@
 <audio id="radio" loop preload="none" src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Griphop_%28ISRC_USUAN1100413%29.mp3"></audio>
 <dialog id="intro-dialog" aria-labelledby="intro-title"><div class="dialog-head"><h2 id="intro-title" aria-live="polite"></h2><form method="dialog" class="intro-actions"><button aria-label="Close intro" autofocus>Close</button></form></div><video id="intro-video" controls playsinline preload="none" aria-label="Character intro"></video><p id="intro-playback-status" role="status"></p><div class="intro-share"><button id="intro-prev" type="button" class="intro-link" aria-label="Previous intro" aria-controls="intro-video">Previous</button><button id="intro-next" type="button" class="intro-link" aria-controls="intro-video">Next intro</button><button id="intro-share" type="button" class="intro-link" aria-label="Share character" data-share-url="" data-share-status="intro-share-status">Share</button><a id="intro-download" class="intro-link" download>Download MP4</a><p id="intro-share-status" role="status"></p></div></dialog>
 <script>
+const episodePlayer = document.getElementById('episode-one-video');
+const episodeBufferStatus = document.getElementById('episode-buffer-status');
+const cinemaPlayAttempts = new WeakMap();
+
+function requestCinemaPlayback(player, status, directUrl, linkText, updateLabel) {
+  status.textContent = '';
+  const attempt = player.play();
+  cinemaPlayAttempts.set(player, attempt);
+  attempt.catch(error => {
+    if (cinemaPlayAttempts.get(player) !== attempt) return;
+    updateLabel?.();
+    if (error.name !== 'NotAllowedError' || !player.paused || player.error) return;
+    const link = document.createElement('a');
+    link.href = directUrl;
+    link.textContent = linkText;
+    status.replaceChildren('Playback was blocked. ', link);
+  });
+}
+
 for (const control of document.querySelectorAll('[data-cinema-play]')) {
   const player = document.getElementById(control.dataset.cinemaPlay)?.querySelector('video');
   if (!player) continue;
+
+  let playbackStatus = episodeBufferStatus;
+  if (player !== episodePlayer) {
+    playbackStatus = document.createElement('span');
+    playbackStatus.className = 'watch-note cinema-play-status';
+    playbackStatus.setAttribute('role', 'status');
+    control.after(playbackStatus);
+    for (const event of ['playing', 'error', 'emptied']) {
+      player.addEventListener(event, () => { playbackStatus.textContent = ''; });
+    }
+  }
 
   const playLabel = control.textContent;
   const title = playLabel.replace(/^▶ Play /, '');
@@ -317,7 +347,7 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
     }
     if (player.ended) player.currentTime = initialTime;
     player.muted = false;
-    player.play().catch(updateLabel);
+    requestCinemaPlayback(player, playbackStatus, player.src, 'Open ' + title + ' in the MP4', updateLabel);
     if (event.detail > 0) {
       player.focus({preventScroll: true});
       player.scrollIntoView({block: 'center', behavior: 'auto'});
@@ -325,9 +355,7 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
   });
 }
 
-const episodePlayer = document.getElementById('episode-one-video');
 const episodeNextWatch = document.getElementById('episode-next-watch');
-const episodeBufferStatus = document.getElementById('episode-buffer-status');
 let episodeBufferTimer;
 
 episodePlayer.addEventListener('waiting', () => {
@@ -388,23 +416,13 @@ function cueLinkedRadioExchange() {
 cueLinkedRadioExchange();
 window.addEventListener('hashchange', cueLinkedRadioExchange);
 
-let episodeCueAttempt;
 for (const cue of document.querySelectorAll('#dc-film-feature [data-episode-start]')) {
   cue.addEventListener('click', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
     event.preventDefault();
-    episodeBufferStatus.textContent = '';
     episodePlayer.currentTime = Number(cue.dataset.episodeStart);
     episodePlayer.muted = false;
-    const attempt = episodePlayer.play();
-    episodeCueAttempt = attempt;
-    attempt.catch(error => {
-      if (error.name !== 'NotAllowedError' || episodeCueAttempt !== attempt || !episodePlayer.paused) return;
-      const directLink = document.createElement('a');
-      directLink.href = cue.href;
-      directLink.textContent = 'Open this scene in the MP4';
-      episodeBufferStatus.replaceChildren('Playback was blocked. ', directLink);
-    });
+    requestCinemaPlayback(episodePlayer, episodeBufferStatus, cue.href, 'Open this scene in the MP4');
     if (event.detail > 0) {
       episodePlayer.focus({preventScroll: true});
       episodePlayer.scrollIntoView({block: 'center', behavior: 'auto'});
