@@ -347,7 +347,11 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
     }
     if (player.ended) player.currentTime = initialTime;
     player.muted = false;
-    requestCinemaPlayback(player, playbackStatus, player.src, 'Open ' + title + ' in the MP4', updateLabel);
+    const directUrl = new URL(player.src);
+    if (player.currentTime > initialTime + 0.25) {
+      directUrl.hash = 't=' + player.currentTime.toFixed(3);
+    }
+    requestCinemaPlayback(player, playbackStatus, directUrl.href, 'Open ' + title + ' in the MP4', updateLabel);
     if (event.detail > 0) {
       player.focus({preventScroll: true});
       player.scrollIntoView({block: 'center', behavior: 'auto'});
