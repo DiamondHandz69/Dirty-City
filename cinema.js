@@ -319,6 +319,7 @@ if (canAutoplayTrailer()) {
 const teaserSound = document.querySelector('#teaser-sound');
 if (teaserSound) {
   const teaserSoundStatus = document.querySelector('#teaser-sound-status');
+  let soundAttempt;
   const updateTeaserSound = () => {
     teaserSound.textContent = opening.ended
       ? 'Replay trailer with sound'
@@ -331,6 +332,7 @@ if (teaserSound) {
   }
 
   const clearTeaserSoundStatus = () => {
+    soundAttempt = null;
     if (teaserSoundStatus) teaserSoundStatus.textContent = '';
   };
   opening.addEventListener('playing', clearTeaserSoundStatus);
@@ -344,11 +346,19 @@ if (teaserSound) {
     if (opening.volume === 0) opening.volume = 1;
     opening.muted = false;
     if (opening.ended) opening.currentTime = 0;
-    opening.play().catch(error => {
+    const start = opening.currentTime;
+    const attempt = opening.play();
+    soundAttempt = attempt;
+    attempt.catch(error => {
+      if (soundAttempt !== attempt) return;
       updateTeaserSound();
-      if (teaserSoundStatus && error.name === 'NotAllowedError' && opening.paused) {
-        teaserSoundStatus.textContent = 'Playback was blocked. Try Play in the video player.';
-      }
+      if (!teaserSoundStatus || error.name !== 'NotAllowedError' || !opening.paused || opening.error) return;
+      const url = new URL(opening.src);
+      if (start > 0.25) url.hash = 't=' + start.toFixed(3);
+      const link = document.createElement('a');
+      link.href = url.href;
+      link.textContent = 'Open the trailer MP4';
+      teaserSoundStatus.replaceChildren('Playback was blocked. Try Play in the video player or ', link, '.');
     });
   });
 
