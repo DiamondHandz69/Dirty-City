@@ -23,7 +23,7 @@ let introIndex = -1;
 let introPlayAttempt;
 
 function isPlayingWithSound(video) {
-  return !video.paused && !video.ended && !video.muted && video.volume > 0;
+  return !video.error && !video.paused && !video.ended && !video.muted && video.volume > 0;
 }
 
 function showRadioStatus(label) {
