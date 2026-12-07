@@ -212,8 +212,10 @@ introDialog.addEventListener('close', () => {
   introTrigger?.focus({preventScroll: true});
 });
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
 function canAutoplayTrailer() {
-  return !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  return !location.hash && !reducedMotion.matches
     && !navigator.connection?.saveData;
 }
 
@@ -225,17 +227,26 @@ function autoplayTrailer() {
 
 if (canAutoplayTrailer()) {
   let automaticPreview = false;
+  let watchingPreview = true;
   let enoughOnscreen = !('IntersectionObserver' in window);
   let observer;
 
   function stopWatchingPreview() {
+    watchingPreview = false;
     observer?.disconnect();
     document.removeEventListener('visibilitychange', updateAutomaticPreview);
+    reducedMotion.removeEventListener?.('change', honorReducedMotion);
   }
 
   function pauseAutomaticPreview() {
     stopWatchingPreview();
     if (opening.muted && !opening.paused) opening.pause();
+  }
+
+  function honorReducedMotion() {
+    if (!reducedMotion.matches) return;
+    if (automaticPreview) pauseAutomaticPreview();
+    else stopWatchingPreview();
   }
 
   function updateAutomaticPreview() {
@@ -261,8 +272,10 @@ if (canAutoplayTrailer()) {
   });
 
   document.addEventListener('visibilitychange', updateAutomaticPreview);
+  reducedMotion.addEventListener?.('change', honorReducedMotion);
   if ('IntersectionObserver' in window) {
     observer = new IntersectionObserver(([entry]) => {
+      if (!watchingPreview) return;
       enoughOnscreen = entry.intersectionRatio >= 0.25;
       if (automaticPreview && !entry.isIntersecting) pauseAutomaticPreview();
       else updateAutomaticPreview();
