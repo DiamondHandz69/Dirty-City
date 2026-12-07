@@ -62,42 +62,75 @@ def local_path(url):
     return posixpath.normpath(unquote(parts.path).lstrip("/"))
 
 
-def mp4_has_fast_start(data):
-    """Check that the top-level movie metadata precedes the first media payload."""
+def mp4_boxes(data):
     offset = 0
-    found_metadata = False
     while offset + 8 <= len(data):
         size, box_type = struct.unpack_from(">I4s", data, offset)
         header_size = 8
         if size == 1:
             header_size = 16
             if offset + header_size > len(data):
-                return False
+                return
             size = struct.unpack_from(">Q", data, offset + 8)[0]
         elif size == 0:
             size = len(data) - offset
         if size < header_size or offset + size > len(data):
-            return False
-        if box_type == b"mdat":
-            return found_metadata
-        if box_type == b"moov":
-            found_metadata = True
+            return
+        yield box_type, data[offset + header_size:offset + size]
         offset += size
-    return False
 
 
-def check_episode_chapters(scene_starts, vtt):
-    cue_starts = []
+def mp4_display_duration(data):
+    """Read the movie header only when metadata precedes the media payload."""
+    metadata = None
+    for box_type, payload in mp4_boxes(memoryview(data)):
+        if box_type == b"moov":
+            metadata = payload
+        elif box_type == b"mdat":
+            break
+    else:
+        return None
+    if metadata is None:
+        return None
+    for box_type, header in mp4_boxes(metadata):
+        if box_type != b"mvhd" or not header:
+            continue
+        # Version 1 uses 64-bit creation, modification and duration fields.
+        if header[0] == 0 and len(header) >= 20:
+            scale, duration = struct.unpack_from(">II", header, 12)
+        elif header[0] == 1 and len(header) >= 32:
+            scale, duration = struct.unpack_from(">IQ", header, 20)
+        else:
+            return None
+        return Decimal(duration) / scale if scale and duration else None
+    return None
+
+
+def check_episode_chapters(scene_starts, vtt, duration):
     # Native chapter timestamps may include hours or start at minutes.
-    pattern = r"^(?:(\d{2,}):)?([0-5]\d):([0-5]\d\.\d{3})[ \t]+-->[ \t]+"
-    for hours, minutes, seconds in re.findall(pattern, vtt, re.MULTILINE):
-        cue_starts.append(int(hours or 0) * 3600 + int(minutes) * 60 + Decimal(seconds))
+    timestamp = r"(?:(\d{2,}):)?([0-5]\d):([0-5]\d\.\d{3})"
+
+    def seconds(parts):
+        hours, minutes, second = parts
+        return int(hours or 0) * 3600 + int(minutes) * 60 + Decimal(second)
+
+    ranges = [
+        (seconds(parts[:3]), seconds(parts[3:]))
+        for parts in re.findall(rf"^{timestamp}[ \t]+-->[ \t]+{timestamp}(?=[ \t]|$)", vtt, re.MULTILINE)
+    ]
+    cue_starts = [start for start, _ in ranges]
 
     if not scene_starts or any(not re.fullmatch(r"\d+(?:\.\d+)?", start or "") for start in scene_starts):
         return ["Episode 1 scene menu needs valid start times"]
     if [Decimal(start) for start in scene_starts] != cue_starts:
         native = ", ".join(map(str, cue_starts)) or "none"
         return [f"Episode 1 scene menu starts ({', '.join(scene_starts)}) differ from its chapter track ({native})"]
+    if any(end <= start for start, end in ranges) or any(
+        previous_end > start for (_, previous_end), (start, _) in zip(ranges, ranges[1:])
+    ):
+        return ["Episode 1 chapter ranges must have positive lengths and must not overlap"]
+    if duration is not None and abs(ranges[-1][1] - duration) > Decimal("0.001"):
+        return [f"Episode 1 chapter track ends at {ranges[-1][1]:.3f}s but the MP4 ends at {duration:.3f}s"]
     return []
 
 
@@ -197,27 +230,31 @@ def main():
     tracked = set(git("ls-tree", "-r", "--name-only", "-z", commit).split("\0"))
     errors, count = check(homepage, tracked)
     chapter_paths = [local_path(src) for src in homepage.episode_chapter_tracks]
+    vtt = None
     if len(chapter_paths) != 1 or chapter_paths[0] not in tracked:
         errors.append("Expected one tracked Episode 1 chapter file")
     else:
         vtt = git("show", f"{commit}:{chapter_paths[0]}")
-        errors.extend(check_episode_chapters(homepage.episode_scene_starts, vtt))
     episode_sources = [
         local_path(attrs.get("src") or "") for tag, attrs in homepage.tags
         if tag == "video" and attrs.get("id") == "episode-one-video"
     ]
+    duration = None
     if len(episode_sources) != 1 or episode_sources[0] not in tracked:
         errors.append("Expected one tracked Episode 1 video source")
     else:
         path = episode_sources[0]
         errors.extend(check_episode_links(homepage.tags, path))
         movie = subprocess.check_output(["git", "show", f"{commit}:{path}"])
-        if not mp4_has_fast_start(movie):
-            errors.append(f"{path} needs MP4 fast start for web playback. Re-export with -movflags +faststart.")
+        duration = mp4_display_duration(movie)
+        if duration is None:
+            errors.append(f"{path} needs readable movie metadata before its media payload. Re-export with -movflags +faststart.")
+    if vtt is not None:
+        errors.extend(check_episode_chapters(homepage.episode_scene_starts, vtt, duration))
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"Verified {count} tracked media paths, nine matching crew portrait and text intro controls, homepage control targets, and Episode 1 chapter timing, timestamp links, and MP4 fast start.")
+    print(f"Verified {count} tracked media paths, nine matching crew portrait and text intro controls, homepage control targets, and Episode 1 chapter timing through the end of the MP4, timestamp links, and MP4 fast start.")
     return 0
 
 
