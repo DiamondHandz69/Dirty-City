@@ -2,6 +2,7 @@ const opening = document.querySelector('#opening');
 const radio = document.querySelector('#radio');
 const radioButton = document.querySelector('#radio-button');
 const radioStatus = document.querySelector('#radio-status');
+const soundtrack = document.querySelector('#soundtrack-audio');
 const introDialog = document.querySelector('#intro-dialog');
 const introVideo = document.querySelector('#intro-video');
 const introPlaybackStatus = document.querySelector('#intro-playback-status');
@@ -33,15 +34,16 @@ function showRadioStatus(label) {
 }
 
 function syncRadio() {
-  const filmHasSound = radioEnabled && videos.some(isPlayingWithSound);
+  const soundtrackHasSound = soundtrack && isPlayingWithSound(soundtrack);
+  const featureHasSound = radioEnabled && (soundtrackHasSound || videos.some(isPlayingWithSound));
   if (radioEnabled) {
     let label = 'Radio on';
-    if (filmHasSound) label = 'Radio paused';
+    if (featureHasSound) label = 'Radio paused';
     else if (radio.paused || radioPlayAttempt) label = 'Loading radio…';
     else if (radioBuffering) label = 'Buffering radio…';
     showRadioStatus(label);
   }
-  if (!radioEnabled || filmHasSound) {
+  if (!radioEnabled || featureHasSound) {
     radioPlayAttempt = null;
     radioBuffering = false;
     radio.pause();
@@ -90,8 +92,20 @@ radio.addEventListener('error', () => {
   if (radioEnabled) setRadio(false, 'Retry radio');
 });
 
+if (soundtrack) {
+  soundtrack.addEventListener('play', () => {
+    for (const video of videos) video.pause();
+    syncRadio();
+  });
+
+  for (const event of ['pause', 'ended', 'volumechange', 'error']) {
+    soundtrack.addEventListener(event, syncRadio);
+  }
+}
+
 for (const video of videos) {
   video.addEventListener('play', () => {
+    soundtrack?.pause();
     for (const other of videos) {
       if (other !== video) other.pause();
     }

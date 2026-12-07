@@ -15,7 +15,7 @@
 <title>DIRTY CITY | The Christmas Heist</title>
 <link rel="preload" as="image" href="assets/movie/launch-poster.webp" fetchpriority="high">
 <link rel="stylesheet" href="cinema.css?v=heist-embers">
-<script src="cinema.js?v=reduced-motion" defer></script>
+<script src="cinema.js?v=dockside-audio" defer></script>
 <style>
 .episode-scenes{margin:12px 0}
 .episode-scenes ul{margin:8px 0 0;padding-inline-start:24px}
@@ -47,7 +47,7 @@
 .token-emblems-link{width:fit-content;min-height:44px;text-decoration:none}
 .token-emblems-link:hover .token-emblem{border-color:#ff9c9f}
 
-.dc-soundtrack-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;margin-top:14px}.dc-soundtrack-cover{display:block;width:100%;height:auto;border:1px solid #663a44;border-radius:10px;background:#090d14}.dc-soundtrack-track{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #633740;border-radius:8px;background:#12141a;margin-top:16px}.dc-soundtrack-track>span{color:#ff737b;font-size:1.6rem}.dc-soundtrack-track div{flex:1;min-width:0}.dc-soundtrack-track small{color:var(--muted)}.dc-soundtrack-track time{color:#ffb4aa;font-variant-numeric:tabular-nums}@media(max-width:760px){.dc-soundtrack-layout{grid-template-columns:1fr}}
+.dc-soundtrack-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;margin-top:14px}.dc-soundtrack-player{display:block;width:100%;margin-top:16px}@media(max-width:760px){.dc-soundtrack-layout{grid-template-columns:1fr}}
 
 .dc-album-art{position:relative;isolation:isolate;margin:0;overflow:hidden;aspect-ratio:1/1;border:1px solid #6b3b43;border-radius:10px;background:#0a0b10}.dc-album-art img{width:100%;height:100%;display:block;object-fit:cover}.dc-album-art::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(0deg,rgba(4,5,9,.96) 0%,rgba(4,5,9,.72) 18%,transparent 53%);pointer-events:none}.dc-album-art figcaption{position:absolute;z-index:1;left:6%;right:6%;bottom:5%;color:#f5f1e9;text-shadow:0 2px 8px #000}.dc-album-art figcaption small,.dc-album-art figcaption span{display:block;font-size:clamp(10px,1.4vw,14px);letter-spacing:.12em;font-weight:800}.dc-album-art figcaption strong{display:block;font-size:clamp(25px,4.2vw,48px);font-weight:900;letter-spacing:-.035em;line-height:1.03;margin:5px 0}.dc-album-art figcaption span{color:#ff8185}
 </style>
@@ -204,7 +204,7 @@
 <a href="#cast-reel"><small>03 · CAST REEL</small><strong>Meet all nine</strong></a>
 <a href="#scene-library"><small>04 · SCENES</small><strong>Explore the footage</strong></a>
 <a href="#chapter-two-cold-open"><small>05 · CHAPTER TWO</small><strong>Two Cases</strong></a>
-<a href="#soundtrack"><small>06 · SOUNDTRACK</small><strong>Last Ferry Out</strong><small>IN DEVELOPMENT</small></a>
+<a href="#soundtrack"><small>06 · SOUNDTRACK</small><strong>Last Ferry Out</strong><small>LISTEN NOW</small></a>
 </nav>
 <article class="feature" id="dc-film-feature"><video id="episode-one-video" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist continuous cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3>The continuous cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature">▶ Play Episode 1 preview</button><span id="episode-buffer-status" class="watch-note" role="status"></span><p class="watch-note">Preview cut · Full 15-minute episode in production</p><a class="intro-link" id="episode-radio-cue" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=24.8" data-episode-start="24.8" aria-controls="episode-one-video">Play the radio exchange</a>
 <details class="episode-scenes">
@@ -288,9 +288,21 @@
 <section class="wrap section project" id="roadmap" aria-labelledby="project-title">
 <h2 id="project-title">Project roadmap</h2>
 <div class="project-grid">
-<article id="progress" class="production-roadmap"><p class="eyebrow">SEASON ONE · PRODUCTION</p><h3>From trailer to series</h3><ol class="production-steps"><li><span class="production-state">WATCH NOW</span><h4>01 / Launch trailer</h4><p>The first look at the Christmas Heist.</p><a href="#opening">Watch trailer</a></li><li><span class="production-state">WATCH NOW</span><h4>02 / Meet the crew</h4><p>Nine character introductions in one cast reel.</p><a href="#cast-reel">Watch cast reel</a></li><li><span class="production-state production-wip">IN PRODUCTION</span><h4>03 / The first 15-minute film</h4><p>The continuous preview is available while the full episode is being built.</p><a href="#dc-film-feature">Watch Episode 1 preview</a></li><li><span class="production-state production-wip">STORY PREVIEW</span><h4>04 / The Missing Cargo</h4><p>Chapter Two introduces nine new characters and a harbor blackout.</p><a href="#next-chapter">Explore Chapter Two</a></li><li><span class="production-state production-wip">PLANNED</span><h4>05 / Weekly story additions</h4><p>New installments will continue the story as production progresses.</p></li><li><span class="production-state production-wip">IN DEVELOPMENT</span><h4>06 / Original soundtrack</h4><p>Last Ferry Out — Street Anthem (3:43) has been selected as the main theme.</p><a href="#soundtrack">Soundtrack progress</a></li></ol></article>
+<article id="progress" class="production-roadmap"><p class="eyebrow">SEASON ONE · PRODUCTION</p><h3>From trailer to series</h3><ol class="production-steps"><li><span class="production-state">WATCH NOW</span><h4>01 / Launch trailer</h4><p>The first look at the Christmas Heist.</p><a href="#opening">Watch trailer</a></li><li><span class="production-state">WATCH NOW</span><h4>02 / Meet the crew</h4><p>Nine character introductions in one cast reel.</p><a href="#cast-reel">Watch cast reel</a></li><li><span class="production-state production-wip">IN PRODUCTION</span><h4>03 / The first 15-minute film</h4><p>The continuous preview is available while the full episode is being built.</p><a href="#dc-film-feature">Watch Episode 1 preview</a></li><li><span class="production-state production-wip">STORY PREVIEW</span><h4>04 / The Missing Cargo</h4><p>Chapter Two introduces nine new characters and a harbor blackout.</p><a href="#next-chapter">Explore Chapter Two</a></li><li><span class="production-state production-wip">PLANNED</span><h4>05 / Weekly story additions</h4><p>New installments will continue the story as production progresses.</p></li><li><span class="production-state">LISTEN NOW</span><h4>06 / Original soundtrack</h4><p>Listen to the Dockside Instrumental. The vocal recording is in development.</p><a href="#soundtrack">Listen to Last Ferry Out</a></li></ol></article>
 
-<article id="soundtrack" class="production-roadmap" style="scroll-margin-top:80px;grid-column:1/-1" aria-labelledby="soundtrack-title"><p class="eyebrow">DIRTY CITY · ORIGINAL SOUNDTRACK</p><div class="dc-soundtrack-layout"><figure class="dc-album-art"><img src="assets/crew/realistic/dirty.webp" width="512" height="512" loading="lazy" alt="Dirty, the boss, wearing dark glasses and gold chains against a neon city skyline"><figcaption><small>DIRTY CITY · ORIGINAL SOUNDTRACK</small><strong>LAST FERRY OUT</strong><span>STREET ANTHEM</span></figcaption></figure><div><span class="production-state production-wip">IN DEVELOPMENT</span><h3 id="soundtrack-title">Last Ferry Out — Street Anthem</h3><p><strong>DIRTY CITY</strong> · Crew Cut 2 · 3:43 · 88 BPM</p><p>Dark cinematic hip-hop, heavy bass and the sound of a city that never lets you go.</p><p>The main theme for the Christmas Heist.</p><div class="dc-soundtrack-track"><span aria-hidden="true">♪</span><div><strong>Street Anthem</strong><br><small>Public playback pending release clearance</small></div><time datetime="PT3M43S">3:43</time></div><p class="watch-note">The existing site radio remains available.</p></div></div></article>
+<article id="soundtrack" class="production-roadmap" style="scroll-margin-top:80px;grid-column:1/-1" aria-labelledby="soundtrack-title">
+<p class="eyebrow">DIRTY CITY · ORIGINAL SOUNDTRACK</p>
+<div class="dc-soundtrack-layout">
+<figure class="dc-album-art"><img src="assets/crew/realistic/dirty.webp" width="512" height="512" loading="lazy" alt="Dirty, the boss, in dark glasses and gold chains"><figcaption><small>DIRTY CITY · ORIGINAL SOUNDTRACK</small><strong>LAST FERRY OUT</strong><span>DOCKSIDE INSTRUMENTAL</span></figcaption></figure>
+<div>
+<h3 id="soundtrack-title">Last Ferry Out — Dockside Instrumental</h3>
+<p><strong>Dirty City</strong> · 0:45 · 88 BPM</p>
+<audio id="soundtrack-audio" class="dc-soundtrack-player" controls preload="none" src="assets/audio/last-ferry-out-dockside.mp3" aria-labelledby="soundtrack-title"></audio>
+<p><a class="intro-link" href="assets/audio/last-ferry-out-dockside.mp3">Open MP3</a></p>
+<p class="watch-note">Vocal recording in development.</p>
+</div>
+</div>
+</article>
 <article id="join"><h3>Share Dirty City</h3><button type="button" id="share" data-share-url="" data-share-status="share-status">Share website</button><p id="share-status" role="status"></p></article>
 </div>
 </section>
