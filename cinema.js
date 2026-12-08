@@ -16,6 +16,7 @@ const crewIntros = [...document.querySelectorAll('.crew-grid .intro-link[data-in
 const introNavigation = [[introPrev, -1, 'Previous intro'], [introNext, 1, 'Next intro']];
 const videos = [...document.querySelectorAll('video')];
 const videoErrors = new Map();
+const shareRequests = new WeakMap();
 let radioEnabled = false;
 let radioPlayAttempt = null;
 let radioBuffering = false;
@@ -189,6 +190,7 @@ function playIntro(button) {
   introShare.disabled = !castCard;
   introShare.dataset.shareUrl = castCard?.id ?? '';
   introShare.dataset.shareTitle = button.dataset.name + ' | Dirty City';
+  shareRequests.delete(introShareStatus);
   introShareStatus.textContent = '';
   introVideo.setAttribute('aria-label', button.dataset.name + ' intro');
   introVideo.poster = button.dataset.poster;
@@ -234,6 +236,8 @@ for (const [control, step] of introNavigation) {
 
 introDialog.addEventListener('close', () => {
   if (introDialog.open) return;
+  shareRequests.delete(introShareStatus);
+  introShareStatus.textContent = '';
   introPlayAttempt = null;
   introPlaybackStatus.textContent = '';
   introVideo.pause();
@@ -366,7 +370,6 @@ if (teaserSound) {
   updateTeaserSound();
 }
 
-const shareRequests = new WeakMap();
 for (const button of document.querySelectorAll('[data-share-url]')) {
   button.addEventListener('click', async () => {
     const url = new URL('./', location.href);
@@ -376,7 +379,8 @@ for (const button of document.querySelectorAll('[data-share-url]')) {
     const request = Symbol();
     shareRequests.set(status, request);
     status.textContent = '';
-    const isCurrentShare = () => shareRequests.get(status) === request && button.dataset.shareUrl === shareTarget;
+    const isCurrentShare = () => shareRequests.get(status) === request
+      && button.dataset.shareUrl === shareTarget && (button !== introShare || introDialog.open);
 
     if (navigator.share) {
       try {
