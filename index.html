@@ -376,9 +376,16 @@ function syncSoundtrackPreviewButton() {
   soundtrackPreviewButton.textContent = soundtrackPreview.error ? 'Retry instrumental preview' : soundtrackPreview.ended ? '▶ Replay instrumental preview' : soundtrackPreview.paused ? (soundtrackPreview.currentTime > 0.25 ? '▶ Resume instrumental preview' : '▶ Play instrumental preview') : '❚❚ Pause instrumental preview';
 }
 soundtrackPreviewButton.addEventListener('click', () => {
-  if (!soundtrackPreview.paused && !soundtrackPreview.ended) { soundtrackPreview.pause(); return; }
+  if (!soundtrackPreview.error && !soundtrackPreview.paused && !soundtrackPreview.ended) {
+    soundtrackPreview.pause();
+    return;
+  }
+  const start = soundtrackPreview.ended ? 0 : soundtrackPreview.currentTime;
   if (soundtrackPreview.error) soundtrackPreview.load();
-  requestCinemaPlayback(soundtrackPreview, soundtrackPreviewStatus, soundtrackPreview.src, 'Open MP3 directly', syncSoundtrackPreviewButton);
+  if (soundtrackPreview.currentTime !== start) soundtrackPreview.currentTime = start;
+  const directUrl = new URL(soundtrackPreview.src);
+  if (start > 0.25) directUrl.hash = 't=' + start.toFixed(3);
+  requestCinemaPlayback(soundtrackPreview, soundtrackPreviewStatus, directUrl.href, 'Open MP3 directly', syncSoundtrackPreviewButton);
 });
 for (const event of ['play', 'pause', 'ended', 'error', 'seeked', 'emptied']) soundtrackPreview.addEventListener(event, syncSoundtrackPreviewButton);
 const episodePlayer = document.getElementById('episode-one-video');
