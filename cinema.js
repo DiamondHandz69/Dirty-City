@@ -326,13 +326,17 @@ if (teaserSound) {
   const teaserSoundStatus = document.querySelector('#teaser-sound-status');
   let soundAttempt;
   const updateTeaserSound = () => {
+    if (opening.error) {
+      teaserSound.textContent = 'Retry trailer with sound';
+      return;
+    }
     teaserSound.textContent = opening.ended
       ? 'Replay trailer with sound'
       : opening.paused ? 'Play trailer with sound'
       : isPlayingWithSound(opening) ? 'Mute trailer' : 'Turn trailer sound on';
   };
 
-  for (const event of ['playing', 'pause', 'ended', 'volumechange']) {
+  for (const event of ['play', 'playing', 'pause', 'ended', 'volumechange', 'error']) {
     opening.addEventListener(event, updateTeaserSound);
   }
 
@@ -341,6 +345,7 @@ if (teaserSound) {
     if (teaserSoundStatus) teaserSoundStatus.textContent = '';
   };
   opening.addEventListener('playing', clearTeaserSoundStatus);
+  opening.addEventListener('error', clearTeaserSoundStatus);
 
   teaserSound.addEventListener('click', () => {
     clearTeaserSoundStatus();
@@ -348,10 +353,11 @@ if (teaserSound) {
       opening.muted = true;
       return;
     }
+    const start = opening.ended ? 0 : opening.currentTime;
+    if (opening.error) opening.load();
+    if (opening.currentTime !== start) opening.currentTime = start;
     if (opening.volume === 0) opening.volume = 1;
     opening.muted = false;
-    if (opening.ended) opening.currentTime = 0;
-    const start = opening.currentTime;
     const attempt = opening.play();
     soundAttempt = attempt;
     attempt.catch(error => {
