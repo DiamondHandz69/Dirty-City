@@ -2,7 +2,20 @@
 Date: 2026-12-08. Production work order; no new footage has been rendered.
 
 ## Source and edit protection
-Use the latest Last Ferry: The Return iPhone cut (the approximately 3:30 review version), not the shorter website radio cut. The user-reported times below are review markers, not confirmed frame boundaries. Locate each defect in the actual master before editing; preserve original audio stems and export a separate revision. Do not overwrite the published cut until the replacement passes review.
+The inspected private review file is `Dirty-City-E1-Last-Ferry-The-Return-iPhone.mp4`, duration 4:08.479 at 24 fps, SHA-256 `7f29e4e1a46399a6c63c7386fe1fbc6a01d408579e77c47ae0088dc5ea9cf021`. Match the review file before applying timestamps. Preserve original audio stems and export a separate revision.
+
+### Shot locations verified in this review file
+
+Times below are elapsed media time. Frame samples identify these shots. The original defect report may refer to a different cut.
+
+| Reported marker | Verified shot | Edit decision |
+|---|---|---|
+| 0:17 pause | 0:11.646–0:19.521, Dirty beside the crate. His head and the background figure move through 0:17. | The 0:12–0:24 scan found no freeze or silence lasting 0.18 seconds or more at the tested thresholds. Check dialogue pacing by ear before making a trim. |
+| 1:45 floating truck | At 1:45 the truck is behind Jobber. The isolated rear truck shot starts at 1:46.646 and ends at 1:54.563. Rain and reflections obscure the tires from this angle. | Review the isolated rear shot for ground contact first. Keep the foreground Jobber coverage unless frame review identifies a defect there. |
+| Around 2:00 truck flips | Dread and the closed truck occupy the bridge wide from 1:54.563–1:58.521. At 2:00 the file is on Dread’s phone close-up, which ends at 2:02.521. | Check screen direction in the preceding wide. Keep the phone close-up unless the actual defect is reproduced. |
+| 3:23 SUV and glove exchange | The SUV is visible behind the red-clad worker in the short 3:21.854–3:22.771 shot. At 3:23 the file is on the worker alone in close-up. | Review the short SUV shot at frame level and preserve the worker’s reaction if the fault is isolated to the SUV. |
+
+Freeze threshold was −47 dB and silence threshold was −42 dB. This pass located the shots and did not render a repair.
 
 | Review marker | Repair | Replacement target |
 |---|---|---|
