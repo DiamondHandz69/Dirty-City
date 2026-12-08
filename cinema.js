@@ -312,7 +312,7 @@ if (canAutoplayTrailer()) {
     observer = new IntersectionObserver(([entry]) => {
       if (!watchingPreview) return;
       enoughOnscreen = entry.intersectionRatio >= 0.25;
-      if (automaticPreview && !entry.isIntersecting) pauseAutomaticPreview();
+      if (automaticPreview && !enoughOnscreen) pauseAutomaticPreview();
       else updateAutomaticPreview();
     }, {threshold: [0, 0.25]});
     observer.observe(opening);
