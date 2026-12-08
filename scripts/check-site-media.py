@@ -19,8 +19,8 @@ class Homepage(HTMLParser):
         self.cast_card = None
         self.details = []
         self.episode_scene_starts = []
-        self.in_episode_video = False
-        self.episode_chapter_tracks = []
+        self.video_id = None
+        self.chapter_tracks = {}
         self.feed(html)
         self.close()
 
@@ -28,9 +28,9 @@ class Homepage(HTMLParser):
         attrs = dict(attrs)
         self.tags.append((tag, attrs))
         if tag == "video":
-            self.in_episode_video = attrs.get("id") == "episode-one-video"
-        if self.in_episode_video and tag == "track" and attrs.get("kind") == "chapters":
-            self.episode_chapter_tracks.append(attrs.get("src") or "")
+            self.video_id = attrs.get("id")
+        if self.video_id and tag == "track" and attrs.get("kind") == "chapters":
+            self.chapter_tracks.setdefault(self.video_id, []).append(attrs.get("src") or "")
         if tag == "details":
             self.details.append("episode-scenes" in (attrs.get("class") or "").split())
         if "data-episode-start" in attrs and any(self.details):
@@ -42,7 +42,7 @@ class Homepage(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "video":
-            self.in_episode_video = False
+            self.video_id = None
         if tag == "details" and self.details:
             self.details.pop()
         if tag == "article":
@@ -106,7 +106,7 @@ def mp4_display_duration(data):
     return None
 
 
-def check_episode_chapters(scene_starts, vtt, duration):
+def check_chapters(label, scene_starts, vtt, duration):
     # Native chapter timestamps may include hours or start at minutes.
     timestamp = r"(?:(\d{2,}):)?([0-5]\d):([0-5]\d\.\d{3})"
 
@@ -121,32 +121,38 @@ def check_episode_chapters(scene_starts, vtt, duration):
     cue_starts = [start for start, _ in ranges]
 
     if not scene_starts or any(not re.fullmatch(r"\d+(?:\.\d+)?", start or "") for start in scene_starts):
-        return ["Episode 1 scene menu needs valid start times"]
+        return [f"{label} scene menu needs valid start times"]
     if [Decimal(start) for start in scene_starts] != cue_starts:
         native = ", ".join(map(str, cue_starts)) or "none"
-        return [f"Episode 1 scene menu starts ({', '.join(scene_starts)}) differ from its chapter track ({native})"]
+        return [f"{label} scene menu starts ({', '.join(scene_starts)}) differ from its chapter track ({native})"]
     if any(end <= start for start, end in ranges) or any(
         previous_end > start for (_, previous_end), (start, _) in zip(ranges, ranges[1:])
     ):
-        return ["Episode 1 chapter ranges must have positive lengths and must not overlap"]
+        return [f"{label} chapter ranges must have positive lengths and must not overlap"]
     if duration is not None and abs(ranges[-1][1] - duration) > Decimal("0.001"):
-        return [f"Episode 1 chapter track ends at {ranges[-1][1]:.3f}s but the MP4 ends at {duration:.3f}s"]
+        return [f"{label} chapter track ends at {ranges[-1][1]:.3f}s but the MP4 ends at {duration:.3f}s"]
     return []
 
 
-def check_episode_links(tags, video_path):
+def check_timestamp_links(tags, video_path, video_id, start_attribute, label):
     errors = []
     for tag, attrs in tags:
-        if "data-episode-start" not in attrs:
+        if start_attribute not in attrs:
             continue
-        start = attrs["data-episode-start"] or ""
+        start = attrs[start_attribute] or ""
         href = attrs.get("href") or ""
         target = urlsplit(href).fragment
         match = re.fullmatch(r"t=(\d+(?:\.\d+)?)", target)
-        if (tag != "a" or local_path(href) != video_path or not match
+        if (tag != "a" or attrs.get("aria-controls") != video_id
+                or local_path(href) != video_path or not match
                 or not re.fullmatch(r"\d+(?:\.\d+)?", start)
                 or Decimal(match[1]) != Decimal(start)):
-            errors.append(f"Episode 1 shortcut at {start}s must link to {video_path} at the same time")
+            errors.append(f"{label} shortcut at {start}s must control #{video_id} and link to {video_path} at the same time")
+    return errors
+
+
+def check_episode_downloads(tags, video_path):
+    errors = []
     for link_id, download in (("episode-open-mp4", False), ("episode-download-mp4", True)):
         links = [attrs for tag, attrs in tags if tag == "a" and attrs.get("id") == link_id]
         if len(links) != 1:
@@ -245,32 +251,46 @@ def main():
     homepage = Homepage(git("show", f"{commit}:index.html"))
     tracked = set(git("ls-tree", "-r", "--name-only", "-z", commit).split("\0"))
     errors, count = check(homepage, tracked)
-    chapter_paths = [local_path(src) for src in homepage.episode_chapter_tracks]
-    vtt = None
-    if len(chapter_paths) != 1 or chapter_paths[0] not in tracked:
-        errors.append("Expected one tracked Episode 1 chapter file")
-    else:
-        vtt = git("show", f"{commit}:{chapter_paths[0]}")
-    episode_sources = [
-        local_path(attrs.get("src") or "") for tag, attrs in homepage.tags
-        if tag == "video" and attrs.get("id") == "episode-one-video"
+    cast_starts = [
+        attrs["data-cast-reel-start"] for _, attrs in homepage.tags if "data-cast-reel-start" in attrs
     ]
-    duration = None
-    if len(episode_sources) != 1 or episode_sources[0] not in tracked:
-        errors.append("Expected one tracked Episode 1 video source")
-    else:
-        path = episode_sources[0]
-        errors.extend(check_episode_links(homepage.tags, path))
-        movie = subprocess.check_output(["git", "show", f"{commit}:{path}"])
-        duration = mp4_display_duration(movie)
-        if duration is None:
-            errors.append(f"{path} needs readable movie metadata before its media payload. Re-export with -movflags +faststart.")
-    if vtt is not None:
-        errors.extend(check_episode_chapters(homepage.episode_scene_starts, vtt, duration))
+    if len(cast_starts) != 9:
+        errors.append("Expected nine cast reel chapter shortcuts")
+    chaptered_videos = (
+        ("Episode 1", "episode-one-video", "data-episode-start", homepage.episode_scene_starts),
+        ("Cast reel", "cast-reel-video", "data-cast-reel-start", cast_starts),
+    )
+    for label, video_id, start_attribute, scene_starts in chaptered_videos:
+        chapter_paths = [local_path(src) for src in homepage.chapter_tracks.get(video_id, [])]
+        vtt = None
+        if len(chapter_paths) != 1 or chapter_paths[0] not in tracked:
+            errors.append(f"Expected one tracked {label} chapter file")
+        else:
+            vtt = git("show", f"{commit}:{chapter_paths[0]}")
+
+        sources = [
+            local_path(attrs.get("src") or "") for tag, attrs in homepage.tags
+            if tag == "video" and attrs.get("id") == video_id
+        ]
+        duration = None
+        if len(sources) != 1 or sources[0] not in tracked:
+            errors.append(f"Expected one tracked {label} video source")
+        else:
+            path = sources[0]
+            errors.extend(check_timestamp_links(homepage.tags, path, video_id, start_attribute, label))
+            if video_id == "episode-one-video":
+                errors.extend(check_episode_downloads(homepage.tags, path))
+            movie = subprocess.check_output(["git", "show", f"{commit}:{path}"])
+            duration = mp4_display_duration(movie)
+            if duration is None:
+                errors.append(f"{path} needs readable movie metadata before its media payload. Re-export with -movflags +faststart.")
+
+        if vtt is not None:
+            errors.extend(check_chapters(label, scene_starts, vtt, duration))
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"Verified {count} tracked media paths, nine matching crew portrait and text intro controls, homepage control targets, and Episode 1 chapter timing through the end of the MP4, timestamp links, and MP4 fast start.")
+    print(f"Verified {count} tracked media paths, nine matching crew portrait and text intro controls, homepage control targets, and synchronized chapter timing, timestamp links, and MP4 fast start for Episode 1 and the cast reel.")
     return 0
 
 
