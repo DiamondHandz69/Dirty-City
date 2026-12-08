@@ -1,0 +1,26 @@
+# Chapter Two — The Duplicate action pickup
+
+The existing eight-second **Two Cases** cold open leads into this 20-second sequence. Timecodes below start at the new footage. The website script supplies the scene order and Whitewake's radio exchange. This pass replaces the earlier staging of the diner continuation. Nadya and Sheikh can enter in the following scene after the cut to black.
+
+| New footage | Picture | Dialogue and sound |
+| --- | --- | --- |
+| 0:00–0:05 | Connect strides down the aisle and stops hard beside the nearest booth. The two cases are already on the floor where we left them. | Whitewake, on radio: “Connect, the harbor's dark.” Wet shoes against tile, rain through the glass. |
+| 0:05–0:10 | Connect raises his phone, checks the manifest, then looks between the cases. Add the two matching signatures in post. | Connect: “Two cases. I only signed for one.” |
+| 0:10–0:15 | A figure crosses the wet window reflection. Connect pivots and takes two fast steps toward the glass. The street beyond is already empty. | Whitewake: “Then who's on the other end of this call?” A booth rattles as Connect brushes past. |
+| 0:15–0:20 | Connect stops short of the window. The phone vibrates in his hand. Cut tight for the incoming call, then to black on the last word. | Dirty, on phone: “Tell me you haven't opened them.” |
+
+## Flow prompts
+
+Use the approved Connect portrait and a frame from the existing diner clip as references across the batch. Generate each shot separately as eight seconds, 16:9, silent. Trim to five seconds in assembly and record dialogue separately.
+
+1. **Aisle approach.** Photoreal live-action thriller, rainy waterfront diner at night. Low shoulder-height tracking shot as Connect moves briskly between red booths and stops beside the nearest booth. Match the approved face, short spiky black hair, amber-tinted glasses and black jacket with gold dragon embroidery. Match the reference floor pattern, window position, two closed scuffed metal cases on the tile and red neon reflections. Realistic foot contact and one continuous forward move. End with Connect looking down the aisle.
+2. **Manifest check.** Tight three-quarter view of Connect beside the same booth. One clear motion as he raises the phone from chest height and then shifts his gaze from the screen to the cases. Preserve the grip, wardrobe and screen direction. The phone screen is plain and dark enough to track in post. Keep the face in focus. No generated text.
+3. **Window pivot.** Medium-wide view facing the same rain-covered window, with the red booths defining the aisle. A background silhouette passes once in the glass reflection. Connect turns naturally, takes two quick steps toward the window, then stops. A short lateral camera move follows his body and settles, with both feet grounded and the light and reflections consistent. The exterior is empty at the end of the shot. Keep the silhouette indistinct.
+4. **Incoming call.** Tight insert of the same phone in Connect's hand at the window. His thumb stays clear of the screen. A single vibration is visible while the camera holds steady. Wet red neon and the two closed cases remain soft in the background. Leave space to add Dirty's incoming-call screen in post. No generated lettering.
+
+## Assembly and review
+
+- Cut the cold open straight into the aisle approach. Use each piece of footage once. Hold the established red neon and gritty, realistic grade. Keep the cases closed and stationary, with the scuffed case nearest Connect throughout.
+- Use the established Connect, Whitewake and Dirty deliveries. Keep Dirty's line offscreen, filtered through the phone. Hang the final syllable over the first frames of black. Audition any voiced line against its finished cut before mixing.
+- Check the two fast moves for grounded feet, a stable phone grip, continuous geography and believable reflections. Check the dialogue on a phone speaker. Export an H.264/AAC fast-start MP4 for iPhone review.
+- Use the previously approved allowance of up to 100 Flow credits for this batch, within the 700-credit Phase One total. Check live balance and per-generation cost before submitting. Generate the aisle approach and window pivot first to validate motion, then the inserts. Retry only failed shots within the allowance. Record actual spend with the selected takes.
