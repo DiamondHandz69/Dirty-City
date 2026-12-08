@@ -21,7 +21,7 @@
 #episode-next-watch summary{padding-block:12px;font-weight:750}
 .episode-scenes ul{margin:8px 0 0;padding-inline-start:24px}
 #dc-film-feature a[data-episode-start]{display:inline-flex;align-items:center;min-height:44px;text-align:start}
-.episode-scenes a[aria-current="true"]{border-color:var(--red);box-shadow:inset 3px 0 var(--red);text-decoration:underline}
+:is(.episode-scenes,#cast-reel) a[aria-current="true"]{border-color:var(--red);box-shadow:inset 3px 0 var(--red);text-decoration:underline}
 .episode-scenes li+li{margin-top:8px}
 .episode-scenes li p{margin:0}
 .episode-scenes time{font-variant-numeric:tabular-nums}
@@ -410,7 +410,9 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
   }
 
   if (control.dataset.cinemaPlay === 'cast-reel') {
-    for (const cue of document.querySelectorAll('[data-cast-reel-start]')) {
+    const cues = Array.from(document.querySelectorAll('[data-cast-reel-start]'));
+    watchCurrentScene(player, cues.map(link => ({link, start: Number(link.dataset.castReelStart)})));
+    for (const cue of cues) {
       cue.addEventListener('click', event => {
         if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
         event.preventDefault();
@@ -459,30 +461,33 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
 
 const episodeNextWatch = document.getElementById('episode-next-watch');
 
-const episodeScenes = Array.from(document.querySelectorAll('.episode-scenes [data-episode-start]'), link => ({
+function watchCurrentScene(player, scenes) {
+  let currentScene;
+
+  function updateCurrentScene() {
+    let scene;
+    if (player.readyState > 0) {
+      for (const candidate of scenes) {
+        if (candidate.start > player.currentTime) break;
+        scene = candidate.link;
+      }
+    }
+    if (scene === currentScene) return;
+    currentScene?.removeAttribute('aria-current');
+    scene?.setAttribute('aria-current', 'true');
+    currentScene = scene;
+  }
+
+  for (const event of ['loadedmetadata', 'timeupdate', 'seeked', 'ended', 'emptied']) {
+    player.addEventListener(event, updateCurrentScene);
+  }
+  updateCurrentScene();
+}
+
+watchCurrentScene(episodePlayer, Array.from(document.querySelectorAll('.episode-scenes [data-episode-start]'), link => ({
   link,
   start: Number(link.dataset.episodeStart)
-}));
-let currentEpisodeScene;
-
-function updateEpisodeScene() {
-  let scene;
-  if (episodePlayer.readyState > 0) {
-    for (const candidate of episodeScenes) {
-      if (candidate.start > episodePlayer.currentTime) break;
-      scene = candidate.link;
-    }
-  }
-  if (scene === currentEpisodeScene) return;
-  currentEpisodeScene?.removeAttribute('aria-current');
-  scene?.setAttribute('aria-current', 'true');
-  currentEpisodeScene = scene;
-}
-
-for (const event of ['loadedmetadata', 'timeupdate', 'seeked', 'ended', 'emptied']) {
-  episodePlayer.addEventListener(event, updateEpisodeScene);
-}
-updateEpisodeScene();
+})));
 
 episodePlayer.addEventListener('ended', () => {
   episodeNextWatch.open = true;
