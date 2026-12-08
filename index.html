@@ -334,8 +334,8 @@
 <button type="button" class="primary" id="soundtrack-play" aria-controls="soundtrack-audio">▶ Play instrumental preview</button>
 <audio id="soundtrack-audio" class="dc-soundtrack-player" controls preload="none" src="assets/audio/last-ferry-out-dockside.mp3" aria-labelledby="soundtrack-title"></audio>
 <p id="soundtrack-playback-status" class="watch-note cinema-play-status" role="status"></p>
-<div class="episode-actions"><a class="intro-link" href="assets/audio/last-ferry-out-dockside.mp3">Open MP3 directly</a><button type="button" class="intro-link" data-share-url="#soundtrack" data-share-title="Last Ferry Out — Dockside Instrumental | Dirty City" data-share-status="soundtrack-share-status">Share instrumental preview</button></div>
-<p id="soundtrack-share-status" class="watch-note" role="status"></p><p class="watch-note">On iPhone, tap Play or open the MP3 directly if the embedded player cannot load.</p>
+<div class="episode-actions"><a class="intro-link" href="assets/audio/last-ferry-out-dockside.mp3">Open MP3 directly</a><a class="intro-link" href="assets/audio/last-ferry-out-dockside.mp3" download="Dirty-City-Last-Ferry-Out-Dockside.mp3">Download instrumental (MP3)</a><button type="button" class="intro-link" data-share-url="#soundtrack" data-share-title="Last Ferry Out — Dockside Instrumental | Dirty City" data-share-status="soundtrack-share-status">Share instrumental preview</button></div>
+<p id="soundtrack-share-status" class="watch-note" role="status"></p><p class="watch-note">On iPhone, tap Play, open the MP3 directly, or download it to Files. This is the 45-second instrumental, not the full vocal recording.</p>
 <p class="watch-note">Vocal recording in development.</p>
 </div>
 </div>
@@ -352,14 +352,14 @@ const soundtrackPreview = document.getElementById('soundtrack-audio');
 const soundtrackPreviewButton = document.getElementById('soundtrack-play');
 const soundtrackPreviewStatus = document.getElementById('soundtrack-playback-status');
 function syncSoundtrackPreviewButton() {
-  soundtrackPreviewButton.textContent = soundtrackPreview.paused || soundtrackPreview.ended ? '▶ Play instrumental preview' : '❚❚ Pause instrumental preview';
+  soundtrackPreviewButton.textContent = soundtrackPreview.error ? 'Retry instrumental preview' : soundtrackPreview.ended ? '▶ Replay instrumental preview' : soundtrackPreview.paused ? (soundtrackPreview.currentTime > 0.25 ? '▶ Resume instrumental preview' : '▶ Play instrumental preview') : '❚❚ Pause instrumental preview';
 }
 soundtrackPreviewButton.addEventListener('click', () => {
   if (!soundtrackPreview.paused && !soundtrackPreview.ended) { soundtrackPreview.pause(); return; }
   if (soundtrackPreview.error) soundtrackPreview.load();
   requestCinemaPlayback(soundtrackPreview, soundtrackPreviewStatus, soundtrackPreview.src, 'Open MP3 directly', syncSoundtrackPreviewButton);
 });
-for (const event of ['play', 'pause', 'ended', 'error']) soundtrackPreview.addEventListener(event, syncSoundtrackPreviewButton);
+for (const event of ['play', 'pause', 'ended', 'error', 'seeked', 'emptied']) soundtrackPreview.addEventListener(event, syncSoundtrackPreviewButton);
 const episodePlayer = document.getElementById('episode-one-video');
 const episodeBufferStatus = document.getElementById('episode-buffer-status');
 const cinemaPlayAttempts = new WeakMap();
