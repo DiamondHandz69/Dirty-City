@@ -1,0 +1,38 @@
+# Episode 1 — picture repair and voice continuity pass
+Date: 2026-12-08. Production work order; no new footage has been rendered.
+
+## Source and edit protection
+Use the latest Last Ferry: The Return iPhone cut (the approximately 3:30 review version), not the shorter website radio cut. The user-reported times below are review markers, not confirmed frame boundaries. Locate each defect in the actual master before editing; preserve original audio stems and export a separate revision. Do not overwrite the published cut until the replacement passes review.
+
+| Review marker | Repair | Replacement target |
+|---|---|---|
+| Opening | Dirty's first line starts after visible mouth movement | Align original approved audio to first matching mouth articulation; if timing cannot be matched naturally, cut to a listening reaction or radio insert over the line. |
+| 0:17 | Unnatural pause | Check for duplicated/frozen frames, preserve dialogue and ambient continuity; remove only the actual redundant hold. |
+| 1:45 | Truck appears to float over water | Replace only defective shot with grounded side view, all tires firmly on wet concrete, visible contact shadows, dock edge beyond truck. |
+| Around 2:00 | Truck flips/reverses unnaturally | Stable grounded truck, consistent facing and screen direction; no flip, reverse motion, morphing or wheel sliding. |
+| Near 3:23 and glove exchange | SUV distortion and red-hatted worker's missing lower body | Review latest cut first; replace remaining defective frames with a complete-body worker shot and a separate mitten insert. |
+
+## Targeted picture generation prompts (silent, 16:9)
+1. Dock geography (8 s): Photoreal live-action crime thriller, same freight truck from approved reference stationary on a rain-slick concrete pier at night, camera at wheel height, every visible tire planted on the pavement, natural suspension, contact shadows and reflections. Harbor water beyond a clearly visible curb, steady restrained camera, unchanged paint and cab orientation, no captions, no floating.
+2. Truck transition (8 s): Same vehicle and exact dock geography, locked medium-wide three-quarter angle, truck either stationary or moving slowly forward in established screen direction as the cut requires. Consistent axle positions and body geometry, realistic wheel rotation, no reversal or flipping, no camera orbit.
+3. Red-hatted dock worker (8 s): Same approved worker and red rainwear, full-length view from hat to both boots, standing securely on wet concrete near the parked truck. She takes one natural step and raises the yellow mitten. Keep both legs and feet visible, anatomy consistent, static medium-wide camera, no clipping through truck or ground. If whole-body generation fails, use a separate clean mitten insert rather than an invalid body shot.
+
+## Voice audition candidates (not approved replacements)
+- Nadya: Russian-native female voice, composed low-register English delivery, restrained Russian accent. HeyGen public candidate Svetlana (ru-RU), voice ID e73c775c2e6f4400a125dd6ee2f07e2e. Audition line: "The harbor went dark before the call came in. Someone was expecting us."
+- Jobber: Nigerian English male voice, grounded conversational delivery, controlled intensity. HeyGen public candidate Chidi (en-NG), voice ID 49a8e7dda6a049f490f888546abee4bf. Audition line: "That shipment was already missing when I got there. Somebody changed the paperwork."
+- These are candidates, not recovered original voices. Verify the English accents by listening before any replacement. No imitation of a specific real person.
+- Preserve La Jefa's approved Mexican delivery unchanged. Preserve Dirty's approved Colombian delivery; adjust synchronization rather than recast. Keep other established character voices and portraits.
+- Record dialogue independently of picture, retain room tone and radio filtering where applicable; cut against actual word timing.
+
+## Chapter Two continuation — after Two Cases
+Three new shots, approximately 20 seconds total, not a repeat of the existing cold open:
+1. 0–7 s: Connect enters the empty waterfront diner, amber glasses and black jacket with gold dragon embroidery matching original portrait. Wet window, red booths. He notices two cases without touching them. Silent.
+2. 7–14 s: Close on Connect at the booth, phone screen left unlettered for post. Offscreen Nadya: "Don't open either one. The second signature isn't yours." Use approved voice only; otherwise leave silent for assembly.
+3. 14–20 s: Cut to Sheikh in a dim workspace looking at a suddenly blank monitor; use approved design, natural hand movement. Sheikh: "We're not the only ones looking for it." Cut to black after the line.
+Picture and dialogue separate; do not reveal the contents of the cases yet. Preserve established neon color grade and previous scene geography.
+
+## Acceptance gates
+Frame-step each replacement at start, midpoint, and end and across both edit joins; no malformed anatomy, floating tires, reversed travel, visible warping, or reused frames. Check all speech timing with the audio waveform and listen for unnatural cut joins. Export H.264/yuv420p + AAC, fast-start MP4 for iPhone. Preserve current live website until the corrected video is actually verified. No Google Flow credit expenditure is recorded for this preparation pass.
+
+## Soundtrack
+The completed joined vocal cut selected for evaluation is approximately 4:43 (Suno clip 17ac0729-2b42-4e16-991c-0bc32c3cc37c). Suno download check returned requires_credit with zero download credits remaining. Keep existing website instrumental intact; do not expose a personal Suno profile, temporary signed URL, or falsely label the instrumental as the full song. Once an authorized MP3 is available, strip personal metadata, confirm public distribution rights, host locally, and test direct and embedded iPhone playback.
