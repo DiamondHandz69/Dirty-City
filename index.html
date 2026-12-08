@@ -283,7 +283,7 @@
 <p class="eyebrow">Chapter 02 · Script preview · Footage in production</p>
 <h3 id="chapter-two-next-title">The Duplicate</h3>
 <p>Minutes after the blackout, Connect steps into the waterfront diner. Rain runs down the windows. Two identical cases wait beneath the red neon. On his phone, the missing shipment's manifest shows his signature twice.</p>
-<details>
+<details id="chapter-two-script">
 <summary>Read the next scene</summary>
 <p><strong>Whitewake (radio):</strong> “Connect, I'm over the harbor. Every light is out.”</p>
 <p><strong>Connect:</strong> “I'm looking at two cases. I only signed for one.”</p>
@@ -569,8 +569,12 @@ function syncChapterDisclosure() {
   revealChapter.setAttribute('aria-expanded', String(chapterCast.open));
 }
 
-function openLinkedChapterCast() {
+function openLinkedChapterSection() {
   const hash = location.hash;
+  if (hash === '#chapter-two-next-scene') {
+    document.getElementById('chapter-two-script').open = true;
+    return;
+  }
   const target = document.getElementById(hash.slice(1));
   let focusTarget;
   if (target === chapterCast) {
@@ -589,17 +593,17 @@ function openLinkedChapterCast() {
   });
 }
 
-openLinkedChapterCast();
+openLinkedChapterSection();
 syncChapterDisclosure();
 chapterCast.addEventListener('toggle', syncChapterDisclosure);
 // Restore focus after the browser finishes its initial fragment navigation.
-window.addEventListener('pageshow', openLinkedChapterCast, {once: true});
-window.addEventListener('hashchange', openLinkedChapterCast);
+window.addEventListener('pageshow', openLinkedChapterSection, {once: true});
+window.addEventListener('hashchange', openLinkedChapterSection);
 
 revealChapter.addEventListener('click', event => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   chapterCast.open = true;
-  if (location.hash === '#chapter-cast') openLinkedChapterCast();
+  if (location.hash === '#chapter-cast') openLinkedChapterSection();
 });
 </script>
 </body>
