@@ -18,6 +18,7 @@
 <script src="cinema.js?v=intro-reopen" defer></script>
 <style>
 .episode-scenes{margin:12px 0}
+#episode-next-watch summary{padding-block:12px;font-weight:750}
 .episode-scenes ul{margin:8px 0 0;padding-inline-start:24px}
 #dc-film-feature a[data-episode-start]{display:inline-flex;align-items:center;min-height:44px;text-align:start}
 .episode-scenes a[aria-current="true"]{border-color:var(--red);box-shadow:inset 3px 0 var(--red);text-decoration:underline}
@@ -217,10 +218,12 @@
 <li><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=32.938" data-episode-start="32.938" aria-controls="episode-one-video">La Jefa's reply</a> <time datetime="PT32.938S">0:32</time><p>La Jefa answers from behind a rain-streaked windshield.</p></li>
 </ul>
 </details>
-<a class="intro-link" href="#next-chapter">Read the Chapter Two preview</a><div id="episode-next-watch" class="watch-note" hidden>
-<p><strong>Next in Episode 1 · In production</strong><br>La Jefa finds a clue in a freight tag. Connect checks the shipping manifest, and Dread watches the harbor go dark.</p>
+<details id="episode-next-watch" class="watch-note">
+<summary>Next in Episode 1 · In production</summary>
+<p>La Jefa finds a clue in a freight tag. Connect checks the shipping manifest, and Dread watches the harbor go dark.</p>
 <a class="intro-link" href="#chapter-two-cold-open">Watch the Chapter Two cold open</a>
-</div>
+</details>
+<a class="intro-link" href="#next-chapter">Read the Chapter Two preview</a>
 <div class="episode-actions"><button type="button" class="intro-link" data-share-url="#dc-film-feature" data-share-title="The Christmas Heist — Episode 1 preview | Dirty City" data-share-status="episode-share-status">Share Episode 1 preview</button><button type="button" class="intro-link" data-share-url="#episode-radio-cue" data-share-title="Dirty and La Jefa’s radio exchange | Dirty City" data-share-status="episode-share-status">Share radio exchange</button><a class="intro-link" id="episode-open-mp4" href="assets/movie/dirty-city-episode-1-radio-cut.mp4">Open Episode 1 preview (MP4)</a><a class="intro-link" id="episode-download-mp4" href="assets/movie/dirty-city-episode-1-radio-cut.mp4" download="Dirty-City-Episode-1-Preview.mp4">Download Episode 1 preview (MP4)</a></div><p id="episode-share-status" role="status" class="watch-note"></p></div></article>
 <article class="feature" id="cast-reel"><video controls playsinline preload="none" src="assets/movie/dirty-city-cast-reel.mp4" poster="assets/movie/cast-reel-poster.webp" aria-label="Dirty City cast reel"></video><div class="feature-copy"><h3>Meet the crew in 81 seconds</h3><p>Watch all nine character intros in one video.</p><button type="button" class="primary cinema-play" data-cinema-play="cast-reel">▶ Play cast reel</button></div></article>
 <div class="scene-heading" id="scene-library"><p class="eyebrow">FROM THE FILM</p><h3>Scene collection</h3><p class="scene-library-note">Three scenes from the Dirty City universe. Choose a scene to watch with sound, right here.</p></div>
@@ -429,7 +432,7 @@ for (const event of ['loadedmetadata', 'timeupdate', 'seeked', 'ended', 'emptied
 updateEpisodeScene();
 
 episodePlayer.addEventListener('ended', () => {
-  episodeNextWatch.hidden = false;
+  episodeNextWatch.open = true;
 });
 
 const episodeRadioCue = document.getElementById('episode-radio-cue');
