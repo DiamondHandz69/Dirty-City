@@ -79,7 +79,7 @@
 <style>
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
 .hero-actions > a{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
-#dc-film-feature,#cast-reel,#launch,#episode-radio-cue,#chapter-two-cold-open{scroll-margin-top:80px}
+#dc-film-feature,#cast-reel,#launch,#episode-radio-cue,#episode-next-watch,#chapter-two-cold-open{scroll-margin-top:80px}
 .token-panel{padding:clamp(20px,4vw,38px);background:var(--panel);border:1px solid var(--edge);border-top:2px solid var(--red)}
 .token-panel .token-emblems{margin-top:0}
 .token-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin:20px 0 0}
@@ -224,7 +224,11 @@
 <details id="episode-next-watch" class="watch-note">
 <summary>Next in Episode 1 · In production</summary>
 <p>La Jefa finds a clue in a freight tag. Connect checks the shipping manifest, and Dread watches the harbor go dark.</p>
+<div class="episode-actions">
 <a class="intro-link" href="#chapter-two-cold-open">Watch the Chapter Two cold open</a>
+<button type="button" class="intro-link" data-share-url="#episode-next-watch" data-share-title="Next in Episode 1 | Dirty City" data-share-status="episode-next-share-status">Share what’s next</button>
+</div>
+<p id="episode-next-share-status" class="watch-note" role="status"></p>
 </details>
 <a class="intro-link" href="#next-chapter">Read the Chapter Two preview</a>
 <div class="episode-actions"><button type="button" class="intro-link" data-share-url="#dc-film-feature" data-share-title="The Christmas Heist — Episode 1 preview | Dirty City" data-share-status="episode-share-status">Share Episode 1 preview</button><button type="button" class="intro-link" data-share-url="#episode-radio-cue" data-share-title="Dirty and La Jefa’s radio exchange | Dirty City" data-share-status="episode-share-status">Share radio exchange</button><a class="intro-link" id="episode-open-mp4" href="assets/movie/dirty-city-episode-1-radio-cut.mp4">Open Episode 1 preview (MP4)</a><a class="intro-link" id="episode-download-mp4" href="assets/movie/dirty-city-episode-1-radio-cut.mp4" download="Dirty-City-Episode-1-Preview.mp4">Download Episode 1 preview (MP4)</a></div><p id="episode-share-status" role="status" class="watch-note"></p></div></article>
@@ -500,8 +504,12 @@ episodePlayer.addEventListener('ended', () => {
   episodeNextWatch.open = true;
 });
 
-function cueLinkedEpisodeScene() {
+function openEpisodeDeepLink() {
   const hash = location.hash;
+  if (hash === '#episode-next-watch') {
+    episodeNextWatch.open = true;
+    return;
+  }
   if (hash !== '#episode-radio-cue' && hash !== '#episode-la-jefa-cue') return;
   const cue = document.getElementById(hash.slice(1));
   if (episodePlayer.paused) episodePlayer.currentTime = Number(cue.dataset.episodeStart);
@@ -514,8 +522,8 @@ function cueLinkedEpisodeScene() {
   });
 }
 
-cueLinkedEpisodeScene();
-window.addEventListener('hashchange', cueLinkedEpisodeScene);
+openEpisodeDeepLink();
+window.addEventListener('hashchange', openEpisodeDeepLink);
 
 for (const cue of document.querySelectorAll('#dc-film-feature [data-episode-start]')) {
   cue.addEventListener('click', event => {
