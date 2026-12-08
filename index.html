@@ -434,25 +434,28 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
   const title = playLabel.replace(/^▶ Play /, '');
   const initialTime = Number(player.getAttribute('src')?.split('#t=')[1]) || 0;
   function updateLabel() {
-    if (player.ended) control.textContent = '▶ Replay ' + title;
+    if (player.error) control.textContent = 'Retry ' + title;
+    else if (player.ended) control.textContent = '▶ Replay ' + title;
     else if (!player.paused) control.textContent = 'Pause ' + title;
     else if (player.currentTime > initialTime + 0.25) control.textContent = '▶ Resume ' + title;
     else control.textContent = playLabel;
   }
-  for (const event of ['play', 'pause', 'ended', 'seeked', 'emptied']) {
+  for (const event of ['play', 'pause', 'ended', 'seeked', 'emptied', 'error']) {
     player.addEventListener(event, updateLabel);
   }
 
   control.addEventListener('click', function (event) {
-    if (!player.paused && !player.ended) {
+    if (!player.error && !player.paused && !player.ended) {
       player.pause();
       return;
     }
-    if (player.ended) player.currentTime = initialTime;
+    const start = player.ended ? initialTime : player.currentTime;
+    if (player.error) player.load();
+    if (player.currentTime !== start) player.currentTime = start;
     player.muted = false;
     const directUrl = new URL(player.src);
-    if (player.currentTime > initialTime + 0.25) {
-      directUrl.hash = 't=' + player.currentTime.toFixed(3);
+    if (start > initialTime + 0.25) {
+      directUrl.hash = 't=' + start.toFixed(3);
     }
     requestCinemaPlayback(player, playbackStatus, directUrl.href, 'Open ' + title + ' in the MP4', updateLabel);
     if (event.detail > 0) {
