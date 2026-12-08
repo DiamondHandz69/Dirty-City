@@ -34,5 +34,13 @@ Picture and dialogue separate; do not reveal the contents of the cases yet. Pres
 ## Acceptance gates
 Frame-step each replacement at start, midpoint, and end and across both edit joins; no malformed anatomy, floating tires, reversed travel, visible warping, or reused frames. Check all speech timing with the audio waveform and listen for unnatural cut joins. Export H.264/yuv420p + AAC, fast-start MP4 for iPhone. Preserve current live website until the corrected video is actually verified. No Google Flow credit expenditure is recorded for this preparation pass.
 
+For picture-only repairs against the approved website radio cut, verify that the existing AAC audio packets and timestamps are intact. Use the original 41-second radio cut as the reference and compare a candidate with the same timeline before assessing the revised picture separately.
+
+```sh
+python scripts/check-episode-radio.py assets/movie/dirty-city-episode-1-radio-cut.mp4 candidate.mp4 --opening --audio-only
+```
+
+This check covers the opening through La Jefa’s reply. Run with `--la-jefa-reply --audio-only` to isolate her reply. A pass confirms the embedded audio is intact at the original timestamps. Review lip-sync separately.
+
 ## Soundtrack
 The completed joined vocal cut selected for evaluation is approximately 4:43 (Suno clip 17ac0729-2b42-4e16-991c-0bc32c3cc37c). Suno download check returned requires_credit with zero download credits remaining. Keep existing website instrumental intact; do not expose a personal Suno profile, temporary signed URL, or falsely label the instrumental as the full song. Once an authorized MP3 is available, strip personal metadata, confirm public distribution rights, host locally, and test direct and embedded iPhone playback.

@@ -77,7 +77,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", help="approved Episode 1 radio cut")
     parser.add_argument("candidate", help="proposed continuation or replacement cut")
-    parser.add_argument("--picture", action="store_true", help="also compare decoded video frames and timing")
+    picture = parser.add_mutually_exclusive_group()
+    picture.add_argument("--picture", action="store_true", help="also compare decoded video frames and timing")
+    picture.add_argument("--audio-only", action="store_true",
+                         help="compare only the original audio packets and timestamps, allowing picture repairs")
     window = parser.add_mutually_exclusive_group()
     window.add_argument("--opening", action="store_const", dest="start", const=EPISODE_START,
                         help="compare audio and picture from 0:00 through the end of the radio cut")
@@ -115,7 +118,7 @@ def main():
 
     print(f"Verified {len(expected)} original audio packets and timestamps from "
           f"{float(start):.3f}s through {float(end):.6f}s.")
-    if args.picture or start != RADIO_LEAD_IN:
+    if not args.audio_only and (args.picture or start != RADIO_LEAD_IN):
         try:
             compare_picture(args.reference, args.candidate, start, end)
         except (OSError, subprocess.CalledProcessError, ValueError) as error:
