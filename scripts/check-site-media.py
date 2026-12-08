@@ -205,6 +205,12 @@ def check(homepage, tracked):
     for tag, attrs in homepage.tags:
         if tag in ("video", "audio", "source", "track", "img", "script") and attrs.get("src"):
             media_paths.add(attrs["src"])
+        if tag in ("img", "source") and attrs.get("srcset"):
+            # Homepage srcsets list file URLs followed by width or density descriptors.
+            for candidate in attrs["srcset"].split(","):
+                fields = candidate.split()
+                if fields:
+                    media_paths.add(fields[0])
         for attribute in ("poster", "data-poster"):
             if attrs.get(attribute):
                 media_paths.add(attrs[attribute])
