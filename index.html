@@ -20,7 +20,9 @@
 .episode-scenes{margin:12px 0}
 #episode-next-watch summary{padding-block:12px;font-weight:750}
 .episode-scenes ul{margin:8px 0 0;padding-inline-start:24px}
-#dc-film-feature a[data-episode-start]{display:inline-flex;align-items:center;min-height:44px;text-align:start}
+#dc-film-feature a[data-episode-start],#cast-reel a[data-cast-reel-start]{display:inline-flex;align-items:center;min-height:44px;text-align:start}
+#cast-reel a[data-cast-reel-start]{min-width:44px;padding-inline:8px}
+#cast-reel details > summary{box-sizing:border-box;min-height:44px}
 :is(.episode-scenes,#cast-reel) a[aria-current="true"]{border-color:var(--red);box-shadow:inset 3px 0 var(--red);text-decoration:underline}
 .episode-scenes li+li{margin-top:8px}
 .episode-scenes li p{margin:0}
