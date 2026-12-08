@@ -215,7 +215,8 @@
 <li><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=7.521" data-episode-start="7.521" aria-controls="episode-one-video">The convoy</a> <time datetime="PT7.521S">0:07</time><p>Two SUVs flank a cargo truck. Flames erupt at the warehouse behind them.</p></li>
 <li><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=17.688" data-episode-start="17.688" aria-controls="episode-one-video">The escape</a> <time datetime="PT17.688S">0:17</time><p>An SUV races past the warehouse and disappears into a tunnel.</p></li>
 <li><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=25.021" data-episode-start="25.021" aria-controls="episode-one-video">Dirty's radio call</a> <time datetime="PT25.021S">0:25</time><p>Dirty lifts his radio.</p></li>
-<li><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=32.938" data-episode-start="32.938" aria-controls="episode-one-video">La Jefa's reply</a> <time datetime="PT32.938S">0:32</time><p>La Jefa answers from behind a rain-streaked windshield.</p></li>
+<li><a class="intro-link" id="episode-la-jefa-cue" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=32.938" data-episode-start="32.938" aria-controls="episode-one-video">La Jefa's reply</a> <time datetime="PT32.938S">0:32</time><p>La Jefa answers from behind a rain-streaked windshield.</p>
+<button type="button" class="intro-link" data-share-url="#episode-la-jefa-cue" data-share-title="La Jefa’s reply | Dirty City" data-share-status="episode-la-jefa-share-status">Share La Jefa’s reply</button><p id="episode-la-jefa-share-status" class="watch-note" role="status"></p></li>
 </ul>
 </details>
 <details id="episode-next-watch" class="watch-note">
@@ -448,16 +449,22 @@ episodePlayer.addEventListener('ended', () => {
   episodeNextWatch.open = true;
 });
 
-const episodeRadioCue = document.getElementById('episode-radio-cue');
+function cueLinkedEpisodeScene() {
+  const hash = location.hash;
+  if (hash !== '#episode-radio-cue' && hash !== '#episode-la-jefa-cue') return;
+  const cue = document.getElementById(hash.slice(1));
+  if (episodePlayer.paused) episodePlayer.currentTime = Number(cue.dataset.episodeStart);
 
-function cueLinkedRadioExchange() {
-  if (location.hash === '#episode-radio-cue' && episodePlayer.paused) {
-    episodePlayer.currentTime = Number(episodeRadioCue.dataset.episodeStart);
-  }
+  const scenes = cue.closest('details');
+  if (!scenes) return;
+  scenes.open = true;
+  requestAnimationFrame(() => {
+    if (location.hash === hash && scenes.open) episodePlayer.scrollIntoView({block: 'start'});
+  });
 }
 
-cueLinkedRadioExchange();
-window.addEventListener('hashchange', cueLinkedRadioExchange);
+cueLinkedEpisodeScene();
+window.addEventListener('hashchange', cueLinkedEpisodeScene);
 
 for (const cue of document.querySelectorAll('#dc-film-feature [data-episode-start]')) {
   cue.addEventListener('click', event => {
