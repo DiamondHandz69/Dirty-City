@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Dirty City — Continuous Cut Review</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0a0a0c;color:#f4f0ed;font:16px system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 16px}h1{margin:8px 0;font-size:clamp(28px,6vw,48px)}.eyebrow{color:#f26d65;letter-spacing:.14em;font-weight:750;font-size:13px}p{line-height:1.5;color:#c8c5c3}video{display:block;width:100%;max-height:70vh;aspect-ratio:16/9;background:#000;border:1px solid #393435;border-radius:8px}button,input::file-selector-button,a.action{font:inherit;font-weight:700;min-height:44px;padding:12px 16px;border-radius:6px;border:1px solid #a52e29;color:#fff;background:#991f1c}input{display:block;max-width:100%;margin:12px 0}a{color:#ff9c94}a.action{display:inline-flex;align-items:center;text-decoration:none}button:disabled{opacity:.45}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}#status{min-height:3em}
+</style>
+</head>
+<body><main>
+<p class="eyebrow">DIRTY CITY / PRIVATE CUT REVIEW</p>
+<h1>Watch the continuous cut</h1>
+<p>The five-minute review export has not been published to the website. If you have saved it to Files, choose it below to watch on this page. Your selected video stays on your device.</p>
+<label for="file">Choose the saved continuous-cut MP4</label>
+<input id="file" type="file" accept="video/mp4,video/quicktime,.mp4,.mov">
+<video id="movie" controls playsinline preload="metadata" aria-label="Continuous cut review"></video>
+<div class="actions"><button id="play" disabled>Play with sound</button><button id="full" disabled>Fullscreen</button></div>
+<p id="status" role="status" aria-live="polite">Choose a video to begin.</p>
+<p>Want to watch without choosing a file? The shorter public Episode 1 preview is available now.</p>
+<a class="action" href="./#dc-film-feature">Watch public Episode 1 preview</a>
+<p><a href="./">Return to Dirty City</a></p>
+</main>
+<script>
+const file=document.getElementById('file'),movie=document.getElementById('movie'),play=document.getElementById('play'),full=document.getElementById('full'),status=document.getElementById('status');
+let url=null;
+file.addEventListener('change',()=>{
+  const selected=file.files[0];if(!selected)return;
+  movie.pause();if(url)URL.revokeObjectURL(url);
+  url=URL.createObjectURL(selected);movie.src=url;movie.muted=false;movie.load();
+  play.disabled=false;full.disabled=true;
+  status.textContent='Loading '+selected.name+'…';
+});
+movie.addEventListener('loadedmetadata',()=>{full.disabled=false;const d=Math.round(movie.duration);status.textContent=Number.isFinite(d)?'Ready · '+Math.floor(d/60)+':'+String(d%60).padStart(2,'0'):'Ready to play.';});
+play.addEventListener('click',()=>{movie.muted=false;movie.play().catch(()=>{status.textContent='Tap the play control on the video to start.';});});
+full.addEventListener('click',()=>{try{if(typeof movie.webkitEnterFullscreen==='function'){movie.webkitEnterFullscreen();}else if(movie.requestFullscreen){movie.requestFullscreen().catch(()=>{status.textContent='Use the fullscreen icon on the video.';});}else{status.textContent='Use the fullscreen icon on the video.';}}catch{status.textContent='Use the fullscreen icon on the video.';}});
+movie.addEventListener('waiting',()=>{status.textContent='Buffering…';});
+movie.addEventListener('playing',()=>{status.textContent='Playing continuous cut.';});
+movie.addEventListener('ended',()=>{status.textContent='End of selected cut.';});
+movie.addEventListener('error',()=>{status.textContent='This video could not be decoded. Try the H.264/AAC MP4 export.';});
+</script>
+</body></html>
