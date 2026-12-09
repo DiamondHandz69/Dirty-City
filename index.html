@@ -551,6 +551,10 @@ watchCurrentScene(episodePlayer, Array.from(document.querySelectorAll('.episode-
 
 episodePlayer.addEventListener('ended', () => {
   episodeNextWatch.open = true;
+  const continuation = document.createElement('a');
+  continuation.href = '#episode-next-watch';
+  continuation.textContent = 'See what happens after the radio call';
+  episodeBufferStatus.replaceChildren('Episode 1 preview finished. ', continuation);
 });
 
 function openEpisodeDeepLink() {
