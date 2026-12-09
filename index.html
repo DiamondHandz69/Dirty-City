@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="cinema.css?v=heist-embers">
 <script src="cinema.js?v=trailer-retry" defer></script>
 <style>
+html{scroll-padding-top:var(--header-scroll-padding,88px)}
 .episode-scenes{margin:12px 0}
 #episode-next-watch summary{padding-block:12px;font-weight:750}
 .episode-scenes ul{margin:8px 0 0;padding-inline-start:24px}
@@ -60,7 +61,6 @@
 .chapter-cast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0;margin:12px 0 0;list-style:none}
 .chapter-cast-grid li{padding:18px;background:var(--panel);border:1px solid var(--edge);border-top:2px solid var(--red)}
 .chapter-cast-grid p:last-child{margin-bottom:0}
-.chapter-cast-grid li{scroll-margin-top:90px}
 .chapter-cast-grid li:target{outline:2px solid var(--red);outline-offset:2px}
 .chapter-cast-grid h3 a{color:inherit;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:.15em}
 .chapter-cast-grid h3 a:hover{text-decoration-color:currentColor}
@@ -79,7 +79,6 @@
 <style>
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
 .hero-actions > a{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
-#dc-film-feature,#cast-reel,#launch,#episode-radio-cue,#episode-next-watch,#chapter-two-cold-open{scroll-margin-top:80px}
 .token-panel{padding:clamp(20px,4vw,38px);background:var(--panel);border:1px solid var(--edge);border-top:2px solid var(--red)}
 .token-panel .token-emblems{margin-top:0}
 .token-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin:20px 0 0}
@@ -117,7 +116,6 @@
 .watch-menu strong{font-size:.95rem;line-height:1.2}
 #watch .feature+.feature{margin-top:18px}
 #watch .feature video{object-fit:contain}
-#opening,#scene-library{scroll-margin-top:88px}
 .cinema-play{border:0;font:inherit;font-weight:850;margin-top:8px}
 .watch-note{font-size:.8rem;margin-top:10px}
 .scene-heading{margin-top:26px}
@@ -133,7 +131,6 @@
 @media(max-width:760px){.watch-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.cinema-play{width:100%;justify-content:center}.scene-grid{grid-template-columns:1fr}}
 </style>
 <style>
-#next-chapter,#chapter-cast{scroll-margin-top:90px}
 .chapter-teaser{overflow:hidden;border:1px solid #7c3e48;background:radial-gradient(ellipse at 80% 25%,#43202a,var(--panel) 65%);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .chapter-teaser blockquote{margin:22px 0;padding:12px 0 12px 16px;border-left:3px solid var(--red);font-size:clamp(1.05rem,2vw,1.35rem);font-weight:750}
 .chapter-teaser cite{color:var(--muted);font-size:.8rem;font-weight:500}
@@ -156,7 +153,6 @@
 @media(max-width:760px){.chapter-teaser{grid-template-columns:1fr}.chapter-transmission{min-height:240px;border-left:0;border-top:1px solid #7c3e48}.chapter-actions .primary{width:100%;justify-content:center}}
 </style>
 <style>
-#roadmap{scroll-margin-top:90px}
 #roadmap .project-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 #roadmap .project-grid article{padding:clamp(16px,3vw,28px)}
 .production-steps{list-style:none;margin:20px 0 0;padding:0 0 0 17px;border-left:1px solid #82404a}
@@ -178,6 +174,20 @@
 <div class="nav-links"><a href="#watch">Watch</a><a href="#crew">Crew</a><a href="#launch">$DIRTY</a></div>
 <button type="button" id="radio-button" aria-label="Radio" aria-pressed="false">Radio off</button><span id="radio-status" class="sr-only" role="status"></span>
 </nav></header>
+<script>
+{
+  const header = document.querySelector('.header');
+  const updateScrollPadding = () => {
+    document.documentElement.style.setProperty('--header-scroll-padding', (header.offsetHeight + 12) + 'px');
+  };
+  updateScrollPadding();
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(updateScrollPadding).observe(header);
+  } else {
+    window.addEventListener('resize', updateScrollPadding);
+  }
+}
+</script>
 <main id="main" tabindex="-1">
 <section class="hero" id="home" aria-labelledby="hero-title">
 <div class="wrap hero-grid">
@@ -280,7 +290,7 @@
 </details>
 </div>
 </article>
-<article class="token-panel" id="chapter-two-next-scene" style="margin-top:18px;scroll-margin-top:90px" aria-labelledby="chapter-two-next-title">
+<article class="token-panel" id="chapter-two-next-scene" style="margin-top:18px" aria-labelledby="chapter-two-next-title">
 <p class="eyebrow">Chapter 02 · Script preview · Footage in production</p>
 <h3 id="chapter-two-next-title">The Duplicate</h3>
 <p>Minutes after the blackout, Connect steps into the waterfront diner. Rain runs down the windows. Two identical cases wait beneath the red neon. On his phone, the missing shipment's manifest shows his signature twice.</p>
@@ -345,7 +355,7 @@
 <li><span class="production-state production-wip">IN EXPLORATION</span><h4>08 / Round two for holders ranked 10–20</h4><p>We’re exploring a follow-up for eligible holders ranked 10–20. The format and timing are open.</p></li>
 </ol></article>
 
-<article id="soundtrack" class="production-roadmap" style="scroll-margin-top:80px;grid-column:1/-1" aria-labelledby="soundtrack-title">
+<article id="soundtrack" class="production-roadmap" style="grid-column:1/-1" aria-labelledby="soundtrack-title">
 <p class="eyebrow">DIRTY CITY · ORIGINAL SOUNDTRACK</p>
 <div class="dc-soundtrack-layout">
 <figure class="dc-album-art"><img src="assets/movie/episode-one-poster.webp" loading="lazy" alt="Dirty City Episode One film artwork"><figcaption><small>DIRTY CITY · ORIGINAL SOUNDTRACK</small><strong>LAST FERRY OUT</strong><span>DOCKSIDE INSTRUMENTAL</span></figcaption></figure>
