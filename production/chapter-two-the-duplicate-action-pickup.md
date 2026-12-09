@@ -45,4 +45,8 @@ Reviewed the 27.9-second iPhone cut. Times below are from the start of that file
 | 0:12.917–0:16.417 — manifest reaction | A case lid sits high on screen right beside Connect. The window wide shows both cases on the floor again, one by the booth and one near the corner window. The tighter angle makes the case appear to jump upward. | Crop the reaction to Connect and the phone before the signature insert. On the 960 × 540 review file, a 704 × 396 crop starting at x=0, y=52 cleared the lid in four sampled frames and kept the raised phone visible. Check the crop during motion and apply it to the source take before export. |
 | 0:22.917 — window wide to incoming call | The phone insert crops out the floor. In the preceding wide, the window-side case is still closed on the tile. | Let the window wide carry the floor geography, then cut to the incoming call. |
 
-Keep the duplicate signatures and the incoming call in their existing order. This is a picture-only edit decision. The private review export still needs the cut applied, a motion check, and the existing dialogue and mix review.
+## Reframed review export
+
+The private review export `Dirty-City-Chapter-Two-The-Duplicate-Reframed-iPhone.mp4` applies the crop from 0:12.917 to the signature insert at 0:16.417. The source was the existing review MP4. The frame timestamps match the original, and the AAC track was copied and verified byte for byte. The case lid clears the tighter frame while Connect raises the phone, and the duplicate signatures remain fully visible on the next cut.
+
+The fast-start H.264/AAC export decoded successfully. Apply the same crop to the source take for the final master. The aisle approach match, dialogue, lip-sync and final mix remain open.
