@@ -42,7 +42,9 @@ file.addEventListener('change',()=>{
   reviewCues.hidden = true;
   movie.pause();if(url)URL.revokeObjectURL(url);
   url=URL.createObjectURL(selected);movie.src=url;movie.muted=false;movie.load();
-  play.disabled=false;full.disabled=true;
+  play.disabled = false;
+  play.textContent = 'Play with sound';
+  full.disabled = true;
   status.textContent='Loading '+selected.name+'…';
 });
 movie.addEventListener('loadedmetadata',()=>{full.disabled=false;
@@ -54,11 +56,45 @@ for (const button of reviewCues.querySelectorAll('button[data-start]')) {
     if (!reviewCues.hidden) movie.currentTime = Number(button.dataset.start);
   });
 }
-play.addEventListener('click',()=>{movie.muted=false;movie.play().catch(()=>{status.textContent='Tap the play control on the video to start.';});});
+function updatePlayLabel() {
+  if (movie.ended) play.textContent = 'Replay with sound';
+  else if (!movie.paused) play.textContent = 'Pause video';
+  else if (movie.currentTime > 0) play.textContent = 'Resume with sound';
+  else play.textContent = 'Play with sound';
+}
+
+for (const event of ['play', 'pause', 'ended', 'seeked']) {
+  movie.addEventListener(event, updatePlayLabel);
+}
+
+play.addEventListener('click', () => {
+  if (!movie.paused && !movie.ended) {
+    movie.pause();
+    return;
+  }
+  if (movie.ended) movie.currentTime = 0;
+  const source = url;
+  movie.muted = false;
+  movie.play().catch(error => {
+    if (url === source && movie.paused && !movie.error && error.name !== 'AbortError') {
+      status.textContent = 'Tap the play control on the video to start.';
+    }
+  });
+});
 full.addEventListener('click',()=>{try{if(typeof movie.webkitEnterFullscreen==='function'){movie.webkitEnterFullscreen();}else if(movie.requestFullscreen){movie.requestFullscreen().catch(()=>{status.textContent='Use the fullscreen icon on the video.';});}else{status.textContent='Use the fullscreen icon on the video.';}}catch{status.textContent='Use the fullscreen icon on the video.';}});
-movie.addEventListener('waiting',()=>{status.textContent='Buffering…';});
+movie.addEventListener('waiting', () => {
+  if (!movie.paused && !movie.error) status.textContent = 'Buffering…';
+});
+movie.addEventListener('pause', () => {
+  if (movie.readyState > 0 && !movie.ended && !movie.error) status.textContent = 'Video paused.';
+});
 movie.addEventListener('playing',()=>{status.textContent='Playing continuous cut.';});
 movie.addEventListener('ended',()=>{status.textContent='End of selected cut.';});
-movie.addEventListener('error',()=>{reviewCues.hidden=true;status.textContent='This video could not be decoded. Try the H.264/AAC MP4 export.';});
+movie.addEventListener('error', () => {
+  reviewCues.hidden = true;
+  play.disabled = true;
+  full.disabled = true;
+  status.textContent = 'This video could not be decoded. Try the H.264/AAC MP4 export.';
+});
 </script>
 </body></html>
