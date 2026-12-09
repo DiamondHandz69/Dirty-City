@@ -24,3 +24,9 @@ The ticket is a crossing clue. The [manifest](props/duplicate-manifest.svg) is t
 `Dirty-City-Continuous-Cut-Manifest-Review-iPhone.mp4` runs 5:02.750. The existing manifest replaces 36 picture frames. The full AAC track matches the source byte for byte, and all 7,266 decoded frame timestamps match within two microseconds. The new MP4 container runs one frame longer at the end. Both signatures are visible across the insert and the next cut shows Dirty’s incoming call. The fast-start H.264/AAC file was checked locally. Review readability on the phone and apply the edit to the source master for release.
 
 The website still uses its public preview. No footage or audio was generated.
+
+## Compact phone review export
+
+`Dirty-City-Continuous-Cut-Manifest-Compact-iPhone.mp4` contains the full 5:02.750 review cut at 640 × 360. The 29.4 MB file is about 80% smaller than the 960 × 540 review export. It decoded successfully in a local check. The AAC track is unchanged, and both signatures remain visible in the 4:12 insert. SHA-256 `3122e4d79609489584e60f5534f649a2ae7f8b58ea9ca21b1264ef54f91a6ff8`.
+
+Safari showed a download-only screen on the original shared file page. Use the compact MP4 as a private download. It can be selected from Files in the [continuous-cut player](https://dirtycity.xyz/continuous-review.html), which reads the file locally. The player page responded successfully. Playback on a physical iPhone is still pending.
