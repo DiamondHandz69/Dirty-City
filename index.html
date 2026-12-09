@@ -440,6 +440,7 @@ function watchBuffering(player, playbackStatus, bufferMessage) {
 }
 
 watchBuffering(episodePlayer, episodeBufferStatus, 'Buffering Episode 1…');
+watchBuffering(document.getElementById('intro-video'), document.getElementById('intro-playback-status'), 'Buffering intro…');
 
 for (const control of document.querySelectorAll('[data-cinema-play]')) {
   const player = document.getElementById(control.dataset.cinemaPlay)?.querySelector('video');
