@@ -306,6 +306,7 @@ if (canAutoplayTrailer()) {
     if (!opening.muted) stopWatchingPreview();
   });
 
+  document.querySelector('#teaser-sound')?.addEventListener('click', stopWatchingPreview, {once: true});
   document.addEventListener('visibilitychange', updateAutomaticPreview);
   reducedMotion.addEventListener?.('change', honorReducedMotion);
   if ('IntersectionObserver' in window) {
