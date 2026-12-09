@@ -18,6 +18,10 @@ Use the approved Connect portrait and a frame from the existing diner clip as re
 3. **Window pivot.** Medium-wide view facing the same rain-covered window, with the red booths defining the aisle. A background silhouette passes once in the glass reflection. Connect turns naturally, takes two quick steps toward the window, then stops. A short lateral camera move follows his body and settles, with both feet grounded and the light and reflections consistent. The exterior is empty at the end of the shot. Keep the silhouette indistinct.
 4. **Incoming call.** Tight insert of the same phone in Connect's hand at the window. His thumb stays clear of the screen. A single vibration is visible while the camera holds steady. Wet red neon and the two closed cases remain soft in the background. Leave space to add Dirty's incoming-call screen in post. No generated lettering.
 
+## Manifest insert
+
+[Editable freight manifest](props/duplicate-manifest.svg) for Connect’s paper insert in Episode 1 and the phone insert in this scene. The fictional shipment reference `B09-118` is proposed prop lettering. If the freight-tag shot uses it, carry the same lettering across all three appearances. Keep both identical signature marks visible together before cutting to Connect’s reaction.
+
 ## Assembly and review
 
 - Cut the cold open straight into the aisle approach. Use each piece of footage once. Hold the established red neon and gritty, realistic grade. Keep the cases closed and stationary, with the scuffed case nearest Connect throughout.

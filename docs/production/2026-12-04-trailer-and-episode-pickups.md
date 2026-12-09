@@ -27,7 +27,7 @@ E1-P01: Single uninterrupted 8-second interior shot of approved La Jefa in the s
 
 E1-P02: Single uninterrupted 8-second shot of approved Dirty in the established location and outfit, holding his radio as the signal breaks. Tight medium close-up, subtle handheld movement, flickering reflected neon. His expression tightens. He says naturally, "That wasn't part of the deal." Pause on his reaction. Quiet ambient background.
 
-E1-P03: Single uninterrupted 8-second shot of approved Connect with short spiky black hair, yellow-tinted glasses and black jacket with gold dragon. At a dim desk under warm amber light, he studies a paper shipping manifest, sees something unexpected, looks up and says, "That's my signature. Twice." Slow rack focus from paper edge to eyes. Add legible document details in post, not through generation.
+E1-P03: Single uninterrupted 8-second shot of approved Connect with short spiky black hair, yellow-tinted glasses and black jacket with gold dragon. At a dim desk under warm amber light, he studies a paper shipping manifest, sees something unexpected, looks up and says, "That's my signature. Twice." Slow rack focus from paper edge to eyes. Add the [editable freight manifest](../../production/props/duplicate-manifest.svg) in post. Use the same two identical signature marks in the Chapter Two phone insert.
 
 E1-P04: Single uninterrupted 8-second waterfront shot with approved Dread in foreground, seen in profile; industrial harbor and distant holiday lights reflected in rain. The dock lights abruptly go dark, leaving emergency glow. Slow lateral camera move. He speaks into the radio: "Dirty. The whole harbor just went dark." No stylized accent caricature.
 

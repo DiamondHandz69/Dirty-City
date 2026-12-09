@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100" role="img" aria-labelledby="title description">
+  <title id="title">Dirty City freight manifest</title>
+  <desc id="description">A fictional document listing two case entries for shipment B09-118 at Berth 09. Both entries bear the same signature.</desc>
+  <defs>
+    <pattern id="paper-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 0H36M0 0V36" fill="none" stroke="#16251f" stroke-opacity=".06" stroke-width="1"/>
+    </pattern>
+    <path id="connect-mark" d="M0 42C20 15 47 5 66 10C79 14 60 40 38 43C24 45 32 24 48 22C65 19 47 55 74 39L106 19L91 42L132 22L114 46L155 32M17 57C64 57 119 52 163 45" fill="none" stroke="#27455f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <rect width="900" height="1100" fill="#e6e3d5"/>
+  <rect width="900" height="1100" fill="url(#paper-grid)"/>
+  <rect x="54" y="54" width="792" height="992" fill="none" stroke="#192820" stroke-width="2"/>
+  <g fill="#192820" font-family="monospace">
+    <rect x="54" y="54" width="792" height="14" fill="#263e34"/>
+    <text x="90" y="124" font-size="24" letter-spacing="4">HARBOR DISTRICT / CARGO CONTROL</text>
+    <text x="89" y="204" font-size="60" font-weight="bold">FREIGHT MANIFEST</text>
+    <path d="M90 242H810" stroke="#192820" stroke-width="3"/>
+    <text x="90" y="293" font-size="21" letter-spacing="3">SHIPMENT REF.</text>
+    <text x="90" y="353" font-size="52" font-weight="bold">B09-118</text>
+    <text x="568" y="293" font-size="21" letter-spacing="3">DESTINATION</text>
+    <text x="568" y="353" font-size="44" font-weight="bold">BERTH 09</text>
+    <rect x="90" y="409" width="720" height="55" fill="#263e34"/>
+    <g fill="#f4f1e6" font-size="22" font-weight="bold">
+      <text x="116" y="445">ENTRY</text>
+      <text x="263" y="445">CARGO</text>
+      <text x="537" y="445">SIGNATURE</text>
+    </g>
+    <path d="M90 464H810V822H90ZM90 643H810M233 464V822M511 464V822" fill="none" stroke="#192820" stroke-width="2"/>
+    <g font-size="36" font-weight="bold">
+      <text x="116" y="551">01</text>
+      <text x="263" y="551">SEALED CASE</text>
+      <text x="116" y="730">02</text>
+      <text x="263" y="730">SEALED CASE</text>
+    </g>
+    <g font-size="21">
+      <text x="263" y="597">B09-118 / A</text>
+      <text x="263" y="776">B09-118 / B</text>
+      <text x="538" y="603">CONNECT</text>
+      <text x="538" y="782">CONNECT</text>
+    </g>
+    <use href="#connect-mark" x="538" y="493"/>
+    <use href="#connect-mark" x="538" y="672"/>
+    <text x="90" y="902" font-size="21" letter-spacing="3">ROUTING COPY</text>
+    <path d="M90 935H810" stroke="#192820" stroke-width="2"/>
+    <text x="90" y="993" font-size="21">B09-118</text>
+    <text x="638" y="993" font-size="21">PAGE 01 / 01</text>
+  </g>
+</svg>
