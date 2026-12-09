@@ -28,3 +28,9 @@ Use the approved Connect portrait and a frame from the existing diner clip as re
 - Use the established Connect, Whitewake and Dirty deliveries. Keep Dirty's line offscreen, filtered through the phone. Hang the final syllable over the first frames of black. Audition any voiced line against its finished cut before mixing.
 - Check the two fast moves for grounded feet, a stable phone grip, continuous geography and believable reflections. Check the dialogue on a phone speaker. Export an H.264/AAC fast-start MP4 for iPhone review.
 - Use the previously approved allowance of up to 100 Flow credits for this batch, within the 700-credit Phase One total. Check live balance and per-generation cost before submitting. Generate the aisle approach and window pivot first to validate motion, then the inserts. Retry only failed shots within the allowance. Record actual spend with the selected takes.
+
+## Picture review
+
+Four eight-second Flow takes were rendered and cut into the 27.9-second iPhone review file `Dirty-City-Chapter-Two-The-Duplicate-iPhone.mp4`. It opens with the existing cold open and follows with Connect’s approach, his manifest reaction, the duplicate signatures, his window turn, and Dirty’s incoming call. The file contains ambient audio. Dialogue recording, lip-sync review, and the final mix are pending. Review the case placement across cuts before release. The public site still uses the existing cold open and script preview.
+
+Flow balance fell from 690 to 650 credits during this batch. Four takes at 10 credits each used 40 of the approved 100 credits.
