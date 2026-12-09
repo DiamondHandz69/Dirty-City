@@ -34,3 +34,15 @@ Use the approved Connect portrait and a frame from the existing diner clip as re
 Four eight-second Flow takes were rendered and cut into the 27.9-second iPhone review file `Dirty-City-Chapter-Two-The-Duplicate-iPhone.mp4`. It opens with the existing cold open and follows with Connect’s approach, his manifest reaction, the duplicate signatures, his window turn, and Dirty’s incoming call. The file contains ambient audio. Dialogue recording, lip-sync review, and the final mix are pending. Review the case placement across cuts before release. The public site still uses the existing cold open and script preview.
 
 Flow balance fell from 690 to 650 credits during this batch. Four takes at 10 credits each used 40 of the approved 100 credits.
+
+## Case continuity edit
+
+Reviewed the 27.9-second iPhone cut. Times below are from the start of that file, including the cold open.
+
+| Cut | What is visible | Edit decision |
+| --- | --- | --- |
+| 0:07.917 — cold open to aisle approach | The scuffed foreground case fills the lower left at the end of the opener. The approach reframes both cases on the right, close together. Neither shot shows Connect moving a case. | Keep the approved cold open as the reference. Check a tighter start to the approach before locking the cut so the new layout does not read as a move. |
+| 0:12.917–0:16.417 — manifest reaction | A case lid sits high on screen right beside Connect. The window wide shows both cases on the floor again, one by the booth and one near the corner window. The tighter angle makes the case appear to jump upward. | Crop the reaction to Connect and the phone before the signature insert. On the 960 × 540 review file, a 704 × 396 crop starting at x=0, y=52 cleared the lid in four sampled frames and kept the raised phone visible. Check the crop during motion and apply it to the source take before export. |
+| 0:22.917 — window wide to incoming call | The phone insert crops out the floor. In the preceding wide, the window-side case is still closed on the tile. | Let the window wide carry the floor geography, then cut to the incoming call. |
+
+Keep the duplicate signatures and the incoming call in their existing order. This is a picture-only edit decision. The private review export still needs the cut applied, a motion check, and the existing dialogue and mix review.
