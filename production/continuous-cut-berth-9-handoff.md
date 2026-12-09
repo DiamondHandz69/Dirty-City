@@ -15,6 +15,12 @@ Reviewed `Dirty-City-Continuous-Cut-iPhone.mp4` (5:02.708, 24 fps). SHA-256 `ce3
 
 ## Restore the missing clue
 
-Use the existing 1.5-second duplicate-signature insert from `Dirty-City-Chapter-Two-The-Duplicate-Reframed-iPhone.mp4` (0:16.417–0:17.917). Test it as a picture-only replacement for 4:12.083–4:13.583, between Connect raising the phone and Dirty's call. Keep the Berth 9 clue, blackout, diner reveal and call at their present positions. Leave the full audio timeline in place. In the picture review, check the first join for a readable glance at Connect's phone and the second join so the incoming call reads as a change on that same phone.
+Use the existing 1.5-second duplicate-signature insert from `Dirty-City-Chapter-Two-The-Duplicate-Reframed-iPhone.mp4` (0:16.417–0:17.917). The private review export uses it as a picture-only replacement for 4:12.083–4:13.583, between Connect raising the phone and Dirty's call. Keep the Berth 9 clue, blackout, diner reveal and call at their present positions. Leave the full audio timeline in place. In the picture review, check the first join for a readable glance at Connect's phone and the second join so the incoming call reads as a change on that same phone.
 
-The ticket is a crossing clue. The [manifest](props/duplicate-manifest.svg) is the separate evidence that two sealed cases share a signature. Keep the ticket's visible wording and verify that both signatures are legible on a phone. The source decoded successfully. This review records the missing beat and proposed edit window. No replacement footage, voice changes or revised export.
+The ticket is a crossing clue. The [manifest](props/duplicate-manifest.svg) is the separate evidence that two sealed cases share a signature. Keep the ticket's visible wording and verify that both signatures are legible on a phone. The source and revised export decoded successfully.
+
+## Private review export
+
+`Dirty-City-Continuous-Cut-Manifest-Review-iPhone.mp4` runs 5:02.750. The existing manifest replaces 36 picture frames. The full AAC track matches the source byte for byte, and all 7,266 decoded frame timestamps match within two microseconds. The new MP4 container runs one frame longer at the end. Both signatures are visible across the insert and the next cut shows Dirty’s incoming call. The fast-start H.264/AAC file was checked locally. Review readability on the phone and apply the edit to the source master for release.
+
+The website still uses its public preview. No footage or audio was generated.
