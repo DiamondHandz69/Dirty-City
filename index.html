@@ -556,6 +556,15 @@ episodePlayer.addEventListener('ended', () => {
   const continuation = document.createElement('a');
   continuation.href = '#episode-next-watch';
   continuation.textContent = 'See what happens after the radio call';
+  continuation.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+    episodeNextWatch.open = true;
+    requestAnimationFrame(() => {
+      if (location.hash === '#episode-next-watch') {
+        episodeNextWatch.querySelector('summary').focus({preventScroll: true});
+      }
+    });
+  });
   episodeBufferStatus.replaceChildren('Episode 1 preview finished. ', continuation);
 });
 
