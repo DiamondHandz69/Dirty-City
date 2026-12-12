@@ -613,6 +613,7 @@ for (const cue of document.querySelectorAll('#dc-film-feature [data-episode-star
 const chapterCast = document.getElementById('chapter-cast');
 const chapterSummary = chapterCast.querySelector('summary');
 const revealChapter = document.getElementById('reveal-chapter');
+const chapterScript = document.getElementById('chapter-two-script');
 
 function syncChapterDisclosure() {
   revealChapter.setAttribute('aria-expanded', String(chapterCast.open));
@@ -621,7 +622,7 @@ function syncChapterDisclosure() {
 function openLinkedChapterSection() {
   const hash = location.hash;
   if (hash === '#chapter-two-next-scene') {
-    document.getElementById('chapter-two-script').open = true;
+    chapterScript.open = true;
     return;
   }
   const target = document.getElementById(hash.slice(1));
@@ -648,6 +649,13 @@ chapterCast.addEventListener('toggle', syncChapterDisclosure);
 // Restore focus after the browser finishes its initial fragment navigation.
 window.addEventListener('pageshow', openLinkedChapterSection, {once: true});
 window.addEventListener('hashchange', openLinkedChapterSection);
+
+for (const link of document.querySelectorAll('a[href="#chapter-two-next-scene"]')) {
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+    chapterScript.open = true;
+  });
+}
 
 revealChapter.addEventListener('click', event => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
