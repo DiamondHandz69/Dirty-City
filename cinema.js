@@ -35,9 +35,12 @@ function showRadioStatus(label) {
   if (radioStatus) radioStatus.textContent = label;
 }
 
+function hasForegroundAudio() {
+  return (soundtrack && isPlayingWithSound(soundtrack)) || videos.some(isPlayingWithSound);
+}
+
 function syncRadio() {
-  const soundtrackHasSound = soundtrack && isPlayingWithSound(soundtrack);
-  const featureHasSound = radioEnabled && (soundtrackHasSound || videos.some(isPlayingWithSound));
+  const featureHasSound = radioEnabled && hasForegroundAudio();
   if (radioEnabled) {
     let label = 'Radio on';
     if (featureHasSound) label = 'Radio paused';
@@ -77,6 +80,12 @@ function setRadio(enabled, label = 'Radio off') {
 radioButton.addEventListener('click', () => {
   if (!radioEnabled && radio.error) radio.load();
   setRadio(!radioEnabled);
+});
+
+radio.addEventListener('pause', () => {
+  if (radioEnabled && radio.paused && !radio.error && !radioPlayAttempt && !hasForegroundAudio()) {
+    setRadio(false, 'Resume radio');
+  }
 });
 
 radio.addEventListener('waiting', () => {
