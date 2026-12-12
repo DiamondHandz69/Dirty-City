@@ -142,7 +142,25 @@ for (const video of videos) {
     video.addEventListener(event, syncRadio);
   }
 
+  let retryAttempt;
+  let blockedSource;
+  video.addEventListener('playing', () => {
+    retryAttempt = undefined;
+    if (blockedSource === undefined) return;
+    blockedSource = undefined;
+    clearVideoError();
+  });
+
+  function showVideoError(message) {
+    const copy = video.nextElementSibling;
+    if (copy?.matches('.feature-copy, .scene-card-copy')) copy.append(message);
+    else video.after(message);
+    videoErrors.set(video, message);
+  }
+
   function clearVideoError() {
+    if (blockedSource === video.src) return;
+    blockedSource = undefined;
     videoErrors.get(video)?.remove();
     videoErrors.delete(video);
   }
@@ -151,7 +169,12 @@ for (const video of videos) {
   video.addEventListener('emptied', clearVideoError);
 
   video.addEventListener('error', () => {
-    if (!video.getAttribute('src') || videoErrors.has(video)) return;
+    if (!video.getAttribute('src')) return;
+    if (blockedSource !== undefined) {
+      blockedSource = undefined;
+      clearVideoError();
+    }
+    if (videoErrors.has(video)) return;
     const message = document.createElement('p');
     message.className = 'media-error';
     message.setAttribute('role', 'status');
@@ -162,9 +185,20 @@ for (const video of videos) {
     retry.textContent = 'Retry playback';
     retry.addEventListener('click', () => {
       video.focus({preventScroll: true});
+      blockedSource = undefined;
       video.load();
       if (position > 0) video.currentTime = position;
-      video.play().catch(() => {});
+      const source = video.src;
+      const attempt = video.play();
+      retryAttempt = attempt;
+      attempt.catch(error => {
+        if (retryAttempt !== attempt || video.src !== source || error.name !== 'NotAllowedError' || !video.paused || video.error) return;
+        const currentMessage = videoErrors.get(video);
+        if (currentMessage && currentMessage !== message) return;
+        blockedSource = source;
+        message.replaceChildren('Playback was blocked. ', retry, ' ', link);
+        if (!currentMessage) showVideoError(message);
+      });
     });
 
     const link = document.createElement('a');
@@ -178,10 +212,7 @@ for (const video of videos) {
       link.setAttribute('aria-label', 'Open the MP4 directly: ' + label);
     }
     message.append('Video could not load. ', retry, ' ', link);
-    const copy = video.nextElementSibling;
-    if (copy?.matches('.feature-copy, .scene-card-copy')) copy.append(message);
-    else video.after(message);
-    videoErrors.set(video, message);
+    showVideoError(message);
     syncRadio();
   });
 }
