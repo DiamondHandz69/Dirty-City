@@ -11,6 +11,7 @@ const introPrev = document.querySelector('#intro-prev');
 const introNext = document.querySelector('#intro-next');
 const introShare = document.querySelector('#intro-share');
 const introShareStatus = document.querySelector('#intro-share-status');
+const introOpen = document.querySelector('#intro-open');
 const introDownload = document.querySelector('#intro-download');
 const crewIntros = [...document.querySelectorAll('.crew-grid .intro-link[data-intro]')];
 const introNavigation = [[introPrev, -1, 'Previous intro'], [introNext, 1, 'Next intro']];
@@ -196,6 +197,8 @@ function playIntro(button) {
   introVideo.poster = button.dataset.poster;
   const source = 'assets/movie/' + button.dataset.intro + '.mp4';
   introVideo.src = source;
+  introOpen.href = source;
+  introOpen.setAttribute('aria-label', 'Open MP4: ' + button.dataset.name + ' intro');
   introDownload.href = source;
   introDownload.setAttribute('aria-label', 'Download MP4: ' + button.dataset.name + ' intro');
   if (!introDialog.open) introDialog.showModal();
