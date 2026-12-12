@@ -146,12 +146,12 @@ for (const video of videos) {
     const message = document.createElement('p');
     message.className = 'media-error';
     message.setAttribute('role', 'status');
+    const position = video.currentTime;
     const retry = document.createElement('button');
     retry.type = 'button';
     retry.className = 'intro-link';
     retry.textContent = 'Retry playback';
     retry.addEventListener('click', () => {
-      const position = video.currentTime;
       video.focus({preventScroll: true});
       video.load();
       if (position > 0) video.currentTime = position;
@@ -159,7 +159,9 @@ for (const video of videos) {
     });
 
     const link = document.createElement('a');
-    link.href = video.src;
+    const directUrl = new URL(video.src);
+    if (position > 0.25) directUrl.hash = 't=' + position.toFixed(3);
+    link.href = directUrl.href;
     link.textContent = 'Open the MP4 directly';
     const label = video.getAttribute('aria-label');
     if (label) {
