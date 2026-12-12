@@ -449,6 +449,7 @@ function watchBuffering(player, playbackStatus, bufferMessage) {
   }
 }
 
+watchBuffering(document.getElementById('opening'), document.getElementById('teaser-sound-status'), 'Buffering trailer…');
 watchBuffering(episodePlayer, episodeBufferStatus, 'Buffering Episode 1…');
 watchBuffering(document.getElementById('intro-video'), document.getElementById('intro-playback-status'), 'Buffering intro…');
 
