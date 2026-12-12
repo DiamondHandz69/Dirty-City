@@ -17,9 +17,10 @@ const oldLink = location.hash.slice(1);
 const crew = ['dirty', 'la-jefa', 'dread', 'nadya', 'sheikh', 'connect', 'tank', 'the-jobber', 'outlaw'];
 const character = crew.find(slug => oldLink === slug || oldLink === slug + '-intro');
 const playbackSections = [
-  'opening', 'dc-film-feature', 'episode-radio-cue', 'cast-reel', 'scene-library',
+  'opening', 'dc-film-feature', 'episode-radio-cue', 'episode-la-jefa-cue',
+  'episode-next-watch', 'cast-reel', 'scene-library',
   'the-convoy-final', 'the-escape-final', 'the-boss-final',
-  'next-chapter', 'chapter-two-cold-open'
+  'next-chapter', 'chapter-two-cold-open', 'chapter-two-next-scene', 'soundtrack'
 ];
 const section = character || (playbackSections.includes(oldLink) ? oldLink : 'watch');
 location.replace('./#' + section);
