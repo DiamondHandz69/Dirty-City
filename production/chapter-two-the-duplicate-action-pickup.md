@@ -50,3 +50,17 @@ Reviewed the 27.9-second iPhone cut. Times below are from the start of that file
 The private review export `Dirty-City-Chapter-Two-The-Duplicate-Reframed-iPhone.mp4` applies the crop from 0:12.917 to the signature insert at 0:16.417. The source was the existing review MP4. The frame timestamps match the original, and the AAC track was copied and verified byte for byte. The case lid clears the tighter frame while Connect raises the phone, and the duplicate signatures remain fully visible on the next cut.
 
 The fast-start H.264/AAC export decoded successfully. Apply the same crop to the source take for the final master. The aisle approach match, dialogue, lip-sync and final mix remain open.
+
+## Next scene — The seal
+
+Draft pickup after Dirty’s incoming call. In the [continuous-cut review](continuous-cut-berth-9-handoff.md), the call goes straight to Connect picking up a case at 4:14.917. Keep that movement as the exit beat. The coverage below belongs between the call and the pickup in a future assembly. Both cases begin closed on the tile. In the existing pickup, the spare case is already on the round table when Connect lifts the case he takes. The new coverage needs to show how it got there.
+
+| Beat | Picture | Dialogue and sound |
+| --- | --- | --- |
+| 1. After the call | Hold on black for the end of Dirty’s line. Come back close on Connect at the window, phone still in hand. He turns toward the booths when he hears Berth 9. | Dread, over the existing radio channel: “Berth Nine. Everything went dark. Then I heard the ferry bell.” Keep the diner rain under the call. |
+| 2. The mark | Connect sets the window-side case on the round table beside the red booth so he can check its seal in the neon. Its metal lip is smooth. He crouches at the other case. A nick in its lip runs under the seal. | Connect, quietly: “I remember that dent.” |
+| 3. The choice | Match Connect’s reach to the existing pickup. He takes the scuffed case and leaves the smooth case on the table. Let it sit in frame as he turns into the aisle. | Carry the case-handle sound into the walk. Let the radio fall quiet. |
+
+The crossing slip from the mitten supplies the berth and time. Dread places the blackout before the bell. The nick gives Connect a reason to choose one case even though both manifest entries carry his signature. Keep the origin of the second case and Whitewake’s caller unresolved.
+
+Match the side of the aisle, the spare case’s position on the round table, and Connect’s grip to the existing pickup. The nick is new prop detail. Place it where the pickup framing leaves room for it. Use the existing approved voices for any available lines. The new Dread and Connect lines are script placeholders pending audio review. The radio exchange between Dirty and La Jefa stays intact.
