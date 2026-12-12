@@ -151,18 +151,19 @@ def check_timestamp_links(tags, video_path, video_id, start_attribute, label):
     return errors
 
 
-def check_episode_downloads(tags, video_path):
+def check_playback_fallbacks(tags, video_path, label, link_prefix):
     errors = []
-    for link_id, download in (("episode-open-mp4", False), ("episode-download-mp4", True)):
+    for action, download in (("open", False), ("download", True)):
+        link_id = f"{link_prefix}-{action}-mp4"
         links = [attrs for tag, attrs in tags if tag == "a" and attrs.get("id") == link_id]
         if len(links) != 1:
-            errors.append(f"Expected one Episode 1 link #{link_id}")
+            errors.append(f"Expected one {label} link #{link_id}")
             continue
         link = links[0]
         href = link.get("href") or ""
         if (local_path(href) != video_path or urlsplit(href).fragment
                 or ("download" in link) != download):
-            errors.append(f"Episode 1 link #{link_id} must use the complete MP4 at {video_path}")
+            errors.append(f"{label} link #{link_id} must use the complete MP4 at {video_path}")
     return errors
 
 
@@ -257,10 +258,10 @@ def main():
     if len(cast_starts) != 9:
         errors.append("Expected nine cast reel chapter shortcuts")
     chaptered_videos = (
-        ("Episode 1", "episode-one-video", "data-episode-start", homepage.episode_scene_starts),
-        ("Cast reel", "cast-reel-video", "data-cast-reel-start", cast_starts),
+        ("Episode 1", "episode-one-video", "data-episode-start", homepage.episode_scene_starts, "episode"),
+        ("Cast reel", "cast-reel-video", "data-cast-reel-start", cast_starts, "cast-reel"),
     )
-    for label, video_id, start_attribute, scene_starts in chaptered_videos:
+    for label, video_id, start_attribute, scene_starts, link_prefix in chaptered_videos:
         chapter_paths = [local_path(src) for src in homepage.chapter_tracks.get(video_id, [])]
         vtt = None
         if len(chapter_paths) != 1 or chapter_paths[0] not in tracked:
@@ -278,8 +279,7 @@ def main():
         else:
             path = sources[0]
             errors.extend(check_timestamp_links(homepage.tags, path, video_id, start_attribute, label))
-            if video_id == "episode-one-video":
-                errors.extend(check_episode_downloads(homepage.tags, path))
+            errors.extend(check_playback_fallbacks(homepage.tags, path, label, link_prefix))
             movie = subprocess.check_output(["git", "show", f"{commit}:{path}"])
             duration = mp4_display_duration(movie)
             if duration is None:
@@ -290,7 +290,7 @@ def main():
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"Verified {count} tracked media paths, nine matching crew portrait and text intro controls, homepage control targets, and synchronized chapter timing, timestamp links, and MP4 fast start for Episode 1 and the cast reel.")
+    print(f"Verified {count} tracked media paths, nine matching crew portrait and text intro controls, homepage control targets, direct playback and download links, and synchronized chapter timing, timestamp links, and MP4 fast start for Episode 1 and the cast reel.")
     return 0
 
 
