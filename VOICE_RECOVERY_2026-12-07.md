@@ -31,3 +31,16 @@ All lines below are proposed English audition lines for comparison, not recordin
 5. No change to public media until the audio and picture pass review. The new shot order stays freight tag -> duplicated manifest -> harbor blackout -> Terminal Call. Generate only missing footage after checking the current Flow project and available approved takes.
 
 No Google Flow or HeyGen credits spent; no footage or voice synthesized in this handoff. Provider access, original recording availability, voice approval and longer-master access remain outstanding.
+
+## Review existing samples before recording
+
+The following private files are available by filename. Start with Nadya’s comparison and English audition, then move to Jobber’s audition. The English audition files use still portraits and are for listening. Accent approval, voice reuse rights, and lip-sync against the moving footage are still pending.
+
+| File | Duration | Use |
+| --- | --- | --- |
+| `Dirty-City-Nadya-Voice-Comparison-iPhone.mp4` | 22.333 s | At 0:00.833 the earlier preview cuts from Tank to Nadya. At 0:06.500 it switches to the first Last Ferry excerpt. At 0:14.417 it switches to the second. Use the earlier Nadya section as a candidate reference. |
+| `Dirty-City-Nadya-English-Voice-Audition-iPhone.mp4` | 6.560 s | Existing English candidate. Compare against the earlier preview and check whether the Russian accent comes through naturally. |
+| `Dirty-City-Nadya-Original-Russian-Voice.wav` | 5.848 s | Native-language reference for cadence. Confirm the source voice and usage rights before reusing it. |
+| `Dirty-City-Jobber-English-Voice-Audition-iPhone.mp4` | 5.920 s | Existing Nigerian English candidate. Compare with the previously approved delivery once it can be identified in the source media. |
+
+The three review MP4s decoded locally and have fast-start H.264/AAC streams. The WAV decoded as 44.1 kHz mono PCM. The times in the comparison table are picture cuts. Confirm the dialogue in an audition before marking any take approved. The samples were located and checked without synthesis or any changes to the public cast, episode, or La Jefa’s original radio audio.
