@@ -641,6 +641,7 @@ for (const cue of document.querySelectorAll('#dc-film-feature [data-episode-star
     event.preventDefault();
     if (episodePlayer.error) episodePlayer.load();
     episodePlayer.currentTime = Number(cue.dataset.episodeStart);
+    if (episodePlayer.volume === 0) episodePlayer.volume = 1;
     episodePlayer.muted = false;
     requestCinemaPlayback(episodePlayer, episodeBufferStatus, cue.href, 'Open this scene in the MP4');
     if (event.detail > 0) {
