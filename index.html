@@ -606,10 +606,11 @@ function openEpisodeDeepLink() {
   if (episodePlayer.paused) episodePlayer.currentTime = Number(cue.dataset.episodeStart);
 
   const scenes = cue.closest('details');
-  if (!scenes) return;
-  scenes.open = true;
+  if (scenes) scenes.open = true;
   requestAnimationFrame(() => {
-    if (location.hash === hash && scenes.open) episodePlayer.scrollIntoView({block: 'start'});
+    if (location.hash !== hash || scenes && !scenes.open) return;
+    episodePlayer.focus({preventScroll: true});
+    episodePlayer.scrollIntoView({block: 'start'});
   });
 }
 
