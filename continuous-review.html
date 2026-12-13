@@ -30,6 +30,10 @@ video {
 <p id="status" role="status" aria-live="polite">Choose a video to begin.</p>
 <section id="review-cues" hidden aria-labelledby="review-cues-title">
 <h2 id="review-cues-title">Review the Berth 9 sequence</h2>
+<div class="actions" role="group" aria-label="Step through the selected cut">
+<button type="button" data-frame-step="-1" aria-controls="movie">Previous frame</button>
+<button type="button" data-frame-step="1" aria-controls="movie">Next frame</button>
+</div>
 <div class="actions">
 <button type="button" data-start="237.792" data-excerpt-start="3.709" aria-controls="movie"><span>3:58</span> · Berth 9 ticket</button>
 <button type="button" data-start="241.959" data-excerpt-start="7.876" aria-controls="movie"><span>4:02</span> · Harbor blackout</button>
@@ -103,6 +107,20 @@ for (const button of cueButtons) {
     if (!reviewCues.hidden && !button.hidden) movie.currentTime = cueStart(button);
   });
 }
+// Each cut that enables review controls was exported at 24 fps.
+const reviewFrameRate = 24;
+for (const button of reviewCues.querySelectorAll('button[data-frame-step]')) {
+  button.addEventListener('click', () => {
+    if (reviewCues.hidden || !Number.isFinite(movie.duration)) return;
+    movie.pause();
+    const frame = Math.floor(movie.currentTime * reviewFrameRate);
+    const lastFrame = Math.floor(movie.duration * reviewFrameRate - 0.5);
+    const nextFrame = Math.max(0, Math.min(lastFrame, frame + Number(button.dataset.frameStep)));
+    // Seek inside the frame to avoid landing on its boundary after rounding.
+    movie.currentTime = (nextFrame + 0.5) / reviewFrameRate;
+  });
+}
+
 function updatePlayLabel() {
   if (movie.ended) play.textContent = 'Replay with sound';
   else if (!movie.paused) play.textContent = 'Pause video';
