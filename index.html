@@ -474,6 +474,7 @@ for (const cue of document.querySelectorAll('[data-trailer-start]')) {
     event.preventDefault();
     if (trailerPlayer.error) trailerPlayer.load();
     trailerPlayer.currentTime = Number(cue.dataset.trailerStart);
+    if (trailerPlayer.volume === 0) trailerPlayer.volume = 1;
     trailerPlayer.muted = false;
     requestCinemaPlayback(trailerPlayer, trailerStatus, cue.href, 'Open this scene in the trailer MP4');
     trailerPlayer.focus({preventScroll: true});
