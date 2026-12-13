@@ -30,3 +30,19 @@ The website still uses its public preview. No footage or audio was generated.
 `Dirty-City-Continuous-Cut-Manifest-Compact-iPhone.mp4` contains the full 5:02.750 review cut at 640 × 360. The 29.4 MB file is about 80% smaller than the 960 × 540 review export. It decoded successfully in a local check. The AAC track is unchanged, and both signatures remain visible in the 4:12 insert. SHA-256 `3122e4d79609489584e60f5534f649a2ae7f8b58ea9ca21b1264ef54f91a6ff8`.
 
 Safari showed a download-only screen on the original shared file page. Use the compact MP4 as a private download. It can be selected from Files in the [continuous-cut player](https://dirtycity.xyz/continuous-review.html), which reads the file locally. The player page responded successfully. Playback on a physical iPhone is still pending.
+
+## Berth 9 review excerpt
+
+`Dirty-City-Berth-9-Sequence-iPhone.mp4` starts on the mitten at 3:54.083 of the compact manifest review and ends with Connect carrying the case through the diner. This private excerpt isolates the transition for phone review. It runs 24.333 seconds and is 2.15 MB. The source picture and sound packets were copied without re-encoding.
+
+| Excerpt time | Picture |
+| --- | --- |
+| 0:00.000 | Yellow mitten and folded ticket |
+| 0:03.708 | The Berth 9 crossing time |
+| 0:07.875 | Harbor walkway before the lights dim |
+| 0:11.333 | Two cases on the diner floor |
+| 0:18.000 | Duplicate signatures on the manifest |
+| 0:19.500 | Dirty's incoming call |
+| 0:20.833 | Connect takes a case |
+
+The fast-start H.264/AAC excerpt decoded locally. All 584 video packets and 1,145 audio packets match the compact review source with timing preserved to within a millisecond after subtracting the excerpt start time. SHA-256 `9e302be164fd48b1c74ddeffd2be3ce8ff95c8361a8461dd1880c1b186c4e621`. Playback on a physical iPhone is pending.
