@@ -22,8 +22,8 @@ video {
 <body><main>
 <p class="eyebrow">DIRTY CITY / PRIVATE CUT REVIEW</p>
 <h1>Watch the continuous cut</h1>
-<p>The five-minute review export has not been published to the website. If you have saved it to Files, choose it below to watch on this page. Your selected video stays on your device.</p>
-<label for="file">Choose the saved continuous-cut MP4</label>
+<p>Choose a saved continuous cut or the 24-second Berth 9 clip from Files. Your selected video stays on your device.</p>
+<label for="file">Choose a saved review MP4</label>
 <input id="file" type="file" accept="video/mp4,video/quicktime,.mp4,.mov">
 <video id="movie" controls playsinline preload="metadata" aria-label="Continuous cut review"></video>
 <div class="actions"><button id="play" disabled>Play with sound</button><button id="full" disabled>Fullscreen</button></div>
@@ -31,11 +31,11 @@ video {
 <section id="review-cues" hidden aria-labelledby="review-cues-title">
 <h2 id="review-cues-title">Review the Berth 9 sequence</h2>
 <div class="actions">
-<button type="button" data-start="237.792" aria-controls="movie">3:58 · Berth 9 ticket</button>
-<button type="button" data-start="241.959" aria-controls="movie">4:02 · Harbor blackout</button>
-<button id="manifest-cue" type="button" data-start="252.084" aria-controls="movie">4:12 · Connect’s manifest</button>
-<button type="button" data-start="253.584" aria-controls="movie">4:14 · Dirty’s call</button>
-<button type="button" data-start="254.918" aria-controls="movie">4:15 · Connect takes a case</button>
+<button type="button" data-start="237.792" data-excerpt-start="3.709" aria-controls="movie"><span>3:58</span> · Berth 9 ticket</button>
+<button type="button" data-start="241.959" data-excerpt-start="7.876" aria-controls="movie"><span>4:02</span> · Harbor blackout</button>
+<button id="manifest-cue" type="button" data-start="252.084" data-excerpt-start="18.001" aria-controls="movie"><span>4:12</span> · Connect’s manifest</button>
+<button type="button" data-start="253.584" data-excerpt-start="19.501" aria-controls="movie"><span>4:14</span> · Dirty’s call</button>
+<button type="button" data-start="254.918" data-excerpt-start="20.835" aria-controls="movie"><span>4:15</span> · Connect takes a case</button>
 </div>
 </section>
 <p>Want to watch without choosing a file? The shorter public Episode 1 preview is available now.</p>
@@ -46,6 +46,19 @@ video {
 const file=document.getElementById('file'),movie=document.getElementById('movie'),play=document.getElementById('play'),full=document.getElementById('full'),status=document.getElementById('status');
 const reviewCues = document.getElementById('review-cues');
 const manifestCue = document.getElementById('manifest-cue');
+const cueButtons = reviewCues.querySelectorAll('button[data-start]');
+const berthExcerptSize = 2146346;
+let isBerthExcerpt = false;
+
+function cueStart(button) {
+  return Number(isBerthExcerpt ? button.dataset.excerptStart : button.dataset.start);
+}
+
+function formatTime(seconds) {
+  const rounded = Math.round(seconds);
+  return Math.floor(rounded / 60) + ':' + String(rounded % 60).padStart(2, '0');
+}
+
 const originalExportSize = 142425746;
 // Both manifest exports add the same insert at 4:12.
 const manifestExportSizes = new Set([145352753, 29409978]);
@@ -64,12 +77,17 @@ movie.addEventListener('loadedmetadata',()=>{full.disabled=false;
   const selectedSize = file.files[0]?.size;
   const isOriginalExport = selectedSize === originalExportSize && Math.abs(movie.duration - 302.708334) < 0.05;
   const hasManifestInsert = manifestExportSizes.has(selectedSize) && Math.abs(movie.duration - 302.75) < 0.05;
-  manifestCue.hidden = !hasManifestInsert;
-  reviewCues.hidden = !isOriginalExport && !hasManifestInsert;
-  const d=Math.round(movie.duration);status.textContent=Number.isFinite(d)?'Ready · '+Math.floor(d/60)+':'+String(d%60).padStart(2,'0'):'Ready to play.';});
-for (const button of reviewCues.querySelectorAll('button[data-start]')) {
+  isBerthExcerpt = selectedSize === berthExcerptSize && Math.abs(movie.duration - 24.333333) < 0.05;
+  manifestCue.hidden = !hasManifestInsert && !isBerthExcerpt;
+  reviewCues.hidden = !isOriginalExport && !hasManifestInsert && !isBerthExcerpt;
+  if (!reviewCues.hidden) {
+    for (const button of cueButtons) button.querySelector('span').textContent = formatTime(cueStart(button));
+  }
+  status.textContent = Number.isFinite(movie.duration) ? 'Ready · ' + formatTime(movie.duration) : 'Ready to play.';
+});
+for (const button of cueButtons) {
   button.addEventListener('click', () => {
-    if (!reviewCues.hidden && !button.hidden) movie.currentTime = Number(button.dataset.start);
+    if (!reviewCues.hidden && !button.hidden) movie.currentTime = cueStart(button);
   });
 }
 function updatePlayLabel() {
