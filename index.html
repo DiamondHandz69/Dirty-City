@@ -245,7 +245,7 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 <details id="episode-next-watch" class="watch-note">
 <summary>Next in Episode 1 · In production</summary>
 <p>After the radio call, a ticket found with a yellow mitten gives La Jefa the next crossing. It reads <strong>Berth 9 · 12:05 a.m.</strong> At the harbor, Dread watches the lights go out.</p>
-<p>Chapter Two picks up in a waterfront diner. Connect finds two sealed cases, and his manifest shows the same signature on both entries.</p>
+<p>Chapter Two picks up in a waterfront diner. Connect finds two sealed cases. <a class="intro-link" href="#chapter-two-manifest">Inspect his manifest</a> to see the same signature on both entries.</p>
 <div class="episode-actions">
 <a class="intro-link" href="#chapter-two-cold-open">Watch the Chapter Two cold open</a><a class="intro-link" href="#chapter-two-next-scene">Read the next Chapter Two scene</a>
 <button type="button" class="intro-link" data-share-url="#episode-next-watch" data-share-title="Next in Episode 1 | Dirty City" data-share-status="episode-next-share-status">Share what’s next</button>
@@ -311,7 +311,7 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 <p class="eyebrow">Chapter 02 · Script preview · Footage in production</p>
 <h3 id="chapter-two-next-title">The Duplicate</h3>
 <p>Minutes after the blackout, Connect steps into the waterfront diner. Rain runs down the windows. Two identical cases wait beneath the red neon. On his phone, the missing shipment's manifest shows his signature twice.</p>
-<details class="chapter-manifest">
+<details id="chapter-two-manifest" class="chapter-manifest">
 <summary>Inspect Connect’s manifest</summary>
 <img src="production/props/duplicate-manifest.svg" width="900" height="1100" loading="lazy" decoding="async" alt="Freight manifest for shipment B09-118 to Berth 09. Cases A and B both bear Connect’s signature.">
 <a class="intro-link" href="production/props/duplicate-manifest.svg">Open the full-size manifest</a>
@@ -656,6 +656,7 @@ const chapterSummary = chapterCast.querySelector('summary');
 const revealChapter = document.getElementById('reveal-chapter');
 const chapterScript = document.getElementById('chapter-two-script');
 const sealScript = document.getElementById('chapter-two-seal');
+const chapterManifest = document.getElementById('chapter-two-manifest');
 
 function syncChapterDisclosure() {
   revealChapter.setAttribute('aria-expanded', String(chapterCast.open));
@@ -680,6 +681,15 @@ function openLinkedChapterSection() {
       if (location.hash !== hash || !chapterScript.open) return;
       summary.focus({preventScroll: true});
       summary.scrollIntoView({block: 'start'});
+    });
+    return;
+  }
+  if (hash === '#chapter-two-manifest') {
+    chapterManifest.open = true;
+    requestAnimationFrame(() => {
+      if (location.hash !== hash || !chapterManifest.open) return;
+      chapterManifest.querySelector('summary').focus({preventScroll: true});
+      chapterManifest.scrollIntoView({block: 'start'});
     });
     return;
   }
@@ -708,10 +718,10 @@ chapterCast.addEventListener('toggle', syncChapterDisclosure);
 window.addEventListener('pageshow', openLinkedChapterSection, {once: true});
 window.addEventListener('hashchange', openLinkedChapterSection);
 
-for (const link of document.querySelectorAll('a[href="#chapter-two-next-scene"]')) {
+for (const link of document.querySelectorAll('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"]')) {
   link.addEventListener('click', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
-    chapterScript.open = true;
+    if (link.hash === '#chapter-two-next-scene') chapterScript.open = true;
     if (location.hash === link.hash) openLinkedChapterSection();
   });
 }
