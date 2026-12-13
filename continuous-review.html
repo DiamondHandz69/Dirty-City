@@ -37,6 +37,16 @@ video {
 <button type="button" data-start="253.584" data-excerpt-start="19.501" aria-controls="movie"><span>4:14</span> · Dirty’s call</button>
 <button type="button" data-start="254.918" data-excerpt-start="20.835" aria-controls="movie"><span>4:15</span> · Connect takes a case</button>
 </div>
+<details>
+<summary>Read the Berth 9 visual description</summary>
+<ol>
+<li>A hand reaches for a folded ticket beside a yellow mitten. The ticket reads “Next Crossing / Berth 9 / 12:05 AM.”</li>
+<li>The lights dim along the rain-soaked harbor walkway.</li>
+<li>Two closed metal cases lie on the diner floor between red booths. Connect walks up the aisle and raises his phone.</li>
+<li id="manifest-description" hidden>The manifest lists two sealed cases. Both entries carry Connect’s name and the same signature.</li>
+<li>The phone shows an incoming call from Dirty. Connect picks up one case and carries it through the diner.</li>
+</ol>
+</details>
 </section>
 <p>Want to watch without choosing a file? The shorter public Episode 1 preview is available now.</p>
 <a class="action" href="./#dc-film-feature">Watch public Episode 1 preview</a>
@@ -46,6 +56,7 @@ video {
 const file=document.getElementById('file'),movie=document.getElementById('movie'),play=document.getElementById('play'),full=document.getElementById('full'),status=document.getElementById('status');
 const reviewCues = document.getElementById('review-cues');
 const manifestCue = document.getElementById('manifest-cue');
+const manifestDescription = document.getElementById('manifest-description');
 const cueButtons = reviewCues.querySelectorAll('button[data-start]');
 const berthExcerptSize = 2146346;
 let isBerthExcerpt = false;
@@ -78,7 +89,9 @@ movie.addEventListener('loadedmetadata',()=>{full.disabled=false;
   const isOriginalExport = selectedSize === originalExportSize && Math.abs(movie.duration - 302.708334) < 0.05;
   const hasManifestInsert = manifestExportSizes.has(selectedSize) && Math.abs(movie.duration - 302.75) < 0.05;
   isBerthExcerpt = selectedSize === berthExcerptSize && Math.abs(movie.duration - 24.333333) < 0.05;
-  manifestCue.hidden = !hasManifestInsert && !isBerthExcerpt;
+  const showsManifest = hasManifestInsert || isBerthExcerpt;
+  manifestCue.hidden = !showsManifest;
+  manifestDescription.hidden = !showsManifest;
   reviewCues.hidden = !isOriginalExport && !hasManifestInsert && !isBerthExcerpt;
   if (!reviewCues.hidden) {
     for (const button of cueButtons) button.querySelector('span').textContent = formatTime(cueStart(button));
