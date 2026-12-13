@@ -30,6 +30,7 @@ video {
 <p id="status" role="status" aria-live="polite">Choose a video to begin.</p>
 <section id="review-cues" hidden aria-labelledby="review-cues-title">
 <h2 id="review-cues-title">Review the Berth 9 sequence</h2>
+<p>Choose a scene to pause on its opening frame.</p>
 <p>Playback position <span id="review-time">0:00.000</span></p>
 <div class="actions"><button type="button" id="copy-review-time">Copy playback position</button></div>
 <p id="copy-review-status" role="status"></p>
@@ -145,7 +146,9 @@ copyReviewTime.addEventListener('click', async () => {
 
 for (const button of cueButtons) {
   button.addEventListener('click', () => {
-    if (!reviewCues.hidden && !button.hidden) movie.currentTime = cueStart(button);
+    if (reviewCues.hidden || button.hidden) return;
+    movie.pause();
+    movie.currentTime = cueStart(button);
   });
 }
 // Each cut that enables review controls was exported at 24 fps.
