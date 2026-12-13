@@ -241,7 +241,7 @@ def check(homepage, tracked):
     errors.extend(check_cast_cards(homepage.cast_cards))
     local = {local_path(url) for url in media_paths} - {None}
     errors.extend(f"Missing tracked media path {path}" for path in sorted(local - tracked))
-    return sorted(set(errors)), len(local)
+    return sorted(set(errors)), local
 
 
 def main():
@@ -251,7 +251,17 @@ def main():
     commit = git("rev-parse", "--verify", "--end-of-options", f"{args.revision}^{{commit}}").strip()
     homepage = Homepage(git("show", f"{commit}:index.html"))
     tracked = set(git("ls-tree", "-r", "--name-only", "-z", commit).split("\0"))
-    errors, count = check(homepage, tracked)
+    errors, media_paths = check(homepage, tracked)
+    movie_durations = {}
+    for path in sorted(media_paths & tracked):
+        if not path.endswith(".mp4"):
+            continue
+        movie = subprocess.check_output(["git", "show", f"{commit}:{path}"])
+        duration = mp4_display_duration(movie)
+        movie_durations[path] = duration
+        if duration is None:
+            errors.append(f"{path} needs readable movie metadata before its media payload. Re-export with -movflags +faststart.")
+
     cast_starts = [
         attrs["data-cast-reel-start"] for _, attrs in homepage.tags if "data-cast-reel-start" in attrs
     ]
@@ -280,17 +290,14 @@ def main():
             path = sources[0]
             errors.extend(check_timestamp_links(homepage.tags, path, video_id, start_attribute, label))
             errors.extend(check_playback_fallbacks(homepage.tags, path, label, link_prefix))
-            movie = subprocess.check_output(["git", "show", f"{commit}:{path}"])
-            duration = mp4_display_duration(movie)
-            if duration is None:
-                errors.append(f"{path} needs readable movie metadata before its media payload. Re-export with -movflags +faststart.")
+            duration = movie_durations.get(path)
 
         if vtt is not None:
             errors.extend(check_chapters(label, scene_starts, vtt, duration))
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"Verified {count} tracked media paths, nine matching crew portrait and text intro controls, homepage control targets, direct playback and download links, and synchronized chapter timing, timestamp links, and MP4 fast start for Episode 1 and the cast reel.")
+    print(f"Verified {len(media_paths)} tracked media paths, fast start for {len(movie_durations)} homepage MP4s, nine matching crew intro controls, playback and download links, and synchronized Episode 1 and cast reel chapters.")
     return 0
 
 
