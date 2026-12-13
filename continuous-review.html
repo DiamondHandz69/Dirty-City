@@ -30,6 +30,7 @@ video {
 <p id="status" role="status" aria-live="polite">Choose a video to begin.</p>
 <section id="review-cues" hidden aria-labelledby="review-cues-title">
 <h2 id="review-cues-title">Review the Berth 9 sequence</h2>
+<p>Playback position <span id="review-time">0:00.000</span></p>
 <div class="actions" role="group" aria-label="Step through the selected cut">
 <button type="button" data-frame-step="-1" aria-controls="movie">Previous frame</button>
 <button type="button" data-frame-step="1" aria-controls="movie">Next frame</button>
@@ -59,6 +60,7 @@ video {
 <script>
 const file=document.getElementById('file'),movie=document.getElementById('movie'),play=document.getElementById('play'),full=document.getElementById('full'),status=document.getElementById('status');
 const reviewCues = document.getElementById('review-cues');
+const reviewTime = document.getElementById('review-time');
 const manifestCue = document.getElementById('manifest-cue');
 const manifestDescription = document.getElementById('manifest-description');
 const cueButtons = reviewCues.querySelectorAll('button[data-start]');
@@ -102,6 +104,20 @@ movie.addEventListener('loadedmetadata',()=>{full.disabled=false;
   }
   status.textContent = Number.isFinite(movie.duration) ? 'Ready · ' + formatTime(movie.duration) : 'Ready to play.';
 });
+function updateReviewTime() {
+  if (reviewCues.hidden || !Number.isFinite(movie.currentTime)) return;
+  const milliseconds = Math.round(movie.currentTime * 1000);
+  const minutes = Math.floor(milliseconds / 60000);
+  const seconds = String(Math.floor(milliseconds / 1000) % 60).padStart(2, '0');
+  const fraction = String(milliseconds % 1000).padStart(3, '0');
+  const position = minutes + ':' + seconds + '.' + fraction;
+  if (reviewTime.textContent !== position) reviewTime.textContent = position;
+}
+
+for (const event of ['loadedmetadata', 'timeupdate', 'seeked']) {
+  movie.addEventListener(event, updateReviewTime);
+}
+
 for (const button of cueButtons) {
   button.addEventListener('click', () => {
     if (!reviewCues.hidden && !button.hidden) movie.currentTime = cueStart(button);
