@@ -671,6 +671,12 @@ function openLinkedChapterSection() {
   }
   if (hash === '#chapter-two-next-scene') {
     chapterScript.open = true;
+    const summary = chapterScript.querySelector('summary');
+    requestAnimationFrame(() => {
+      if (location.hash !== hash || !chapterScript.open) return;
+      summary.focus({preventScroll: true});
+      summary.scrollIntoView({block: 'start'});
+    });
     return;
   }
   const target = document.getElementById(hash.slice(1));
@@ -702,6 +708,7 @@ for (const link of document.querySelectorAll('a[href="#chapter-two-next-scene"]'
   link.addEventListener('click', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
     chapterScript.open = true;
+    if (location.hash === link.hash) openLinkedChapterSection();
   });
 }
 
