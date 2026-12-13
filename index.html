@@ -518,10 +518,8 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
         player.currentTime = Number(cue.dataset.castReelStart);
         player.muted = false;
         requestCinemaPlayback(player, playbackStatus, cue.href, 'Open this intro in the cast reel');
-        if (event.detail > 0) {
-          player.focus({preventScroll: true});
-          player.scrollIntoView({block: 'center', behavior: 'auto'});
-        }
+        player.focus({preventScroll: true});
+        player.scrollIntoView({block: 'center', behavior: 'auto'});
       });
     }
   }
