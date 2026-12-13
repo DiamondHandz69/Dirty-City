@@ -294,8 +294,9 @@ introDialog.addEventListener('close', () => {
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function canAutoplayTrailer() {
-  return !location.hash && !reducedMotion.matches
-    && !navigator.connection?.saveData;
+  const connection = navigator.connection;
+  const slowConnection = ['slow-2g', '2g'].includes(connection?.effectiveType);
+  return !location.hash && !reducedMotion.matches && !connection?.saveData && !slowConnection;
 }
 
 function autoplayTrailer() {
