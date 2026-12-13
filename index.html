@@ -476,6 +476,8 @@ for (const cue of document.querySelectorAll('[data-trailer-start]')) {
     trailerPlayer.currentTime = Number(cue.dataset.trailerStart);
     trailerPlayer.muted = false;
     requestCinemaPlayback(trailerPlayer, trailerStatus, cue.href, 'Open this scene in the trailer MP4');
+    trailerPlayer.focus({preventScroll: true});
+    trailerPlayer.scrollIntoView({block: 'center'});
   });
 }
 watchBuffering(episodePlayer, episodeBufferStatus, 'Buffering Episode 1…');
