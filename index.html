@@ -647,10 +647,8 @@ for (const cue of document.querySelectorAll('#dc-film-feature [data-episode-star
     if (episodePlayer.volume === 0) episodePlayer.volume = 1;
     episodePlayer.muted = false;
     requestCinemaPlayback(episodePlayer, episodeBufferStatus, cue.href, 'Open this scene in the MP4');
-    if (event.detail > 0) {
-      episodePlayer.focus({preventScroll: true});
-      episodePlayer.scrollIntoView({block: 'center', behavior: 'auto'});
-    }
+    episodePlayer.focus({preventScroll: true});
+    episodePlayer.scrollIntoView({block: 'center', behavior: 'auto'});
   });
 }
 </script>
