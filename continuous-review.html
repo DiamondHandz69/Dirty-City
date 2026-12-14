@@ -211,7 +211,26 @@ play.addEventListener('click', () => {
     }
   });
 });
-full.addEventListener('click',()=>{try{if(typeof movie.webkitEnterFullscreen==='function'){movie.webkitEnterFullscreen();}else if(movie.requestFullscreen){movie.requestFullscreen().catch(()=>{status.textContent='Use the fullscreen icon on the video.';});}else{status.textContent='Use the fullscreen icon on the video.';}}catch{status.textContent='Use the fullscreen icon on the video.';}});
+full.addEventListener('click', async () => {
+  const source = url;
+  if (typeof movie.webkitEnterFullscreen === 'function' && movie.webkitSupportsFullscreen !== false) {
+    try {
+      movie.webkitEnterFullscreen();
+      return;
+    } catch {
+      // Try the standard API if native video fullscreen is unavailable.
+    }
+  }
+  try {
+    if (typeof movie.requestFullscreen === 'function') {
+      await movie.requestFullscreen();
+      return;
+    }
+  } catch {
+    // The browser may still offer fullscreen through its own video controls.
+  }
+  if (url === source) status.textContent = 'Use the fullscreen icon on the video.';
+});
 movie.addEventListener('waiting', () => {
   if (!movie.paused && !movie.error) status.textContent = 'Buffering…';
 });
