@@ -531,6 +531,7 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
         event.preventDefault();
         if (player.error) player.load();
         player.currentTime = Number(cue.dataset.castReelStart);
+        if (player.volume === 0) player.volume = 1;
         player.muted = false;
         requestCinemaPlayback(player, playbackStatus, cue.href, 'Open this intro in the cast reel');
         player.focus({preventScroll: true});
