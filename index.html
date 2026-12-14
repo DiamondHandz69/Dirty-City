@@ -140,6 +140,8 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 .transmission-center{display:grid;gap:10px;font-size:.8rem;letter-spacing:.12em}
 .transmission-center strong{font-family:Impact,"Arial Black",system-ui,sans-serif;font-size:clamp(54px,8vw,106px);line-height:.78;letter-spacing:-.045em;color:#ffded1;text-shadow:3px 3px #a52f40}
 @media(max-height:560px){
+  #intro-dialog{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;scroll-padding-top:6rem}
+  #intro-dialog .dialog-head{position:sticky;top:0;z-index:1;background:var(--panel)}
   #intro-video{max-height:calc(100vh - 152px);max-height:calc(100dvh - 152px)}
 }
 .chapter-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
