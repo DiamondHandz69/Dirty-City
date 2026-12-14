@@ -147,6 +147,9 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 .chapter-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
 .chapter-actions a:not(.primary){display:inline-flex;min-height:44px;align-items:center;font-weight:750}
 .chapter-note{font-size:.8rem}
+.chapter-manifest table{width:100%;max-width:360px;border-collapse:collapse;text-align:start}
+.chapter-manifest caption{text-align:start;font-weight:750;padding-block:8px}
+.chapter-manifest th,.chapter-manifest td{padding:6px;border-bottom:1px solid var(--edge);text-align:start}
 .chapter-manifest img{display:block;width:100%;max-width:360px;height:auto;margin-block:8px}
 .chapter-count{float:right;color:#ff9c9f;font-size:.75rem;letter-spacing:.08em}
 .chapter-cast-grid{counter-reset:dossier}
@@ -319,7 +322,15 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 <p>Minutes after the blackout, Connect steps into the waterfront diner. Rain runs down the windows. Two identical cases wait beneath the red neon. On his phone, the missing shipment's manifest shows his signature twice.</p>
 <details id="chapter-two-manifest" class="chapter-manifest">
 <summary>Inspect Connect’s manifest</summary>
-<img src="production/props/duplicate-manifest.svg" width="900" height="1100" loading="lazy" decoding="async" alt="Freight manifest for shipment B09-118 to Berth 09. Cases A and B both bear Connect’s signature.">
+<table>
+<caption>Shipment B09-118 · Berth 09</caption>
+<thead><tr><th scope="col">Cargo</th><th scope="col">Signature</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sealed case A</th><td>Connect</td></tr>
+<tr><th scope="row">Sealed case B</th><td>Connect</td></tr>
+</tbody>
+</table>
+<img src="production/props/duplicate-manifest.svg" width="900" height="1100" loading="lazy" decoding="async" alt="Freight manifest prop showing two identical handwritten signatures.">
 <a class="intro-link" href="production/props/duplicate-manifest.svg">Open the full-size manifest</a>
 </details>
 <details id="chapter-two-script">
