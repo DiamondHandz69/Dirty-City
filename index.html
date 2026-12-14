@@ -628,7 +628,7 @@ function openEpisodeDeepLink() {
   }
   if (hash !== '#episode-radio-cue' && hash !== '#episode-la-jefa-cue') return;
   const cue = document.getElementById(hash.slice(1));
-  if (episodePlayer.paused) episodePlayer.currentTime = Number(cue.dataset.episodeStart);
+  episodePlayer.currentTime = Number(cue.dataset.episodeStart);
 
   const scenes = cue.closest('details');
   if (scenes) scenes.open = true;
