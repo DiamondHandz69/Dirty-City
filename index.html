@@ -230,7 +230,7 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 <a href="#chapter-two-cold-open"><small>05 · CHAPTER TWO</small><strong>Two Cases</strong></a>
 <a href="#soundtrack"><small>06 · SOUNDTRACK</small><strong>Last Ferry Out</strong><small>LISTEN NOW</small></a>
 </nav>
-<article class="feature" id="dc-film-feature"><video id="episode-one-video" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist Episode 1 radio cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt?v=radio-reply" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3>The radio cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature">▶ Play Episode 1 preview</button><span id="episode-buffer-status" class="watch-note" role="status"></span><p class="watch-note">42-second preview · Full 15-minute episode in production</p><a class="intro-link" id="episode-radio-cue" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=24.8" data-episode-start="24.8" aria-controls="episode-one-video">Play the radio exchange</a>
+<article class="feature" id="dc-film-feature"><video id="episode-one-video" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist Episode 1 radio cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt?v=radio-reply" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3>The radio cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature">▶ Play Episode 1 preview</button><span id="episode-buffer-status" class="watch-note" role="status"></span><p id="episode-current-scene" class="watch-note" hidden></p><p class="watch-note">42-second preview · Full 15-minute episode in production</p><a class="intro-link" id="episode-radio-cue" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=24.8" data-episode-start="24.8" aria-controls="episode-one-video">Play the radio exchange</a>
 <details class="episode-scenes">
 <summary>Jump to an Episode 1 scene</summary>
 <ul>
@@ -594,10 +594,14 @@ function watchCurrentScene(player, scenes, onSceneChange) {
   updateCurrentScene();
 }
 
+const episodeCurrentScene = document.getElementById('episode-current-scene');
 watchCurrentScene(episodePlayer, Array.from(document.querySelectorAll('.episode-scenes [data-episode-start]'), link => ({
   link,
   start: Number(link.dataset.episodeStart)
-})));
+})), scene => {
+  episodeCurrentScene.textContent = scene ? 'Current scene: ' + scene.textContent : '';
+  episodeCurrentScene.hidden = !scene;
+});
 
 episodePlayer.addEventListener('ended', () => {
   episodeNextWatch.open = true;
