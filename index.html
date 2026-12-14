@@ -670,6 +670,15 @@ function syncChapterDisclosure() {
 
 function openLinkedChapterSection() {
   const hash = location.hash;
+  if (hash === '#chapter-two-cold-open') {
+    const video = document.querySelector('#chapter-two-cold-open video');
+    requestAnimationFrame(() => {
+      if (location.hash !== hash) return;
+      video.focus({preventScroll: true});
+      video.scrollIntoView({block: 'start'});
+    });
+    return;
+  }
   if (hash === '#chapter-two-seal') {
     chapterScript.open = true;
     sealScript.open = true;
@@ -726,7 +735,7 @@ window.addEventListener('hashchange', openLinkedChapterSection);
 
 document.addEventListener('click', event => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
-  const link = event.target.closest?.('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"]');
+  const link = event.target.closest?.('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"], a[href="#chapter-two-cold-open"]');
   if (!link) return;
   if (link.hash === '#chapter-two-next-scene') chapterScript.open = true;
   if (location.hash === link.hash) openLinkedChapterSection();
