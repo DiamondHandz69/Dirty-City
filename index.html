@@ -246,7 +246,7 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 </details>
 <details id="episode-next-watch" class="watch-note">
 <summary>Next in Episode 1 · In production</summary>
-<p>After the radio call, a ticket found with a yellow mitten gives La Jefa the next crossing. It reads <strong>Berth 9 · 12:05 a.m.</strong> At the harbor, Dread watches the lights go out.</p>
+<p>After the radio call, a ticket found with a yellow mitten gives La Jefa the next crossing. It reads <strong>Berth 9 · 12:05 a.m.</strong> At the harbor, Dread watches the lights go out and hears a ferry bell. <a class="intro-link" href="#chapter-two-seal">Read Dread’s report in The Seal</a>.</p>
 <p>Chapter Two picks up in a waterfront diner. Connect finds two sealed cases. <a class="intro-link" href="#chapter-two-manifest">Inspect his manifest</a> to see the same signature on both entries.</p>
 <div class="episode-actions">
 <a class="intro-link" href="#chapter-two-cold-open">Watch the Chapter Two cold open</a><a class="intro-link" href="#chapter-two-next-scene">Read the next Chapter Two scene</a>
@@ -737,7 +737,7 @@ window.addEventListener('hashchange', openLinkedChapterSection);
 
 document.addEventListener('click', event => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
-  const link = event.target.closest?.('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"], a[href="#chapter-two-cold-open"]');
+  const link = event.target.closest?.('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"], a[href="#chapter-two-cold-open"], a[href="#chapter-two-seal"]');
   if (!link) return;
   if (link.hash === '#chapter-two-next-scene') chapterScript.open = true;
   if (location.hash === link.hash) openLinkedChapterSection();
