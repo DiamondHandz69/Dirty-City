@@ -17,6 +17,7 @@ video {
   max-height: 70svh;
   object-fit: contain;
 }
+button[data-start][aria-current="step"]{text-decoration:underline;outline:2px solid #ff9c94;outline-offset:2px}
 </style>
 </head>
 <body><main>
@@ -75,6 +76,7 @@ const manifestDescription = document.getElementById('manifest-description');
 const cueButtons = reviewCues.querySelectorAll('button[data-start]');
 const berthExcerptSize = 2146346;
 let isBerthExcerpt = false;
+let currentCue;
 
 function cueStart(button) {
   return Number(isBerthExcerpt ? button.dataset.excerptStart : button.dataset.start);
@@ -92,6 +94,7 @@ let url=null;
 file.addEventListener('change',()=>{
   const selected=file.files[0];if(!selected)return;
   reviewCues.hidden = true;
+  updateCurrentCue(-1);
   copyReviewStatus.textContent = '';
   movie.pause();if(url)URL.revokeObjectURL(url);
   url=URL.createObjectURL(selected);movie.src=url;movie.muted=false;movie.load();
@@ -130,10 +133,23 @@ function formatReviewPosition(time) {
   return minutes + ':' + seconds + '.' + fraction;
 }
 
+function updateCurrentCue(time) {
+  let nextCue;
+  for (const cue of cueButtons) {
+    if (cueStart(cue) > time) break;
+    if (!cue.hidden) nextCue = cue;
+  }
+  if (nextCue === currentCue) return;
+  currentCue?.removeAttribute('aria-current');
+  currentCue = nextCue;
+  currentCue?.setAttribute('aria-current', 'step');
+}
+
 function updateReviewTime() {
   if (reviewCues.hidden || !Number.isFinite(movie.currentTime)) return;
   const position = formatReviewPosition(movie.currentTime);
   if (reviewTime.textContent !== position) reviewTime.textContent = position;
+  updateCurrentCue(movie.currentTime);
 }
 
 for (const event of ['loadedmetadata', 'timeupdate', 'seeked']) {
@@ -248,6 +264,7 @@ movie.addEventListener('playing',()=>{status.textContent='Playing continuous cut
 movie.addEventListener('ended',()=>{status.textContent='End of selected cut.';});
 movie.addEventListener('error', () => {
   reviewCues.hidden = true;
+  updateCurrentCue(-1);
   play.disabled = true;
   full.disabled = true;
   file.value = '';
