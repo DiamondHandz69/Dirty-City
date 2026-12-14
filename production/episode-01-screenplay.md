@@ -116,9 +116,19 @@ For the current Episode 1 preview and Chapter Two handoff, use the following tra
 | --- | --- |
 | End of the radio exchange | Let La Jefa finish her reply in the approved preview. Hold on her existing windshield shot through the end of the recording. |
 | La Jefa makes the stop | A short pickup without dialogue in the same vehicle, now parked. She lowers her radio and looks out the driver’s window toward the dockside table. Cut on her glance. Keep the rain against the windshield audible into the next shot. |
-| The crossing | Use the existing close-up of the yellow mitten and folded slip. Hold through “NEXT CROSSING / BERTH 9 / 12:05 AM.” Cut to the harbor walkway as its lights dim, then into the Chapter Two diner sequence. |
+| The crossing | Use the existing close-up of the yellow mitten and folded slip. Hold through “NEXT CROSSING / BERTH 9 / 12:05 AM.” Cut to the harbor walkway as its lights dim. |
 
 The pickup gives La Jefa a reason to discover the ticket and establishes whose glance leads into the insert. Keep her face, wardrobe and vehicle matched to the approved radio shot. If usable parked coverage already exists, use it. Preserve the original Dirty and La Jefa exchange in full. The [Berth 9 handoff](continuous-cut-berth-9-handoff.md) gives the timestamps for the separate review cut. The [Chapter Two pickup](chapter-two-the-duplicate-action-pickup.md) carries Connect’s duplicate-signature discovery forward.
+
+### Dread witnesses the harbor blackout
+
+| Shot | Picture and sound |
+| --- | --- |
+| Harbor walkway · existing | Keep the rainy walkway and its lights dimming. Cut on the last lamp going out. |
+| Dread · silent pickup | Match the approved Dread reference. The same row of lamps goes dark behind him. Hold his face in faint reflected dock light as he looks toward the water. Let one ferry bell sound after the lights go out. |
+| Two Cases · existing | Cut from Dread’s look to the two sealed cases on the diner floor. Carry the tail of the bell into the diner for the transition, then let the diner ambience take over. |
+
+The pickup establishes that Dread witnessed the blackout and heard the bell before he reports both in *The Seal*. Keep the ferry out of frame. Use matching footage if available and check that Dread’s face still reads at phone size. Preserve the approved radio exchange and the existing diner cut. The ferry bell and reaction are edit notes for the next assembly.
 
 ## Shot-production checklist
 - [ ] Locate and verify original bridge explosion clip and usage rights
