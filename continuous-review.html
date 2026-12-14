@@ -224,7 +224,12 @@ movie.addEventListener('error', () => {
   reviewCues.hidden = true;
   play.disabled = true;
   full.disabled = true;
-  status.textContent = 'This video could not be decoded. Try the H.264/AAC MP4 export.';
+  file.value = '';
+  if (url) {
+    URL.revokeObjectURL(url);
+    url = null;
+  }
+  status.textContent = 'This video could not be decoded. Choose it again to retry, or open the H.264/AAC MP4 export.';
 });
 </script>
 </body></html>
