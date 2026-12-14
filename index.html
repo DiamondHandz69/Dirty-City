@@ -460,7 +460,7 @@ function watchBuffering(player, playbackStatus, bufferMessage) {
       }
     }, 450);
   });
-  for (const event of ['playing', 'pause', 'ended', 'emptied', 'error']) {
+  for (const event of ['play', 'playing', 'pause', 'ended', 'emptied', 'error']) {
     player.addEventListener(event, () => {
       clearTimeout(bufferTimer);
       bufferTimer = undefined;
