@@ -504,7 +504,10 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
 
     if (control.dataset.cinemaPlay === 'chapter-two-cold-open') {
       player.addEventListener('ended', () => {
-        playbackStatus.textContent = 'Two Cases finished. Read The Duplicate to continue.';
+        const continuation = document.createElement('a');
+        continuation.href = '#chapter-two-next-scene';
+        continuation.textContent = 'Read The Duplicate';
+        playbackStatus.replaceChildren('Two Cases finished. ', continuation);
       });
     }
   }
@@ -719,13 +722,13 @@ chapterCast.addEventListener('toggle', syncChapterDisclosure);
 window.addEventListener('pageshow', openLinkedChapterSection, {once: true});
 window.addEventListener('hashchange', openLinkedChapterSection);
 
-for (const link of document.querySelectorAll('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"]')) {
-  link.addEventListener('click', event => {
-    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
-    if (link.hash === '#chapter-two-next-scene') chapterScript.open = true;
-    if (location.hash === link.hash) openLinkedChapterSection();
-  });
-}
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+  const link = event.target.closest?.('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"]');
+  if (!link) return;
+  if (link.hash === '#chapter-two-next-scene') chapterScript.open = true;
+  if (location.hash === link.hash) openLinkedChapterSection();
+});
 
 revealChapter.addEventListener('click', event => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
