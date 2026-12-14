@@ -113,7 +113,13 @@ movie.addEventListener('loadedmetadata',()=>{full.disabled=false;
   if (!reviewCues.hidden) {
     for (const button of cueButtons) button.querySelector('span').textContent = formatReviewPosition(cueStart(button));
   }
-  status.textContent = Number.isFinite(movie.duration) ? 'Ready · ' + formatTime(movie.duration) : 'Ready to play.';
+  let cutLabel = 'Scene cues unavailable for this file';
+  if (isBerthExcerpt) cutLabel = 'Berth 9 excerpt';
+  else if (hasManifestInsert) cutLabel = 'Continuous cut with manifest';
+  else if (isOriginalExport) cutLabel = 'Original continuous cut';
+
+  const duration = Number.isFinite(movie.duration) ? ' · ' + formatTime(movie.duration) : '';
+  status.textContent = 'Ready · ' + cutLabel + duration;
 });
 function formatReviewPosition(time) {
   const milliseconds = Math.round(time * 1000);
