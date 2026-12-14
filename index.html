@@ -554,7 +554,7 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
     player.addEventListener(event, updateLabel);
   }
 
-  control.addEventListener('click', function (event) {
+  control.addEventListener('click', () => {
     if (!player.error && !player.paused && !player.ended) {
       player.pause();
       return;
@@ -568,10 +568,8 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
       directUrl.hash = 't=' + start.toFixed(3);
     }
     requestCinemaPlayback(player, playbackStatus, directUrl.href, 'Open ' + title + ' in the MP4', updateLabel);
-    if (event.detail > 0) {
-      player.focus({preventScroll: true});
-      player.scrollIntoView({block: 'center', behavior: 'auto'});
-    }
+    player.focus({preventScroll: true});
+    player.scrollIntoView({block: 'center', behavior: 'auto'});
   });
 }
 
