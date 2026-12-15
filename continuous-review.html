@@ -23,7 +23,7 @@ button[data-start][aria-current="step"]{text-decoration:underline;outline:2px so
 <body><main>
 <p class="eyebrow">DIRTY CITY / PRIVATE CUT REVIEW</p>
 <h1>Watch the continuous cut</h1>
-<p>Choose a saved continuous cut or the 24-second Berth 9 clip from Files. Your selected video stays on your device.</p>
+<p>Choose a saved Part One cut, continuous cut, or 24-second Berth 9 clip from Files. Your selected video stays on your device.</p>
 <label for="file">Choose a saved review MP4</label>
 <input id="file" type="file" accept="video/mp4,video/quicktime,.mp4,.mov">
 <video id="movie" controls playsinline preload="metadata" aria-label="Continuous cut review"></video>
@@ -35,7 +35,7 @@ button[data-start][aria-current="step"]{text-decoration:underline;outline:2px so
 <p id="copy-review-status" role="status"></p>
 </div>
 <section id="review-cues" hidden aria-labelledby="review-cues-title">
-<h2 id="review-cues-title">Review the Berth 9 sequence</h2>
+<h2 id="review-cues-title">Review key scenes</h2>
 <p>Choose a scene to pause at the time shown.</p>
 <div class="actions" role="group" aria-label="Review playback controls">
 <button type="button" data-frame-step="-1" aria-controls="movie">Previous frame</button>
@@ -43,6 +43,7 @@ button[data-start][aria-current="step"]{text-decoration:underline;outline:2px so
 <button type="button" id="review-half-speed" aria-controls="movie" aria-pressed="false">Half speed</button>
 </div>
 <div class="actions">
+<button type="button" data-start="107.500" data-part-one-only aria-controls="movie" hidden><span>1:47.500</span> · Truck on the dock</button>
 <button type="button" data-start="234.084" data-excerpt-start="0" aria-controls="movie"><span>3:54.084</span> · Yellow mitten</button>
 <button type="button" data-start="237.792" data-excerpt-start="3.709" aria-controls="movie"><span>3:58</span> · Berth 9 ticket</button>
 <button type="button" data-start="241.959" data-excerpt-start="7.876" aria-controls="movie"><span>4:02</span> · Harbor blackout</button>
@@ -50,6 +51,7 @@ button[data-start][aria-current="step"]{text-decoration:underline;outline:2px so
 <button id="manifest-cue" type="button" data-start="252.084" data-excerpt-start="18.001" aria-controls="movie"><span>4:12</span> · Connect’s manifest</button>
 <button type="button" data-start="253.584" data-excerpt-start="19.501" aria-controls="movie"><span>4:14</span> · Dirty’s call</button>
 <button type="button" data-start="254.918" data-excerpt-start="20.835" aria-controls="movie"><span>4:15</span> · Connect takes a case</button>
+<button type="button" data-start="300.500" data-part-one-only aria-controls="movie" hidden><span>5:00.500</span> · Final radio dispatch</button>
 </div>
 <details>
 <summary>Read the Berth 9 visual description</summary>
@@ -77,6 +79,7 @@ const copyReviewStatus = document.getElementById('copy-review-status');
 const manifestCue = document.getElementById('manifest-cue');
 const manifestDescription = document.getElementById('manifest-description');
 const cueButtons = reviewCues.querySelectorAll('button[data-start]');
+const partOneCues = reviewCues.querySelectorAll('button[data-part-one-only]');
 const berthExcerptSize = 2146346;
 let isBerthExcerpt = false;
 let currentCue;
@@ -90,6 +93,7 @@ function formatTime(seconds) {
   return Math.floor(rounded / 60) + ':' + String(rounded % 60).padStart(2, '0');
 }
 
+const repairedPartOneSize = 130906511;
 const originalExportSize = 142425746;
 // Both manifest exports add the same insert at 4:12.
 const manifestExportSizes = new Set([145352753, 29409978]);
@@ -114,16 +118,21 @@ movie.addEventListener('loadedmetadata',()=>{full.disabled=false;
   const isOriginalExport = selectedSize === originalExportSize && Math.abs(movie.duration - 302.708334) < 0.05;
   const hasManifestInsert = manifestExportSizes.has(selectedSize) && Math.abs(movie.duration - 302.75) < 0.05;
   isBerthExcerpt = selectedSize === berthExcerptSize && Math.abs(movie.duration - 24.333333) < 0.05;
-  const showsManifest = hasManifestInsert || isBerthExcerpt;
+  const isRepairedPartOne = selectedSize === repairedPartOneSize && Math.abs(movie.duration - 305.259) < 0.05;
+  const showsManifest = hasManifestInsert || isBerthExcerpt || isRepairedPartOne;
+  for (const button of partOneCues) button.hidden = !isRepairedPartOne;
   manifestCue.hidden = !showsManifest;
   manifestDescription.hidden = !showsManifest;
   reviewPosition.hidden = false;
-  reviewCues.hidden = !isOriginalExport && !hasManifestInsert && !isBerthExcerpt;
+  reviewCues.hidden = !isOriginalExport && !showsManifest;
   if (!reviewCues.hidden) {
-    for (const button of cueButtons) button.querySelector('span').textContent = formatReviewPosition(cueStart(button));
+    for (const button of cueButtons) {
+      if (!button.hidden) button.querySelector('span').textContent = formatReviewPosition(cueStart(button));
+    }
   }
   let cutLabel = 'Scene cues unavailable for this file';
-  if (isBerthExcerpt) cutLabel = 'Berth 9 excerpt';
+  if (isRepairedPartOne) cutLabel = 'Part One review with truck repair';
+  else if (isBerthExcerpt) cutLabel = 'Berth 9 excerpt';
   else if (hasManifestInsert) cutLabel = 'Continuous cut with manifest';
   else if (isOriginalExport) cutLabel = 'Original continuous cut';
 
@@ -141,8 +150,9 @@ function formatReviewPosition(time) {
 function updateCurrentCue(time) {
   let nextCue;
   for (const cue of cueButtons) {
+    if (cue.hidden) continue;
     if (cueStart(cue) > time) break;
-    if (!cue.hidden) nextCue = cue;
+    nextCue = cue;
   }
   if (nextCue === currentCue) return;
   currentCue?.removeAttribute('aria-current');
