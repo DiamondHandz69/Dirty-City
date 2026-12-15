@@ -578,6 +578,7 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
     const start = player.ended ? initialTime : player.currentTime;
     if (player.error) player.load();
     if (player.currentTime !== start) player.currentTime = start;
+    if (player.volume === 0) player.volume = 1;
     player.muted = false;
     const directUrl = new URL(player.src);
     if (start > initialTime + 0.25) {
