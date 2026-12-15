@@ -652,7 +652,7 @@ function openEpisodeRecapFromLink(event) {
 
 document.getElementById('episode-recap-link').addEventListener('click', openEpisodeRecapFromLink);
 
-function openEpisodeDeepLink() {
+function openEpisodeDeepLink({restoreFocusOnly = false} = {}) {
   const hash = location.hash;
   if (hash === '#episode-next-watch') {
     openEpisodeRecap();
@@ -660,19 +660,27 @@ function openEpisodeDeepLink() {
   }
   if (hash !== '#episode-radio-cue' && hash !== '#episode-la-jefa-cue') return;
   const cue = document.getElementById(hash.slice(1));
-  episodePlayer.currentTime = Number(cue.dataset.episodeStart);
+  if (!restoreFocusOnly) episodePlayer.currentTime = Number(cue.dataset.episodeStart);
 
   const scenes = cue.closest('details');
-  if (scenes) scenes.open = true;
+  if (scenes && !restoreFocusOnly) scenes.open = true;
   requestAnimationFrame(() => {
     if (location.hash !== hash || scenes && !scenes.open) return;
+    if (restoreFocusOnly && ![document.body, cue, episodePlayer].includes(document.activeElement)) return;
     episodePlayer.focus({preventScroll: true});
     episodePlayer.scrollIntoView({block: 'start'});
   });
 }
 
+const initialEpisodeHash = location.hash;
 openEpisodeDeepLink();
 window.addEventListener('hashchange', openEpisodeDeepLink);
+// Initial fragment scrolling can run after the script. Bring the player back into view without seeking again.
+if (initialEpisodeHash === '#episode-radio-cue' || initialEpisodeHash === '#episode-la-jefa-cue') {
+  window.addEventListener('pageshow', () => {
+    if (location.hash === initialEpisodeHash) openEpisodeDeepLink({restoreFocusOnly: true});
+  }, {once: true});
+}
 
 for (const cue of document.querySelectorAll('#dc-film-feature [data-episode-start]')) {
   cue.addEventListener('click', event => {
