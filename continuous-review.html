@@ -63,6 +63,15 @@ button[data-start][aria-current="step"]{text-decoration:underline;outline:2px so
 <li>The phone shows an incoming call from Dirty. Connect picks up one case and carries it through the diner.</li>
 </ol>
 </details>
+<details data-part-one-only hidden>
+<summary>Read the Part One ending</summary>
+<p>Mourners with umbrellas stand beside a coffin in the rain. The shot cuts to a handheld radio as two lines appear on screen:</p>
+<ul>
+<li><time datetime="23:42">11:42 p.m.</time> — Dispatch reports Tank down.</li>
+<li><time datetime="23:46">11:46 p.m.</time> — Tank calls Dirty.</li>
+</ul>
+<p>The screen cuts to “End of Part One.”</p>
+</details>
 </section>
 <p>Want to watch without choosing a file? The shorter public Episode 1 preview is available now.</p>
 <a class="action" href="./#dc-film-feature">Watch public Episode 1 preview</a>
@@ -79,7 +88,7 @@ const copyReviewStatus = document.getElementById('copy-review-status');
 const manifestCue = document.getElementById('manifest-cue');
 const manifestDescription = document.getElementById('manifest-description');
 const cueButtons = reviewCues.querySelectorAll('button[data-start]');
-const partOneCues = reviewCues.querySelectorAll('button[data-part-one-only]');
+const partOneItems = reviewCues.querySelectorAll('[data-part-one-only]');
 const berthExcerptSize = 2146346;
 let isBerthExcerpt = false;
 let currentCue;
@@ -120,7 +129,7 @@ movie.addEventListener('loadedmetadata',()=>{full.disabled=false;
   isBerthExcerpt = selectedSize === berthExcerptSize && Math.abs(movie.duration - 24.333333) < 0.05;
   const isRepairedPartOne = selectedSize === repairedPartOneSize && Math.abs(movie.duration - 305.259) < 0.05;
   const showsManifest = hasManifestInsert || isBerthExcerpt || isRepairedPartOne;
-  for (const button of partOneCues) button.hidden = !isRepairedPartOne;
+  for (const item of partOneItems) item.hidden = !isRepairedPartOne;
   manifestCue.hidden = !showsManifest;
   manifestDescription.hidden = !showsManifest;
   reviewPosition.hidden = false;
