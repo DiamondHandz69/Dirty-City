@@ -46,3 +46,19 @@ Safari showed a download-only screen on the original shared file page. Use the c
 | 0:20.833 | Connect takes a case |
 
 The fast-start H.264/AAC excerpt decoded locally. All 584 video packets and 1,145 audio packets match the compact review source with timing preserved to within a millisecond after subtracting the excerpt start time. SHA-256 `9e302be164fd48b1c74ddeffd2be3ce8ff95c8361a8461dd1880c1b186c4e621`. Playback on a physical iPhone is pending.
+
+## Part One + Finale review exports
+
+The 6:27 combined review is available in two saved exports, `Dirty-City-Part-One-and-Finale-iPhone.mp4` and `Dirty-City-Part-One-and-Finale-iPhone-Compact.mp4`. Both contain the repaired dock-truck shot and the manifest insert. Use the [review player](https://dirtycity.xyz/continuous-review.html) to open either saved file from Files. The compact export is about 74 MB and the full-size export is about 158 MB.
+
+| Time in both exports | Continuity check |
+| --- | --- |
+| 3:57.792 | The ticket names Berth 9 and 12:05 a.m. |
+| 4:01.959 | The shot shows the rain-slick harbor walkway at the start of the blackout beat. |
+| 4:12.084 | The manifest shows Connect’s signature on both sealed-case entries before Dirty’s call appears. |
+| 5:17.250 | The finale starts after the Part One end card. |
+| 5:42 | Connect’s on-screen message says both cases were empty and someone copied his signature. |
+| 6:12 | The open casket holds gold bars and the yellow mitten. |
+| 6:21 | The outbound Berth 9 message confirms the cargo was recovered and Tank is aboard. |
+
+For the next assembly, preserve the radio exchange in full and keep the ticket, manifest, casket reveal, and outbound message in that order. The [Episode 1 screenplay](episode-01-screenplay.md#dread-witnesses-the-harbor-blackout) specifies Dread’s reaction and the ferry-bell transition as a pickup to check against existing coverage. The harbor frame above verifies the location and cue in the combined review. Check picture and audio against the [approved radio cut](../assets/movie/dirty-city-episode-1-radio-cut.mp4) before locking any new assembly.
