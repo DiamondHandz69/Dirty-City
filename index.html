@@ -21,6 +21,8 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 .episode-scenes{margin:12px 0}
 #episode-next-watch summary{padding-block:12px;font-weight:750}
 .episode-scenes ul{margin:8px 0 0;padding-inline-start:24px}
+.episode-recap-beats{padding-inline-start:24px}
+.episode-recap-beats li+li{margin-block-start:8px}
 #dc-film-feature a[data-episode-start],#cast-reel a[data-cast-reel-start],.opening a[data-trailer-start]{display:inline-flex;align-items:center;min-height:44px;text-align:start}
 #cast-reel a[data-cast-reel-start],.opening a[data-trailer-start]{min-width:44px;padding-inline:8px}
 #cast-reel details > summary{box-sizing:border-box;min-height:44px}
@@ -253,8 +255,11 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 </details>
 <details id="episode-next-watch" class="watch-note">
 <summary>Next in Episode 1 · In production</summary>
-<p>After the radio call, a ticket found with a yellow mitten gives La Jefa the next crossing. It reads <strong>Berth 9 · 12:05 a.m.</strong> At the harbor, Dread watches the lights go out and hears a ferry bell. <a class="intro-link" href="#chapter-two-seal">Read Dread’s report in The Seal</a>.</p>
-<p>Chapter Two picks up in a waterfront diner. Connect finds two sealed cases. <a class="intro-link" href="#chapter-two-manifest">Inspect his manifest</a> to see the same signature on both entries.</p>
+<ol class="episode-recap-beats">
+<li><strong>The crossing.</strong> After the radio call, a ticket beside a yellow mitten gives La Jefa the next crossing: Berth 9 at <time datetime="00:05">12:05 a.m.</time></li>
+<li><strong>The blackout.</strong> Dread sees the harbor lights go out, then hears a ferry bell. <a class="intro-link" href="#chapter-two-seal">Read Dread’s report in The Seal</a>.</li>
+<li><strong>The two cases.</strong> Chapter Two opens in a waterfront diner. Connect finds two sealed cases, and his signature appears on both entries. <a class="intro-link" href="#chapter-two-manifest">Read Connect’s manifest</a>.</li>
+</ol>
 <div class="episode-actions">
 <a class="intro-link" href="#chapter-two-cold-open">Watch the Chapter Two cold open</a><a class="intro-link" href="#chapter-two-next-scene">Read the next Chapter Two scene</a>
 <button type="button" class="intro-link" data-share-url="#episode-next-watch" data-share-title="Next in Episode 1 | Dirty City" data-share-status="episode-next-share-status">Share what’s next</button>
