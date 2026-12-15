@@ -219,10 +219,12 @@ copyReviewTime.addEventListener('click', async () => {
 });
 
 for (const button of cueButtons) {
-  button.addEventListener('click', () => {
+  button.addEventListener('click', event => {
     if (reviewCues.hidden || button.hidden) return;
     movie.pause();
     movie.currentTime = cueStart(button);
+    if (event.detail === 0) movie.focus({preventScroll: true});
+    movie.scrollIntoView({block: 'nearest'});
   });
 }
 // Each cut that enables review controls was exported at 24 fps.
