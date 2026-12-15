@@ -338,6 +338,7 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 </table>
 <img src="production/props/duplicate-manifest.svg" width="900" height="1100" loading="lazy" decoding="async" alt="Freight manifest prop showing two identical handwritten signatures.">
 <a class="intro-link" href="production/props/duplicate-manifest.svg">Open the full-size manifest</a>
+<p><a class="intro-link" href="#episode-next-watch">Back to the Episode 1 clues</a></p>
 </details>
 <details id="chapter-two-script">
 <summary>Read the next scene</summary>
@@ -356,6 +357,7 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 <p>He takes the scuffed case into the aisle. The other case stays on the table, sealed.</p>
 <button type="button" class="intro-link" data-share-url="#chapter-two-seal" data-share-title="The Seal — Dirty City draft script" data-share-status="seal-share-status">Share The Seal draft</button>
 <p id="seal-share-status" class="watch-note" role="status"></p>
+<p><a class="intro-link" href="#episode-next-watch">Back to the Episode 1 clues</a></p>
 </details>
 </details>
 <div class="chapter-actions"><a class="intro-link" href="#chapter-two-cold-open">Watch the existing cold open</a><a class="intro-link" href="#connect">Meet Connect</a><a class="intro-link" href="#chapter-whitewake">Meet Whitewake</a><button type="button" class="intro-link" data-share-url="#chapter-two-next-scene" data-share-title="The Duplicate — Dirty City script preview" data-share-status="duplicate-share-status">Share script preview</button></div>
@@ -650,7 +652,9 @@ function openEpisodeRecapFromLink(event) {
   if (location.hash === '#episode-next-watch') openEpisodeRecap();
 }
 
-document.getElementById('episode-recap-link').addEventListener('click', openEpisodeRecapFromLink);
+for (const link of document.querySelectorAll('a[href="#episode-next-watch"]')) {
+  link.addEventListener('click', openEpisodeRecapFromLink);
+}
 
 function openEpisodeDeepLink({restoreFocusOnly = false} = {}) {
   const hash = location.hash;
