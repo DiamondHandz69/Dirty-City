@@ -23,7 +23,7 @@ button[data-start][aria-current="step"]{text-decoration:underline;outline:2px so
 <body><main>
 <p class="eyebrow">DIRTY CITY / PRIVATE CUT REVIEW</p>
 <h1>Watch the continuous cut</h1>
-<p>Choose a saved Part One cut, continuous cut, or 24-second Berth 9 clip from Files. Your selected video stays on your device.</p>
+<p>Choose a saved Part One cut, compact finale, continuous cut, or 24-second Berth 9 clip from Files. Your selected video stays on your device.</p>
 <label for="file">Choose a saved review MP4</label>
 <input id="file" type="file" accept="video/mp4,video/quicktime,.mp4,.mov">
 <video id="movie" controls playsinline preload="metadata" aria-label="Continuous cut review"></video>
@@ -51,7 +51,10 @@ button[data-start][aria-current="step"]{text-decoration:underline;outline:2px so
 <button id="manifest-cue" type="button" data-start="252.084" data-excerpt-start="18.001" aria-controls="movie"><span>4:12</span> · Connect’s manifest</button>
 <button type="button" data-start="253.584" data-excerpt-start="19.501" aria-controls="movie"><span>4:14</span> · Dirty’s call</button>
 <button type="button" data-start="254.918" data-excerpt-start="20.835" aria-controls="movie"><span>4:15</span> · Connect takes a case</button>
-<button type="button" data-start="300.500" data-part-one-only aria-controls="movie" hidden><span>5:00.500</span> · Final radio dispatch</button>
+<button type="button" data-start="300.500" data-part-one-only aria-controls="movie" hidden><span>5:00.500</span> · Part One radio dispatch</button>
+<button type="button" data-start="317.250" data-finale-only aria-controls="movie" hidden><span>5:17.250</span> · The Christmas Heist finale</button>
+<button type="button" data-start="368.167" data-finale-only aria-controls="movie" hidden><span>6:08.167</span> · The casket reveal</button>
+<button type="button" data-start="381.000" data-finale-only aria-controls="movie" hidden><span>6:21.000</span> · Berth 9 recovery message</button>
 </div>
 <details>
 <summary>Read the Berth 9 visual description</summary>
@@ -89,6 +92,7 @@ const manifestCue = document.getElementById('manifest-cue');
 const manifestDescription = document.getElementById('manifest-description');
 const cueButtons = reviewCues.querySelectorAll('button[data-start]');
 const partOneItems = reviewCues.querySelectorAll('[data-part-one-only]');
+const finaleCues = reviewCues.querySelectorAll('button[data-finale-only]');
 const berthExcerptSize = 2146346;
 let isBerthExcerpt = false;
 let currentCue;
@@ -102,6 +106,7 @@ function formatTime(seconds) {
   return Math.floor(rounded / 60) + ':' + String(rounded % 60).padStart(2, '0');
 }
 
+const compactFinaleSize = 74219319;
 const repairedPartOneSize = 130906511;
 const originalExportSize = 142425746;
 // Both manifest exports add the same insert at 4:12.
@@ -128,8 +133,11 @@ movie.addEventListener('loadedmetadata',()=>{full.disabled=false;
   const hasManifestInsert = manifestExportSizes.has(selectedSize) && Math.abs(movie.duration - 302.75) < 0.05;
   isBerthExcerpt = selectedSize === berthExcerptSize && Math.abs(movie.duration - 24.333333) < 0.05;
   const isRepairedPartOne = selectedSize === repairedPartOneSize && Math.abs(movie.duration - 305.259) < 0.05;
-  const showsManifest = hasManifestInsert || isBerthExcerpt || isRepairedPartOne;
-  for (const item of partOneItems) item.hidden = !isRepairedPartOne;
+  const isCompactFinale = selectedSize === compactFinaleSize && Math.abs(movie.duration - 387.166) < 0.05;
+  const hasPartOneScenes = isRepairedPartOne || isCompactFinale;
+  const showsManifest = hasManifestInsert || isBerthExcerpt || hasPartOneScenes;
+  for (const item of partOneItems) item.hidden = !hasPartOneScenes;
+  for (const cue of finaleCues) cue.hidden = !isCompactFinale;
   manifestCue.hidden = !showsManifest;
   manifestDescription.hidden = !showsManifest;
   reviewPosition.hidden = false;
@@ -140,7 +148,8 @@ movie.addEventListener('loadedmetadata',()=>{full.disabled=false;
     }
   }
   let cutLabel = 'Scene cues unavailable for this file';
-  if (isRepairedPartOne) cutLabel = 'Part One review with truck repair';
+  if (isCompactFinale) cutLabel = 'Part One and finale, compact';
+  else if (isRepairedPartOne) cutLabel = 'Part One review with truck repair';
   else if (isBerthExcerpt) cutLabel = 'Berth 9 excerpt';
   else if (hasManifestInsert) cutLabel = 'Continuous cut with manifest';
   else if (isOriginalExport) cutLabel = 'Original continuous cut';
