@@ -527,8 +527,8 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
     if (control.dataset.cinemaPlay === 'chapter-two-cold-open') {
       player.addEventListener('ended', () => {
         const continuation = document.createElement('a');
-        continuation.href = '#chapter-two-next-scene';
-        continuation.textContent = 'Read The Duplicate';
+        continuation.href = '#chapter-two-manifest';
+        continuation.textContent = 'Compare the signatures on Connect’s manifest';
         playbackStatus.replaceChildren('Two Cases finished. ', continuation);
       });
     }
