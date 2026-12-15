@@ -75,6 +75,15 @@ button[data-start][aria-current="step"]{text-decoration:underline;outline:2px so
 </ul>
 <p>The screen cuts to “End of Part One.”</p>
 </details>
+<details data-finale-only hidden>
+<summary>Read the finale visual description (spoilers)</summary>
+<ol>
+<li>Connect carries a silver case out of the diner toward an SUV in the rain.</li>
+<li>As an SUV drives between shipping containers, a message from Connect reads, “Both cases were empty. Someone copied my signature.”</li>
+<li>At the harbor, an opened wooden casket holds gold bars with a yellow mitten resting on top.</li>
+<li>A boat heads away from the dock. The screen reads “BERTH 09 / OUTBOUND” and “Cargo recovered. Tank is aboard.”</li>
+</ol>
+</details>
 </section>
 <p>Want to watch without choosing a file? The shorter public Episode 1 preview is available now.</p>
 <a class="action" href="./#dc-film-feature">Watch public Episode 1 preview</a>
@@ -92,7 +101,7 @@ const manifestCue = document.getElementById('manifest-cue');
 const manifestDescription = document.getElementById('manifest-description');
 const cueButtons = reviewCues.querySelectorAll('button[data-start]');
 const partOneItems = reviewCues.querySelectorAll('[data-part-one-only]');
-const finaleCues = reviewCues.querySelectorAll('button[data-finale-only]');
+const finaleItems = reviewCues.querySelectorAll('[data-finale-only]');
 const berthExcerptSize = 2146346;
 let isBerthExcerpt = false;
 let currentCue;
@@ -141,7 +150,7 @@ movie.addEventListener('loadedmetadata',()=>{full.disabled=false;
   const hasPartOneScenes = isRepairedPartOne || isFinale;
   const showsManifest = hasManifestInsert || isBerthExcerpt || hasPartOneScenes;
   for (const item of partOneItems) item.hidden = !hasPartOneScenes;
-  for (const cue of finaleCues) cue.hidden = !isFinale;
+  for (const item of finaleItems) item.hidden = !isFinale;
   manifestCue.hidden = !showsManifest;
   manifestDescription.hidden = !showsManifest;
   reviewPosition.hidden = false;
