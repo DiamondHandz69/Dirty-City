@@ -29,12 +29,14 @@ button[data-start][aria-current="step"]{text-decoration:underline;outline:2px so
 <video id="movie" controls playsinline preload="metadata" aria-label="Continuous cut review"></video>
 <div class="actions"><button id="play" disabled>Play with sound</button><button id="full" disabled>Fullscreen</button></div>
 <p id="status" role="status" aria-live="polite">Choose a video to begin.</p>
-<section id="review-cues" hidden aria-labelledby="review-cues-title">
-<h2 id="review-cues-title">Review the Berth 9 sequence</h2>
-<p>Choose a scene to pause at the time shown.</p>
+<div id="review-position" hidden>
 <p>Playback position <span id="review-time">0:00.000</span></p>
 <div class="actions"><button type="button" id="copy-review-time">Copy playback position</button></div>
 <p id="copy-review-status" role="status"></p>
+</div>
+<section id="review-cues" hidden aria-labelledby="review-cues-title">
+<h2 id="review-cues-title">Review the Berth 9 sequence</h2>
+<p>Choose a scene to pause at the time shown.</p>
 <div class="actions" role="group" aria-label="Review playback controls">
 <button type="button" data-frame-step="-1" aria-controls="movie">Previous frame</button>
 <button type="button" data-frame-step="1" aria-controls="movie">Next frame</button>
@@ -67,6 +69,7 @@ button[data-start][aria-current="step"]{text-decoration:underline;outline:2px so
 <script>
 const file=document.getElementById('file'),movie=document.getElementById('movie'),play=document.getElementById('play'),full=document.getElementById('full'),status=document.getElementById('status');
 const reviewCues = document.getElementById('review-cues');
+const reviewPosition = document.getElementById('review-position');
 const reviewTime = document.getElementById('review-time');
 const halfSpeed = document.getElementById('review-half-speed');
 const copyReviewTime = document.getElementById('copy-review-time');
@@ -93,6 +96,7 @@ const manifestExportSizes = new Set([145352753, 29409978]);
 let url=null;
 file.addEventListener('change',()=>{
   const selected=file.files[0];if(!selected)return;
+  reviewPosition.hidden = true;
   reviewCues.hidden = true;
   updateCurrentCue(-1);
   copyReviewStatus.textContent = '';
@@ -113,6 +117,7 @@ movie.addEventListener('loadedmetadata',()=>{full.disabled=false;
   const showsManifest = hasManifestInsert || isBerthExcerpt;
   manifestCue.hidden = !showsManifest;
   manifestDescription.hidden = !showsManifest;
+  reviewPosition.hidden = false;
   reviewCues.hidden = !isOriginalExport && !hasManifestInsert && !isBerthExcerpt;
   if (!reviewCues.hidden) {
     for (const button of cueButtons) button.querySelector('span').textContent = formatReviewPosition(cueStart(button));
@@ -146,7 +151,7 @@ function updateCurrentCue(time) {
 }
 
 function updateReviewTime() {
-  if (reviewCues.hidden || !Number.isFinite(movie.currentTime)) return;
+  if (reviewPosition.hidden || !Number.isFinite(movie.currentTime)) return;
   const position = formatReviewPosition(movie.currentTime);
   if (reviewTime.textContent !== position) reviewTime.textContent = position;
   updateCurrentCue(movie.currentTime);
@@ -157,16 +162,16 @@ for (const event of ['loadedmetadata', 'timeupdate', 'seeked']) {
 }
 
 copyReviewTime.addEventListener('click', async () => {
-  if (reviewCues.hidden) return;
+  if (reviewPosition.hidden) return;
   updateReviewTime();
   const position = reviewTime.textContent;
   const source = url;
   copyReviewStatus.textContent = '';
   try {
     await navigator.clipboard.writeText(position);
-    if (url === source && !reviewCues.hidden) copyReviewStatus.textContent = 'Copied ' + position + '.';
+    if (url === source && !reviewPosition.hidden) copyReviewStatus.textContent = 'Copied ' + position + '.';
   } catch {
-    if (url === source && !reviewCues.hidden) {
+    if (url === source && !reviewPosition.hidden) {
       copyReviewStatus.textContent = 'Select the playback position above to copy it.';
     }
   }
@@ -263,6 +268,8 @@ movie.addEventListener('pause', () => {
 movie.addEventListener('playing',()=>{status.textContent='Playing continuous cut.';});
 movie.addEventListener('ended',()=>{status.textContent='End of selected cut.';});
 movie.addEventListener('error', () => {
+  reviewPosition.hidden = true;
+  copyReviewStatus.textContent = '';
   reviewCues.hidden = true;
   updateCurrentCue(-1);
   play.disabled = true;
