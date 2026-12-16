@@ -891,15 +891,22 @@ for(const card of document.querySelectorAll('.cast-card')){
  const b=document.createElement('button'),img=new Image()
  b.type='button';b.title=card.id==='nadya'?'NADYA':source.alt
  b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed','false')
- img.alt='';img.src=source.src;b.append(img);el('cast').append(b)
+ img.alt=''
+ img.loading='lazy'
+ img.sizes='64px'
+ img.srcset=source.srcset
+ img.src=source.src
+ b.append(img);el('cast').append(b)
  b.onclick=async()=>{
   active?.setAttribute('aria-pressed','false');active=b;b.setAttribute('aria-pressed','true')
   el('name').textContent=b.title;photo=null;save.disabled=true
   ctx.clearRect(0,0,1080,1080);el('status').textContent='Loading portrait…'
   try{
-   await Promise.all([img.decode(),document.fonts.load('90px CityPoster').catch(()=>{})])
+   const portrait = new Image()
+   portrait.src = source.src
+   await Promise.all([portrait.decode(),document.fonts.load('90px CityPoster').catch(()=>{})])
    if(active!==b)return
-   photo=img;render();save.disabled=false
+   photo=portrait;render();save.disabled=false
    el('status').textContent='1080 × 1080 PNG · Captions stay on your device.'
   }catch{if(active===b)el('status').textContent='Portrait unavailable. Choose another crew member or reload.'}
  }
