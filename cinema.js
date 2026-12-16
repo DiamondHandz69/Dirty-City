@@ -243,7 +243,10 @@ function playIntro(button) {
   introOpen.setAttribute('aria-label', 'Open MP4: ' + button.dataset.name + ' intro');
   introDownload.href = source;
   introDownload.setAttribute('aria-label', 'Download MP4: ' + button.dataset.name + ' intro');
-  if (!introDialog.open) introDialog.showModal();
+  if (!introDialog.open) {
+    introDialog.showModal();
+    introDialog.scrollTop = 0;
+  }
   const attempt = introVideo.play();
   introPlayAttempt = attempt;
   attempt.catch(error => {
