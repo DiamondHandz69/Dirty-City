@@ -394,12 +394,13 @@ if (teaserSound) {
   opening.addEventListener('playing', clearTeaserSoundStatus);
   opening.addEventListener('error', clearTeaserSoundStatus);
 
-  teaserSound.addEventListener('click', () => {
+  teaserSound.addEventListener('click', event => {
     clearTeaserSoundStatus();
     if (isPlayingWithSound(opening)) {
       opening.muted = true;
       return;
     }
+    const focusPlayer = event.detail === 0 && (opening.paused || opening.ended || opening.error);
     const start = opening.ended ? 0 : opening.currentTime;
     if (opening.error) opening.load();
     if (opening.currentTime !== start) opening.currentTime = start;
@@ -407,6 +408,10 @@ if (teaserSound) {
     opening.muted = false;
     const attempt = opening.play();
     soundAttempt = attempt;
+    if (focusPlayer) {
+      opening.focus({preventScroll: true});
+      opening.scrollIntoView({block: 'center'});
+    }
     attempt.catch(error => {
       if (soundAttempt !== attempt) return;
       updateTeaserSound();
