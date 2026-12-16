@@ -663,7 +663,7 @@ function watchCurrentScene(player, scenes, onSceneChange) {
 
   function updateCurrentScene() {
     let scene;
-    if (player.readyState > 0) {
+    if (!player.ended && player.readyState > 0) {
       for (const candidate of scenes) {
         if (candidate.start > player.currentTime) break;
         scene = candidate.link;
@@ -676,7 +676,7 @@ function watchCurrentScene(player, scenes, onSceneChange) {
     onSceneChange?.(scene);
   }
 
-  for (const event of ['loadedmetadata', 'timeupdate', 'seeked', 'ended', 'emptied']) {
+  for (const event of ['loadedmetadata', 'play', 'timeupdate', 'seeked', 'ended', 'emptied']) {
     player.addEventListener(event, updateCurrentScene);
   }
   updateCurrentScene();
