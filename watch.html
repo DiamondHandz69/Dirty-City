@@ -20,7 +20,8 @@ const playbackSections = [
   'opening', 'dc-film-feature', 'episode-radio-cue', 'episode-la-jefa-cue',
   'episode-next-watch', 'cast-reel', 'scene-library',
   'the-convoy-final', 'the-escape-final', 'the-boss-final',
-  'next-chapter', 'chapter-two-cold-open', 'chapter-two-next-scene', 'chapter-two-seal', 'soundtrack'
+  'next-chapter', 'chapter-two-cold-open', 'chapter-two-next-scene', 'chapter-two-seal',
+  'chapter-two-manifest', 'soundtrack'
 ];
 const section = character || (playbackSections.includes(oldLink) ? oldLink : 'watch');
 location.replace('./#' + section);
