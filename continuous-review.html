@@ -275,6 +275,7 @@ play.addEventListener('click', () => {
   }
   if (movie.ended) movie.currentTime = 0;
   const source = url;
+  if (movie.volume === 0) movie.volume = 1;
   movie.muted = false;
   movie.play().catch(error => {
     if (url === source && movie.paused && !movie.error && error.name !== 'AbortError') {
