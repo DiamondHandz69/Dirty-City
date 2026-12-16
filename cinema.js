@@ -348,6 +348,12 @@ if (canAutoplayTrailer()) {
   for (const event of ['pointerdown', 'seeking', 'pause', 'ended', 'error']) {
     opening.addEventListener(event, stopWatchingPreview, {once: true});
   }
+  // Keyboard input on the player takes over the preview, as a pointer press does.
+  opening.addEventListener('keydown', event => {
+    if ([' ', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+      stopWatchingPreview();
+    }
+  });
   opening.addEventListener('volumechange', () => {
     if (!opening.muted) stopWatchingPreview();
   });
