@@ -175,6 +175,31 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 @media(max-width:760px){#roadmap .project-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="launch-poster.css?v=dirty01">
+<style>
+.city-buttons{max-width:max(35vw,315px)}
+@media(max-width:700px){.city-buttons{max-width:100%}}
+#memes{padding-block:clamp(38px,6vw,94px);background:radial-gradient(ellipse at 15% 65%,#491029,transparent 60%),#100b10;border-top:1px solid var(--edge)}
+#memes h2{font:normal clamp(40px,6vw,88px)/1.2 CityPoster,Impact,sans-serif;transform:skew(-6deg);margin-bottom:26px}
+#memes h2 span{color:#ffce19}
+.mf-grid{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+#memes canvas{width:100%;display:block;border:2px solid #fff3e5;box-shadow:7px 7px #ff2775}
+#memes label,#memes legend{display:block;font-weight:750;margin-bottom:6px}
+#memes input{display:block;width:100%;font:inherit;background:#211821;border:1px solid #866777;color:white;padding:10px 12px;border-radius:5px;margin:5px 0 15px}
+#memes fieldset{border:none;padding:0;margin:0 0 18px;min-width:0}
+#mf-cast{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+#mf-cast button{padding:0;min-height:0;aspect-ratio:1;border:2px solid transparent;border-radius:50%;overflow:hidden;background:#351d27}
+#mf-cast img{width:100%;height:100%;object-fit:cover}
+#mf-cast button[aria-pressed=true]{border-color:#ffce19;box-shadow:0 0 0 2px black,0 0 0 3px #ffce19}
+#mf-name{color:#ffce19}
+.mf-controls{display:flex;gap:10px;flex-wrap:wrap}
+.mf-controls button{border:1px solid #ac858e;background:transparent;padding:11px 16px;font-weight:bold;border-radius:4px}
+#mf-save{background:#ffce19;color:#130a10;border-color:#ffce19}
+#mf-save:disabled{opacity:.5}
+#memes button:hover{filter:brightness(1.2)}
+#memes input:focus-visible{outline:2px solid #ffce19}
+#mf-status{color:var(--muted);margin-bottom:0;font-size:14px}
+@media(max-width:800px){.mf-grid{grid-template-columns:1fr;gap:24px}#memes canvas{max-width:min(100%,48vh);margin:auto}#mf-cast{grid-template-columns:repeat(5,1fr);max-width:320px;gap:9px}.mf-controls button{padding:10px;font-size:15px}}
+</style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -202,7 +227,7 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 <div><strong>$DIRTY &nbsp; / &nbsp; SOLANA</strong>
 <h1 id="city-title">DIRTY <span>CITY</span></h1>
 <p>Nine outlaws. One Christmas heist.<br>$DIRTY is coming to pump.fun.</p>
-<div class="city-buttons"><a href="#launch">Launch details</a><a href="#cinema">Watch trailer</a></div></div>
+<div class="city-buttons"><a href="#launch">Launch details</a><a href="#cinema">Watch trailer</a><a href="#memes">Meme Factory</a></div></div>
 </section>
 <div class="city-strip" aria-hidden="true"> $DIRTY ✦ SOLANA ✦ PUMP.FUN ✦ DIRTY CITY ✦ $DIRTY ✦ SOLANA ✦ PUMP.FUN ✦ DIRTY CITY ✦ $DIRTY ✦ SOLANA ✦ PUMP.FUN ✦ DIRTY CITY ✦ $DIRTY ✦ SOLANA ✦ PUMP.FUN ✦ DIRTY CITY ✦ $DIRTY ✦ SOLANA ✦ PUMP.FUN ✦ DIRTY CITY ✦ $DIRTY ✦ SOLANA ✦ PUMP.FUN ✦ DIRTY CITY ✦ $DIRTY ✦ SOLANA ✦ PUMP.FUN ✦ DIRTY CITY ✦</div>
 <section class="wrap section" id="launch" aria-labelledby="launch-title">
@@ -226,6 +251,17 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 <details><summary>What are the risks?</summary><p>Meme tokens can lose their entire value. Never share your wallet recovery phrase or private keys.</p></details>
 </div>
 </section>
+<section id="memes" aria-labelledby="mf-title"><div class="wrap">
+<h2 id="mf-title">MEME <span>FACTORY</span></h2>
+<div class="mf-grid">
+<canvas id="mf-preview" width="1080" height="1080" role="img" aria-label="Meme preview"></canvas>
+<div>
+<fieldset><legend>Pick your crew member · <span id="mf-name"></span></legend><div id="mf-cast"></div></fieldset>
+<label>Top caption<input id="mf-top" maxlength="64" value="WHEN THE GROUP CHAT SAYS" placeholder="Add a top line"></label>
+<label>Bottom caption<input id="mf-bottom" maxlength="64" value="DRESS CASUAL" placeholder="Add a punchline"></label>
+<div class="mf-controls"><button type="button" id="mf-save" disabled>Download PNG</button><button type="button" id="mf-mix">Shuffle captions</button></div>
+<p id="mf-status" role="status"></p>
+</div></div></div></section>
 <section class="hero" id="cinema" aria-labelledby="hero-title">
 <div class="wrap hero-grid">
 <div class="hero-copy"><p class="eyebrow">DIRTY CITY · SEASON ONE</p><h2 id="hero-title"><span class="heist-christmas">THE CHRISTMAS</span> <em class="heist-ember-title">HEIST</em></h2><p class="hero-lede">An original cinematic crime series. A holiday shipment vanishes, and nine crew members have one night to take it back.</p><div class="hero-actions"><a class="primary" href="#dc-film-feature">Watch Episode 1 preview</a><a href="#cast-reel">Meet the nine</a></div>
@@ -803,6 +839,83 @@ revealChapter.addEventListener('click', event => {
   chapterCast.open = true;
   if (location.hash === '#chapter-cast') openLinkedChapterSection();
 });
+</script>
+<script>
+(()=>{
+const el=id=>document.getElementById('mf-'+id)
+const canvas=el('preview'),ctx=canvas.getContext('2d'),save=el('save')
+const templates=[
+['WHEN THE GROUP CHAT SAYS','DRESS CASUAL'],
+['ME ON MY WAY TO','A MEETING THAT COULD BE A MEME'],
+['WHEN THE DRIVER SAYS','I KNOW A SHORTCUT'],
+['THE PLAN WAS SIMPLE','THEN THE GROUP CHAT VOTED'],
+['WHEN YOU DRAW YOUR OWN NAME','IN SECRET SANTA'],
+['NINE PEOPLE IN THE CREW','ONE PHONE CHARGER'],
+['WHEN THE BOSS SAYS','QUICK FAVOR'],
+['MY FACE WHEN','THE GPS SAYS RECALCULATING']
+]
+let active,photo,preset=0
+function caption(value,bottom){
+ const words=value.trim().toUpperCase().split(/\s+/)
+ let lines,size
+ for(size=112;size>=34;size-=2){
+  ctx.font=size+'px CityPoster, Impact, sans-serif'
+  lines=['']
+  for(const word of words.flatMap(w=>w.match(/.{1,24}/gu)||[''])){
+   let i=lines.length-1,next=(lines[i]+' '+word).trim()
+   if(lines[i] && ctx.measureText(next).width>990)lines.push(word)
+   else lines[i]=next
+  }
+  if(lines.length*size*1.2<=275 && lines.every(l=>ctx.measureText(l).width<=990))break
+ }
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round'
+ ctx.strokeStyle='#070407';ctx.lineWidth=size*.095
+ ctx.fillStyle=bottom?'#ffce19':'white'
+ lines.forEach((line,i)=>{
+  const y=bottom?1040-size*.6-(lines.length-1-i)*size*1.2:40+size*.6+i*size*1.2
+  ctx.strokeText(line,540,y,990);ctx.fillText(line,540,y,990)
+ })
+}
+function render(){
+ if(!photo)return
+ ctx.drawImage(photo,0,0,1080,1080)
+ const shade=ctx.createLinearGradient(0,0,0,1080)
+ shade.addColorStop(0,'#0009');shade.addColorStop(.32,'#0000');shade.addColorStop(.68,'#0000');shade.addColorStop(1,'#000b')
+ ctx.fillStyle=shade;ctx.fillRect(0,0,1080,1080)
+ caption(el('top').value,false);caption(el('bottom').value,true)
+ canvas.setAttribute('aria-label',[active.title,el('top').value,el('bottom').value].join(' — '))
+}
+for(const card of document.querySelectorAll('.cast-card')){
+ const source=card.querySelector('.portrait-button img')
+ if(!source)continue
+ const b=document.createElement('button'),img=new Image()
+ b.type='button';b.title=card.id==='nadya'?'NADYA':source.alt
+ b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed','false')
+ img.alt='';img.src=source.src;b.append(img);el('cast').append(b)
+ b.onclick=async()=>{
+  active?.setAttribute('aria-pressed','false');active=b;b.setAttribute('aria-pressed','true')
+  el('name').textContent=b.title;photo=null;save.disabled=true
+  ctx.clearRect(0,0,1080,1080);el('status').textContent='Loading portrait…'
+  try{
+   await Promise.all([img.decode(),document.fonts.load('90px CityPoster').catch(()=>{})])
+   if(active!==b)return
+   photo=img;render();save.disabled=false
+   el('status').textContent='1080 × 1080 PNG · Captions stay on your device.'
+  }catch{if(active===b)el('status').textContent='Portrait unavailable. Choose another crew member or reload.'}
+ }
+}
+el('top').oninput=el('bottom').oninput=render
+el('mix').onclick=()=>{
+ preset=(preset+1+Math.floor(Math.random()*(templates.length-1)))%templates.length
+ el('top').value=templates[preset][0];el('bottom').value=templates[preset][1];render()
+}
+save.onclick=()=>{
+ const a=document.createElement('a')
+ a.download='dirty-city-'+active.title.toLowerCase().replace(/\W+/g,'-')+'.png'
+ a.href=canvas.toDataURL('image/png');a.click()
+}
+el('cast').firstElementChild?.click()
+})()
 </script>
 </body>
 </html>
