@@ -224,7 +224,9 @@ function adjacentIntro(step) {
 function playIntro(button) {
   introPlaybackStatus.textContent = '';
   introIndex = crewIntros.findIndex(intro => intro.dataset.intro === button.dataset.intro);
-  introTitle.textContent = button.dataset.name;
+  introTitle.textContent = introIndex >= 0
+    ? button.dataset.name + ' · Intro ' + (introIndex + 1) + ' of ' + crewIntros.length
+    : button.dataset.name;
   for (const [control, step, label] of introNavigation) {
     const name = adjacentIntro(step)?.dataset.name;
     control.setAttribute('aria-label', name ? label + ': ' + name : label);
