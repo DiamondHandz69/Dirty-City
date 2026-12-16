@@ -556,6 +556,12 @@ function watchBuffering(player, playbackStatus, bufferMessage) {
 const trailerPlayer = document.getElementById('opening');
 const trailerStatus = document.getElementById('teaser-sound-status');
 watchBuffering(trailerPlayer, trailerStatus, 'Buffering trailer…');
+trailerPlayer.addEventListener('ended', () => {
+  const next = document.createElement('a');
+  next.href = '#dc-film-feature';
+  next.textContent = 'Watch the Episode 1 radio cut';
+  trailerStatus.replaceChildren('Trailer finished. ', next);
+});
 for (const cue of document.querySelectorAll('[data-trailer-start]')) {
   cue.addEventListener('click', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
