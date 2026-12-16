@@ -597,6 +597,12 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
     const cues = Array.from(document.querySelectorAll('[data-cast-reel-start]'));
     const castReelNow = document.getElementById('cast-reel-now');
     const reelDescription = castReelNow.textContent;
+    player.addEventListener('ended', () => {
+      const browseIntros = document.createElement('a');
+      browseIntros.href = '#crew';
+      browseIntros.textContent = 'Browse the individual crew intros';
+      playbackStatus.replaceChildren('Cast reel finished. ', browseIntros);
+    });
     watchCurrentScene(player, cues.map(link => ({link, start: Number(link.dataset.castReelStart)})), scene => {
       castReelNow.textContent = scene ? 'Current intro: ' + scene.textContent : reelDescription;
     });
