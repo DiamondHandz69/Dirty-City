@@ -920,7 +920,16 @@ save.onclick=()=>{
  a.download='dirty-city-'+active.title.toLowerCase().replace(/\W+/g,'-')+'.png'
  a.href=canvas.toDataURL('image/png');a.click()
 }
-el('cast').firstElementChild?.click()
+if ('IntersectionObserver' in window) {
+ const previewObserver = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return
+  previewObserver.disconnect()
+  if (!active) el('cast').firstElementChild?.click()
+ })
+ previewObserver.observe(canvas)
+} else {
+ el('cast').firstElementChild?.click()
+}
 })()
 </script>
 </body>
