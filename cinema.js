@@ -312,15 +312,14 @@ function autoplayTrailer() {
   return opening.play();
 }
 
-if (canAutoplayTrailer()) {
+if (canAutoplayTrailer() && typeof IntersectionObserver === 'function') {
   let automaticPreview = false;
   let watchingPreview = true;
-  let enoughOnscreen = !('IntersectionObserver' in window);
-  let observer;
+  let enoughOnscreen = false;
 
   function stopWatchingPreview() {
     watchingPreview = false;
-    observer?.disconnect();
+    observer.disconnect();
     document.removeEventListener('visibilitychange', updateAutomaticPreview);
     reducedMotion.removeEventListener?.('change', honorReducedMotion);
   }
@@ -367,17 +366,13 @@ if (canAutoplayTrailer()) {
   document.querySelector('#teaser-sound')?.addEventListener('click', stopWatchingPreview, {once: true});
   document.addEventListener('visibilitychange', updateAutomaticPreview);
   reducedMotion.addEventListener?.('change', honorReducedMotion);
-  if ('IntersectionObserver' in window) {
-    observer = new IntersectionObserver(([entry]) => {
-      if (!watchingPreview) return;
-      enoughOnscreen = entry.intersectionRatio >= 0.25;
-      if (automaticPreview && !enoughOnscreen) pauseAutomaticPreview();
-      else updateAutomaticPreview();
-    }, {threshold: [0, 0.25]});
-    observer.observe(opening);
-  } else {
-    updateAutomaticPreview();
-  }
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!watchingPreview) return;
+    enoughOnscreen = entry.intersectionRatio >= 0.25;
+    if (automaticPreview && !enoughOnscreen) pauseAutomaticPreview();
+    else updateAutomaticPreview();
+  }, {threshold: [0, 0.25]});
+  observer.observe(opening);
 }
 
 const teaserSound = document.querySelector('#teaser-sound');
