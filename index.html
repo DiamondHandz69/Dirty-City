@@ -38,6 +38,7 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
   .episode-actions .intro-link{padding-inline:8px}
 }
 #episode-buffer-status,.cinema-play-status{display:block;margin:0}
+#episode-current-scene:empty{margin:0}
 button.intro-link[data-share-url]{min-height:44px}
 .share-fallback{overflow-wrap:anywhere}
 .portrait-button{text-decoration:none;text-align:center}
@@ -305,7 +306,7 @@ button.intro-link[data-share-url]{min-height:44px}
 <a href="#chapter-two-cold-open"><small>05 · CHAPTER TWO</small><strong>Two Cases</strong></a>
 <a href="#soundtrack"><small>06 · SOUNDTRACK</small><strong>Last Ferry Out</strong><small>LISTEN NOW</small></a>
 </nav>
-<article class="feature" id="dc-film-feature" tabindex="-1" aria-labelledby="episode-one-title"><video id="episode-one-video" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist Episode 1 radio cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt?v=radio-reply" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3 id="episode-one-title">The radio cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature" aria-controls="episode-one-video">▶ Play Episode 1 preview</button><span id="episode-buffer-status" class="watch-note" role="status"></span><p id="episode-current-scene" class="watch-note" hidden></p><p class="watch-note">42-second preview · Full 15-minute episode in production</p>
+<article class="feature" id="dc-film-feature" tabindex="-1" aria-labelledby="episode-one-title"><video id="episode-one-video" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist Episode 1 radio cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt?v=radio-reply" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3 id="episode-one-title">The radio cut</h3><p>The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature" aria-controls="episode-one-video">▶ Play Episode 1 preview</button><span id="episode-buffer-status" class="watch-note" role="status"></span><p id="episode-current-scene" class="watch-note" role="status"></p><p class="watch-note">42-second preview · Full 15-minute episode in production</p>
 <div class="episode-actions">
 <a class="intro-link" id="episode-radio-cue" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=24.8" data-episode-start="24.8" aria-controls="episode-one-video">Play the radio exchange</a>
 <a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=32.938" data-episode-start="32.938" aria-controls="episode-one-video">Play La Jefa’s reply</a>
@@ -340,7 +341,7 @@ button.intro-link[data-share-url]{min-height:44px}
 <div class="episode-actions"><button type="button" class="intro-link" data-share-url="#dc-film-feature" data-share-title="The Christmas Heist — Episode 1 preview | Dirty City" data-share-status="episode-share-status">Share Episode 1 preview</button><button type="button" class="intro-link" data-share-url="#episode-radio-cue" data-share-title="Dirty and La Jefa’s radio exchange | Dirty City" data-share-status="episode-share-status">Share radio exchange</button><a class="intro-link" id="episode-open-mp4" href="assets/movie/dirty-city-episode-1-radio-cut.mp4">Open Episode 1 preview (MP4)</a><a class="intro-link" id="episode-download-mp4" href="assets/movie/dirty-city-episode-1-radio-cut.mp4" download="Dirty-City-Episode-1-Preview.mp4">Download Episode 1 preview (MP4)</a></div><p id="episode-share-status" role="status" class="watch-note"></p></div></article>
 <article class="feature" id="cast-reel" tabindex="-1" aria-labelledby="cast-reel-title">
 <video id="cast-reel-video" controls playsinline preload="none" src="assets/movie/dirty-city-cast-reel.mp4" poster="assets/movie/cast-reel-poster-720.webp" aria-label="Dirty City cast reel"><track kind="chapters" label="Cast reel chapters" srclang="en" src="assets/movie/cast-reel-chapters.vtt" default></video>
-<div class="feature-copy"><h3 id="cast-reel-title">Meet the crew in 81 seconds</h3><p id="cast-reel-now">Watch all nine character intros in one video.</p><button type="button" class="primary cinema-play" data-cinema-play="cast-reel" aria-controls="cast-reel-video">▶ Play cast reel</button>
+<div class="feature-copy"><h3 id="cast-reel-title">Meet the crew in 81 seconds</h3><p id="cast-reel-now" role="status">Watch all nine character intros in one video.</p><button type="button" class="primary cinema-play" data-cinema-play="cast-reel" aria-controls="cast-reel-video">▶ Play cast reel</button>
 <div class="episode-actions">
 <a class="intro-link" id="cast-reel-open-mp4" href="assets/movie/dirty-city-cast-reel.mp4">Open cast reel (MP4)</a>
 <a class="intro-link" id="cast-reel-download-mp4" href="assets/movie/dirty-city-cast-reel.mp4" download="Dirty-City-Cast-Reel.mp4">Download cast reel (MP4)</a>
@@ -708,7 +709,6 @@ watchCurrentScene(episodePlayer, Array.from(document.querySelectorAll('.episode-
   start: Number(link.dataset.episodeStart)
 })), scene => {
   episodeCurrentScene.textContent = scene ? 'Current scene: ' + scene.textContent : '';
-  episodeCurrentScene.hidden = !scene;
 });
 
 episodePlayer.addEventListener('ended', () => {
