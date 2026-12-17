@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths:
       - index.html
+      - cinema.js
+      - continuous-review.html
+      - watch.html
       - 'assets/**'
       - scripts/check-site-media.py
       - .github/workflows/check-site-media.yml
@@ -13,6 +16,9 @@ on:
     branches: [main]
     paths:
       - index.html
+      - cinema.js
+      - continuous-review.html
+      - watch.html
       - 'assets/**'
       - scripts/check-site-media.py
       - .github/workflows/check-site-media.yml
@@ -30,7 +36,26 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             /index.html
+            /cinema.js
+            /continuous-review.html
+            /watch.html
             /scripts/check-site-media.py
           sparse-checkout-cone-mode: false
       - name: Check homepage media and playback targets
         run: python3 scripts/check-site-media.py
+      - name: Check playback JavaScript syntax
+        run: |
+          node --check cinema.js
+          node <<'JS'
+          const {readFileSync} = require('node:fs');
+          const {Script} = require('node:vm');
+
+          for (const filename of ['index.html', 'continuous-review.html', 'watch.html']) {
+            const html = readFileSync(filename, 'utf8');
+            for (const script of html.matchAll(/<script>([\s\S]*?)<\/script>/gi)) {
+              const lineOffset = html.slice(0, script.index).split('\n').length - 1;
+              new Script(script[1], {filename, lineOffset});
+            }
+            console.log('Inline JavaScript syntax passed: ' + filename);
+          }
+          JS
