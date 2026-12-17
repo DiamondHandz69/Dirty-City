@@ -26,7 +26,7 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
 #dc-film-feature a[data-episode-start],#cast-reel a[data-cast-reel-start],.opening a[data-trailer-start]{display:inline-flex;align-items:center;min-height:44px;text-align:start}
 #cast-reel a[data-cast-reel-start],.opening a[data-trailer-start]{min-width:44px;padding-inline:8px}
 #cast-reel details > summary{box-sizing:border-box;min-height:44px}
-:is(.episode-scenes,#cast-reel) a[aria-current="true"]{border-color:var(--red);box-shadow:inset 3px 0 var(--red);text-decoration:underline}
+:is(.episode-scenes,#cast-reel,.opening details) a[aria-current="true"]{border-color:var(--red);box-shadow:inset 3px 0 var(--red);text-decoration:underline}
 .episode-scenes li+li{margin-top:8px}
 .episode-scenes li p{margin:0}
 .episode-scenes time,#cast-reel time{font-variant-numeric:tabular-nums}
@@ -570,7 +570,9 @@ trailerPlayer.addEventListener('ended', () => {
   next.textContent = 'Watch the Episode 1 radio cut';
   trailerStatus.replaceChildren('Trailer finished. ', next);
 });
-for (const cue of document.querySelectorAll('[data-trailer-start]')) {
+const trailerCues = Array.from(document.querySelectorAll('[data-trailer-start]'));
+watchCurrentScene(trailerPlayer, trailerCues.map(link => ({link, start: Number(link.dataset.trailerStart)})));
+for (const cue of trailerCues) {
   cue.addEventListener('click', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
     event.preventDefault();
