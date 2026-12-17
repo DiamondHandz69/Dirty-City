@@ -29,10 +29,9 @@ function isPlayingWithSound(video) {
   return !video.error && !video.paused && !video.ended && !video.muted && video.volume > 0;
 }
 
-function showRadioStatus(label) {
-  if (radioButton.textContent === label) return;
-  radioButton.textContent = label;
-  if (radioStatus) radioStatus.textContent = label;
+function showRadioStatus(label, announcement = label) {
+  if (radioButton.textContent !== label) radioButton.textContent = label;
+  if (radioStatus && radioStatus.textContent !== announcement) radioStatus.textContent = announcement;
 }
 
 function hasForegroundAudio() {
@@ -46,7 +45,7 @@ function syncRadio() {
     if (featureHasSound) label = 'Radio paused';
     else if (radio.paused || radioPlayAttempt) label = 'Loading radio…';
     else if (radioBuffering) label = 'Buffering radio…';
-    showRadioStatus(label);
+    showRadioStatus(label, featureHasSound ? 'Radio paused while a video or soundtrack plays.' : label);
   }
   if (!radioEnabled || featureHasSound) {
     radioPlayAttempt = null;
