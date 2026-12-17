@@ -64,8 +64,9 @@ function syncRadio() {
       radioPlayAttempt = null;
       syncRadio();
     },
-    () => {
-      if (radioPlayAttempt === attempt) setRadio(false, 'Retry radio');
+    error => {
+      if (radioPlayAttempt !== attempt) return;
+      setRadio(false, error.name === 'NotAllowedError' ? 'Resume radio' : 'Retry radio');
     }
   );
 }
