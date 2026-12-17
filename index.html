@@ -788,42 +788,51 @@ function syncChapterDisclosure() {
   revealChapter.setAttribute('aria-expanded', String(chapterCast.open));
 }
 
-function openLinkedChapterSection() {
+function openLinkedChapterSection({restoreFocusOnly = false} = {}) {
   const hash = location.hash;
+
+  function canFocus(target) {
+    return location.hash === hash && (!restoreFocusOnly ||
+      document.activeElement === document.body || document.activeElement === target);
+  }
   if (hash === '#chapter-two-cold-open') {
     const video = document.querySelector('#chapter-two-cold-open video');
     requestAnimationFrame(() => {
-      if (location.hash !== hash) return;
+      if (!canFocus(video)) return;
       video.focus({preventScroll: true});
       video.scrollIntoView({block: 'start'});
     });
     return;
   }
   if (hash === '#chapter-two-seal') {
-    chapterScript.open = true;
-    sealScript.open = true;
+    if (!restoreFocusOnly) {
+      chapterScript.open = true;
+      sealScript.open = true;
+    }
+    const summary = sealScript.querySelector('summary');
     requestAnimationFrame(() => {
-      if (location.hash !== hash || !chapterScript.open || !sealScript.open) return;
-      sealScript.querySelector('summary').focus({preventScroll: true});
+      if (!canFocus(summary) || !chapterScript.open || !sealScript.open) return;
+      summary.focus({preventScroll: true});
       sealScript.scrollIntoView({block: 'start'});
     });
     return;
   }
   if (hash === '#chapter-two-next-scene') {
-    chapterScript.open = true;
+    if (!restoreFocusOnly) chapterScript.open = true;
     const summary = chapterScript.querySelector('summary');
     requestAnimationFrame(() => {
-      if (location.hash !== hash || !chapterScript.open) return;
+      if (!canFocus(summary) || !chapterScript.open) return;
       summary.focus({preventScroll: true});
       summary.scrollIntoView({block: 'start'});
     });
     return;
   }
   if (hash === '#chapter-two-manifest') {
-    chapterManifest.open = true;
+    if (!restoreFocusOnly) chapterManifest.open = true;
+    const summary = chapterManifest.querySelector('summary');
     requestAnimationFrame(() => {
-      if (location.hash !== hash || !chapterManifest.open) return;
-      chapterManifest.querySelector('summary').focus({preventScroll: true});
+      if (!canFocus(summary) || !chapterManifest.open) return;
+      summary.focus({preventScroll: true});
       chapterManifest.scrollIntoView({block: 'start'});
     });
     return;
@@ -838,19 +847,22 @@ function openLinkedChapterSection() {
     return;
   }
 
-  chapterCast.open = true;
+  if (!restoreFocusOnly) chapterCast.open = true;
   requestAnimationFrame(() => {
-    if (location.hash !== hash || !chapterCast.open) return;
+    if (!canFocus(focusTarget) || !chapterCast.open) return;
     focusTarget?.focus({preventScroll: true});
     target.scrollIntoView({block: 'start'});
   });
 }
 
+const initialChapterHash = location.hash;
 openLinkedChapterSection();
 syncChapterDisclosure();
 chapterCast.addEventListener('toggle', syncChapterDisclosure);
 // Restore focus after the browser finishes its initial fragment navigation.
-window.addEventListener('pageshow', openLinkedChapterSection, {once: true});
+window.addEventListener('pageshow', () => {
+  if (location.hash === initialChapterHash) openLinkedChapterSection({restoreFocusOnly: true});
+}, {once: true});
 window.addEventListener('hashchange', openLinkedChapterSection);
 
 document.addEventListener('click', event => {
