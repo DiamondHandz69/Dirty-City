@@ -146,7 +146,6 @@ for (const video of videos) {
   let blockedSource;
   video.addEventListener('playing', () => {
     retryAttempt = undefined;
-    if (blockedSource === undefined) return;
     blockedSource = undefined;
     clearVideoError();
   });
