@@ -714,11 +714,12 @@ episodePlayer.addEventListener('ended', () => {
   episodeBufferStatus.replaceChildren('Episode 1 preview finished. ', continuation);
 });
 
-function openEpisodeRecap() {
-  episodeNextWatch.open = true;
+function openEpisodeRecap({restoreFocusOnly = false} = {}) {
+  if (!restoreFocusOnly) episodeNextWatch.open = true;
+  const summary = episodeNextWatch.querySelector('summary');
   requestAnimationFrame(() => {
     if (location.hash !== '#episode-next-watch' || !episodeNextWatch.open) return;
-    const summary = episodeNextWatch.querySelector('summary');
+    if (restoreFocusOnly && ![document.body, summary].includes(document.activeElement)) return;
     summary.focus({preventScroll: true});
     summary.scrollIntoView({block: 'start'});
   });
@@ -736,7 +737,7 @@ for (const link of document.querySelectorAll('a[href="#episode-next-watch"]')) {
 function openEpisodeDeepLink({restoreFocusOnly = false} = {}) {
   const hash = location.hash;
   if (hash === '#episode-next-watch') {
-    openEpisodeRecap();
+    openEpisodeRecap({restoreFocusOnly});
     return;
   }
   if (hash !== '#episode-radio-cue' && hash !== '#episode-la-jefa-cue') return;
@@ -756,8 +757,8 @@ function openEpisodeDeepLink({restoreFocusOnly = false} = {}) {
 const initialEpisodeHash = location.hash;
 openEpisodeDeepLink();
 window.addEventListener('hashchange', openEpisodeDeepLink);
-// Initial fragment scrolling can run after the script. Bring the player back into view without seeking again.
-if (initialEpisodeHash === '#episode-radio-cue' || initialEpisodeHash === '#episode-la-jefa-cue') {
+// Restore the initial fragment position without replaying its setup.
+if (['#episode-next-watch', '#episode-radio-cue', '#episode-la-jefa-cue'].includes(initialEpisodeHash)) {
   window.addEventListener('pageshow', () => {
     if (location.hash === initialEpisodeHash) openEpisodeDeepLink({restoreFocusOnly: true});
   }, {once: true});
