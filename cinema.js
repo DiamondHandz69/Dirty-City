@@ -106,6 +106,7 @@ radio.addEventListener('error', () => {
 
 if (soundtrack) {
   soundtrack.addEventListener('play', () => {
+    if (soundtrack.paused) return;
     for (const video of videos) video.pause();
     syncRadio();
   });
@@ -132,6 +133,7 @@ if (soundtrack) {
 
 for (const video of videos) {
   video.addEventListener('play', () => {
+    if (video.paused) return;
     soundtrack?.pause();
     for (const other of videos) {
       if (other !== video) other.pause();
