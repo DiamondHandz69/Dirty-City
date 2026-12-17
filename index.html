@@ -508,6 +508,8 @@ soundtrackPreviewButton.addEventListener('click', () => {
   const start = soundtrackPreview.ended ? 0 : soundtrackPreview.currentTime;
   if (soundtrackPreview.error) soundtrackPreview.load();
   if (soundtrackPreview.currentTime !== start) soundtrackPreview.currentTime = start;
+  if (soundtrackPreview.volume === 0) soundtrackPreview.volume = 1;
+  soundtrackPreview.muted = false;
   const directUrl = new URL(soundtrackPreview.src);
   if (start > 0.25) directUrl.hash = 't=' + start.toFixed(3);
   requestCinemaPlayback(soundtrackPreview, soundtrackPreviewStatus, directUrl.href, 'Open MP3 directly', syncSoundtrackPreviewButton);
