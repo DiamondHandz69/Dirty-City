@@ -15,6 +15,8 @@ class Homepage(HTMLParser):
     def __init__(self, html):
         super().__init__()
         self.tags = []
+        self.download_links = []
+        self.download_link = None
         self.cast_cards = {}
         self.cast_card = None
         self.details = []
@@ -27,6 +29,8 @@ class Homepage(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append((tag, attrs))
+        if tag == "a" and "download" in attrs:
+            self.download_link = (attrs.get("href") or "", [])
         if tag == "video":
             self.video_id = attrs.get("id")
         if self.video_id and tag == "track" and attrs.get("kind") == "chapters":
@@ -40,7 +44,15 @@ class Homepage(HTMLParser):
         if self.cast_card is not None:
             self.cast_card.append((tag, attrs))
 
+    def handle_data(self, data):
+        if self.download_link is not None:
+            self.download_link[1].append(data)
+
     def handle_endtag(self, tag):
+        if tag == "a" and self.download_link is not None:
+            href, text = self.download_link
+            self.download_links.append((href, "".join(text)))
+            self.download_link = None
         if tag == "video":
             self.video_id = None
         if tag == "details" and self.details:
@@ -167,6 +179,19 @@ def check_playback_fallbacks(tags, video_path, label, link_prefix):
     return errors
 
 
+def check_download_sizes(links, movie_sizes):
+    errors = []
+    for href, text in links:
+        path = local_path(href)
+        if path not in movie_sizes:
+            continue
+        size = Decimal(movie_sizes[path]) / 1_000_000
+        expected = f"(MP4, {size:.1f} MB)"
+        if not " ".join(text.split()).endswith(expected):
+            errors.append(f"Download label for {path} must end with {expected}")
+    return errors
+
+
 def check_cast_cards(cast_cards):
     errors = []
     if len(cast_cards) != 9 or None in cast_cards:
@@ -253,14 +278,18 @@ def main():
     tracked = set(git("ls-tree", "-r", "--name-only", "-z", commit).split("\0"))
     errors, media_paths = check(homepage, tracked)
     movie_durations = {}
+    movie_sizes = {}
     for path in sorted(media_paths & tracked):
         if not path.endswith(".mp4"):
             continue
         movie = subprocess.check_output(["git", "show", f"{commit}:{path}"])
         duration = mp4_display_duration(movie)
         movie_durations[path] = duration
+        movie_sizes[path] = len(movie)
         if duration is None:
             errors.append(f"{path} needs readable movie metadata before its media payload. Re-export with -movflags +faststart.")
+
+    errors.extend(check_download_sizes(homepage.download_links, movie_sizes))
 
     cast_starts = [
         attrs["data-cast-reel-start"] for _, attrs in homepage.tags if "data-cast-reel-start" in attrs
@@ -297,7 +326,7 @@ def main():
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"Verified {len(media_paths)} tracked media paths, fast start for {len(movie_durations)} homepage MP4s, nine matching crew intro controls, playback and download links, and synchronized Episode 1 and cast reel chapters.")
+    print(f"Verified {len(media_paths)} tracked media paths, fast start for {len(movie_durations)} homepage MP4s, nine matching crew intro controls, playback links, download links and sizes, and synchronized Episode 1 and cast reel chapters.")
     return 0
 
 
