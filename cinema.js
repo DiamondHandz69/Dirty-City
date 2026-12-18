@@ -301,7 +301,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function canAutoplayTrailer() {
   const connection = navigator.connection;
-  const slowConnection = ['slow-2g', '2g'].includes(connection?.effectiveType);
+  const slowConnection = ['slow-2g', '2g', '3g'].includes(connection?.effectiveType);
   return !location.hash && !reducedMotion.matches && !connection?.saveData && !slowConnection;
 }
 
@@ -316,12 +316,14 @@ if (canAutoplayTrailer() && typeof IntersectionObserver === 'function') {
   let automaticPreview = false;
   let watchingPreview = true;
   let enoughOnscreen = false;
+  const connection = navigator.connection;
 
   function stopWatchingPreview() {
     watchingPreview = false;
     observer.disconnect();
     document.removeEventListener('visibilitychange', updateAutomaticPreview);
-    reducedMotion.removeEventListener?.('change', honorReducedMotion);
+    reducedMotion.removeEventListener?.('change', honorPreviewPreferences);
+    connection?.removeEventListener?.('change', honorPreviewPreferences);
   }
 
   function pauseAutomaticPreview() {
@@ -329,8 +331,8 @@ if (canAutoplayTrailer() && typeof IntersectionObserver === 'function') {
     if (opening.muted && !opening.paused) opening.pause();
   }
 
-  function honorReducedMotion() {
-    if (!reducedMotion.matches) return;
+  function honorPreviewPreferences() {
+    if (canAutoplayTrailer()) return;
     if (automaticPreview) pauseAutomaticPreview();
     else stopWatchingPreview();
   }
@@ -365,7 +367,8 @@ if (canAutoplayTrailer() && typeof IntersectionObserver === 'function') {
 
   document.querySelector('#teaser-sound')?.addEventListener('click', stopWatchingPreview, {once: true});
   document.addEventListener('visibilitychange', updateAutomaticPreview);
-  reducedMotion.addEventListener?.('change', honorReducedMotion);
+  reducedMotion.addEventListener?.('change', honorPreviewPreferences);
+  connection?.addEventListener?.('change', honorPreviewPreferences);
   const observer = new IntersectionObserver(([entry]) => {
     if (!watchingPreview) return;
     enoughOnscreen = entry.intersectionRatio >= 0.25;
