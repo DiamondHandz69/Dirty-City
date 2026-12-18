@@ -536,11 +536,12 @@ function requestCinemaPlayback(player, status, directUrl, linkText, updateLabel)
   attempt.catch(error => {
     if (cinemaPlayAttempts.get(player) !== attempt) return;
     updateLabel?.();
-    if (error.name !== 'NotAllowedError' || !player.paused || player.error) return;
+    if (error.name === 'AbortError' || !player.paused || player.error) return;
     const link = document.createElement('a');
     link.href = directUrl;
     link.textContent = linkText;
-    status.replaceChildren('Playback was blocked. ', link);
+    const message = error.name === 'NotAllowedError' ? 'Playback was blocked. ' : 'Playback could not start. ';
+    status.replaceChildren(message, link);
   });
 }
 
