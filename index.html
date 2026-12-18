@@ -632,6 +632,13 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
     const cues = Array.from(document.querySelectorAll('[data-cast-reel-start]'));
     const castReelNow = document.getElementById('cast-reel-now');
     const reelDescription = castReelNow.textContent;
+
+    for (const profile of document.querySelectorAll('#cast-reel .cast-reel-profile')) {
+      profile.addEventListener('click', event => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+        if (!player.paused) player.pause();
+      });
+    }
     player.addEventListener('ended', () => {
       const browseIntros = document.createElement('a');
       browseIntros.href = '#crew';
