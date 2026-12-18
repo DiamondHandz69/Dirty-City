@@ -897,6 +897,7 @@ document.addEventListener('click', event => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
   const link = event.target.closest?.('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"], a[href="#chapter-two-cold-open"], a[href="#chapter-two-seal"]');
   if (!link) return;
+  if (episodeNextWatch.contains(link) && !episodePlayer.paused) episodePlayer.pause();
   if (link.hash === '#chapter-two-next-scene') chapterScript.open = true;
   if (location.hash === link.hash) openLinkedChapterSection();
 });
