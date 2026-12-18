@@ -332,7 +332,7 @@ button.intro-link[data-share-url]{min-height:44px}
 <details id="episode-next-watch" class="watch-note">
 <summary>After the radio call · Episode 1 to Chapter Two</summary>
 <ol class="episode-recap-beats">
-<li><strong>The crossing.</strong> After the radio call, a ticket beside a yellow mitten gives La Jefa the next crossing: Berth 9 at <time datetime="00:05">12:05 a.m.</time></li>
+<li id="episode-crossing-clue" tabindex="-1"><strong>The crossing.</strong> After the radio call, a ticket beside a yellow mitten gives La Jefa the next crossing: Berth 9 at <time datetime="00:05">12:05 a.m.</time></li>
 <li><strong>The blackout.</strong> Dread sees the harbor lights go out, then hears a ferry bell. <a class="intro-link" href="#chapter-two-seal">Read Dread’s report in The Seal</a>.</li>
 <li><strong>The two cases.</strong> Chapter Two opens in a waterfront diner. Connect finds two sealed cases, and his signature appears on both entries. <a class="intro-link" href="#chapter-two-manifest">Read Connect’s manifest</a>.</li>
 </ol>
@@ -435,7 +435,7 @@ button.intro-link[data-share-url]{min-height:44px}
 <p id="manifest-share-status" class="watch-note" role="status"></p>
 <div class="chapter-actions">
 <a class="intro-link" href="#chapter-two-seal">Follow the scuffed case in The Seal</a>
-<a class="intro-link" href="#episode-next-watch">Back to the Episode 1 clues</a>
+<a class="intro-link" href="#episode-crossing-clue">Revisit the Berth 9 crossing clue</a>
 </div>
 </details>
 <details id="chapter-two-script">
@@ -754,27 +754,30 @@ episodePlayer.addEventListener('ended', () => {
 
 function openEpisodeRecap({restoreFocusOnly = false} = {}) {
   if (!restoreFocusOnly) episodeNextWatch.open = true;
-  const summary = episodeNextWatch.querySelector('summary');
+  const hash = location.hash;
+  const target = hash === '#episode-crossing-clue'
+    ? document.getElementById('episode-crossing-clue')
+    : episodeNextWatch.querySelector('summary');
   requestAnimationFrame(() => {
-    if (location.hash !== '#episode-next-watch' || !episodeNextWatch.open) return;
-    if (restoreFocusOnly && ![document.body, summary].includes(document.activeElement)) return;
-    summary.focus({preventScroll: true});
-    summary.scrollIntoView({block: 'start'});
+    if (location.hash !== hash || !episodeNextWatch.open) return;
+    if (restoreFocusOnly && ![document.body, target].includes(document.activeElement)) return;
+    target.focus({preventScroll: true});
+    target.scrollIntoView({block: 'start'});
   });
 }
 
 function openEpisodeRecapFromLink(event) {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
-  if (location.hash === '#episode-next-watch') openEpisodeRecap();
+  if (location.hash === event.currentTarget.hash) openEpisodeRecap();
 }
 
-for (const link of document.querySelectorAll('a[href="#episode-next-watch"]')) {
+for (const link of document.querySelectorAll('a[href="#episode-next-watch"], a[href="#episode-crossing-clue"]')) {
   link.addEventListener('click', openEpisodeRecapFromLink);
 }
 
 function openEpisodeDeepLink({restoreFocusOnly = false} = {}) {
   const hash = location.hash;
-  if (hash === '#episode-next-watch') {
+  if (hash === '#episode-next-watch' || hash === '#episode-crossing-clue') {
     openEpisodeRecap({restoreFocusOnly});
     return;
   }
@@ -796,7 +799,7 @@ const initialEpisodeHash = location.hash;
 openEpisodeDeepLink();
 window.addEventListener('hashchange', openEpisodeDeepLink);
 // Restore the initial fragment position without replaying its setup.
-if (['#episode-next-watch', '#episode-radio-cue', '#episode-la-jefa-cue'].includes(initialEpisodeHash)) {
+if (['#episode-next-watch', '#episode-crossing-clue', '#episode-radio-cue', '#episode-la-jefa-cue'].includes(initialEpisodeHash)) {
   window.addEventListener('pageshow', () => {
     if (location.hash === initialEpisodeHash) openEpisodeDeepLink({restoreFocusOnly: true});
   }, {once: true});
