@@ -134,7 +134,7 @@ button.intro-link[data-share-url]{min-height:44px}
 .scene-card-copy > .intro-link{display:inline-flex;align-items:center;min-height:44px}
 .scene-card-copy .cinema-play{margin-top:auto;align-self:stretch;justify-content:center}
 .scene-card-copy .cinema-play:focus-visible{outline-offset:3px}
-@media(max-width:760px){.watch-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.cinema-play{width:100%;justify-content:center}.scene-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.watch-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-menu a{min-height:60px;padding:8px 10px;gap:4px}.cinema-play{width:100%;justify-content:center}.scene-grid{grid-template-columns:1fr}}
 </style>
 <style>
 .chapter-teaser{overflow:hidden;border:1px solid #7c3e48;background:radial-gradient(ellipse at 80% 25%,#43202a,var(--panel) 65%);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
@@ -305,12 +305,12 @@ button.intro-link[data-share-url]{min-height:44px}
 <section class="wrap section" id="watch" aria-labelledby="watch-title">
 <div class="section-head"><p class="eyebrow">DIRTY CITY CINEMA · SEASON ONE</p><h2 id="watch-title">Watch the heist</h2><p class="watch-lede">Enter the city, meet the crew, and follow the story. All available films play here.</p></div>
 <nav class="watch-menu" aria-label="Film and soundtrack">
-<a href="#opening"><small>01 · TRAILER</small><strong>The Christmas Heist</strong></a>
-<a href="#dc-film-feature"><small>02 · EPISODE PREVIEW</small><strong>The radio cut</strong></a>
-<a href="#cast-reel"><small>03 · CAST REEL</small><strong>Meet all nine</strong></a>
-<a href="#scene-library"><small>04 · SCENES</small><strong>Explore the footage</strong></a>
-<a href="#chapter-two-cold-open"><small>05 · CHAPTER TWO</small><strong>Two Cases</strong></a>
-<a href="#soundtrack"><small>06 · SOUNDTRACK</small><strong>Last Ferry Out</strong><small>LISTEN NOW</small></a>
+<a href="#opening"><small>TRAILER</small><strong>The Christmas Heist</strong></a>
+<a href="#dc-film-feature"><small>EPISODE PREVIEW</small><strong>The radio cut</strong></a>
+<a href="#cast-reel"><small>CAST REEL</small><strong>Meet all nine</strong></a>
+<a href="#scene-library"><small>SCENES</small><strong>Explore the footage</strong></a>
+<a href="#chapter-two-cold-open"><small>CHAPTER TWO</small><strong>Two Cases</strong></a>
+<a href="#soundtrack"><small>SOUNDTRACK</small><strong>Last Ferry Out</strong></a>
 </nav>
 <article class="feature" id="dc-film-feature" tabindex="-1" aria-labelledby="episode-one-title"><video id="episode-one-video" aria-describedby="episode-one-video-description" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist Episode 1 radio cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt?v=radio-reply" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3 id="episode-one-title">The radio cut</h3><p id="episode-one-video-description">The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature" aria-controls="episode-one-video">▶ Play Episode 1 preview</button><span id="episode-buffer-status" class="watch-note" role="status"></span><p id="episode-current-scene" class="watch-note" role="status"></p><p class="watch-note">42-second preview · Full 15-minute episode in production</p>
 <div class="episode-actions">
