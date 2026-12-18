@@ -425,13 +425,14 @@ if (teaserSound) {
     attempt.catch(error => {
       if (soundAttempt !== attempt) return;
       updateTeaserSound();
-      if (!teaserSoundStatus || error.name !== 'NotAllowedError' || !opening.paused || opening.error) return;
+      if (!teaserSoundStatus || error.name === 'AbortError' || !opening.paused || opening.error) return;
       const url = new URL(opening.src);
       if (start > 0.25) url.hash = 't=' + start.toFixed(3);
       const link = document.createElement('a');
       link.href = url.href;
       link.textContent = 'Open the trailer MP4';
-      teaserSoundStatus.replaceChildren('Playback was blocked. Try Play in the video player or ', link, '.');
+      const message = error.name === 'NotAllowedError' ? 'Playback was blocked. ' : 'Playback could not start. ';
+      teaserSoundStatus.replaceChildren(message + 'Try Play in the video player or ', link, '.');
     });
   });
 
