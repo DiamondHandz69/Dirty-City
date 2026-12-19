@@ -775,6 +775,7 @@ function openEpisodeRecap({restoreFocusOnly = false} = {}) {
 
 function openEpisodeRecapFromLink(event) {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+  if (event.currentTarget.id === 'episode-recap-link' && !episodePlayer.paused) episodePlayer.pause();
   if (location.hash === event.currentTarget.hash) openEpisodeRecap();
 }
 
