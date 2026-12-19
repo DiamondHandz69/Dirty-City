@@ -65,16 +65,24 @@ function syncRadio() {
     },
     error => {
       if (radioPlayAttempt !== attempt) return;
-      setRadio(false, error.name === 'NotAllowedError' ? 'Resume radio' : 'Retry radio');
+      if (error.name === 'NotAllowedError') {
+        setRadio(false, 'Resume radio', 'Radio playback was blocked. Activate Radio to resume.');
+      } else {
+        reportRadioFailure();
+      }
     }
   );
 }
 
-function setRadio(enabled, label = 'Radio off') {
+function setRadio(enabled, label = 'Radio off', announcement = label) {
   radioEnabled = enabled;
   radioButton.setAttribute('aria-pressed', String(enabled));
-  if (!enabled) showRadioStatus(label);
+  if (!enabled) showRadioStatus(label, announcement);
   syncRadio();
+}
+
+function reportRadioFailure() {
+  setRadio(false, 'Retry radio', 'The radio stream could not play. Activate Radio to retry.');
 }
 
 radioButton.addEventListener('click', () => {
@@ -84,7 +92,7 @@ radioButton.addEventListener('click', () => {
 
 radio.addEventListener('pause', () => {
   if (radioEnabled && radio.paused && !radio.error && !radioPlayAttempt && !hasForegroundAudio()) {
-    setRadio(false, 'Resume radio');
+    setRadio(false, 'Resume radio', 'Radio playback was interrupted. Activate Radio to resume.');
   }
 });
 
@@ -100,7 +108,7 @@ radio.addEventListener('playing', () => {
 });
 
 radio.addEventListener('error', () => {
-  if (radioEnabled) setRadio(false, 'Retry radio');
+  if (radioEnabled) reportRadioFailure();
 });
 
 if (soundtrack) {
