@@ -333,7 +333,7 @@ button.intro-link[data-share-url]{min-height:44px}
 <summary>After the radio call · Episode 1 to Chapter Two</summary>
 <ol class="episode-recap-beats">
 <li id="episode-crossing-clue" tabindex="-1"><strong>The crossing.</strong> After the radio call, a ticket beside a yellow mitten gives La Jefa the next crossing: Berth 9 at <time datetime="00:05">12:05 a.m.</time></li>
-<li><strong>The blackout.</strong> Dread sees the harbor lights go out, then hears a ferry bell. <a class="intro-link" href="#chapter-two-dread-report">Read Dread’s report in The Seal</a>.</li>
+<li id="episode-blackout-clue" tabindex="-1"><strong>The blackout.</strong> Dread sees the harbor lights go out, then hears a ferry bell. <a class="intro-link" href="#chapter-two-dread-report">Read Dread’s report in The Seal</a>.</li>
 <li><strong>The two cases.</strong> Chapter Two opens in a waterfront diner. Connect finds two sealed cases, and his signature appears on both entries. <a class="intro-link" href="#chapter-two-manifest">Read Connect’s manifest</a>.</li>
 </ol>
 <div class="episode-actions">
@@ -457,7 +457,7 @@ button.intro-link[data-share-url]{min-height:44px}
 <p><a class="intro-link" href="#chapter-two-manifest">Inspect the Berth 9 shipment on Connect’s manifest</a></p>
 <button type="button" class="intro-link" data-share-url="#chapter-two-seal" data-share-title="The Seal — Dirty City draft script" data-share-status="seal-share-status">Share The Seal draft</button>
 <p id="seal-share-status" class="watch-note" role="status"></p>
-<p><a class="intro-link" href="#episode-next-watch">Back to the Episode 1 clues</a></p>
+<p><a class="intro-link" href="#episode-blackout-clue">Back to the Episode 1 blackout clue</a></p>
 </details>
 </details>
 <div class="chapter-actions"><a class="intro-link" href="#chapter-two-cold-open">Watch the existing cold open</a><a class="intro-link" href="#connect">Meet Connect</a><a class="intro-link" href="#chapter-whitewake">Meet Whitewake</a><button type="button" class="intro-link" data-share-url="#chapter-two-next-scene" data-share-title="The Duplicate — Dirty City script preview" data-share-status="duplicate-share-status">Share script preview</button></div>
@@ -711,6 +711,7 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
 }
 
 const episodeNextWatch = document.getElementById('episode-next-watch');
+const episodeRecapHashes = ['#episode-next-watch', '#episode-crossing-clue', '#episode-blackout-clue'];
 
 function watchCurrentScene(player, scenes, onSceneChange) {
   let currentScene;
@@ -756,9 +757,9 @@ episodePlayer.addEventListener('ended', () => {
 function openEpisodeRecap({restoreFocusOnly = false} = {}) {
   if (!restoreFocusOnly) episodeNextWatch.open = true;
   const hash = location.hash;
-  const target = hash === '#episode-crossing-clue'
-    ? document.getElementById('episode-crossing-clue')
-    : episodeNextWatch.querySelector('summary');
+  const target = hash === '#episode-next-watch'
+    ? episodeNextWatch.querySelector('summary')
+    : document.getElementById(hash.slice(1));
   requestAnimationFrame(() => {
     if (location.hash !== hash || !episodeNextWatch.open) return;
     if (restoreFocusOnly && ![document.body, target].includes(document.activeElement)) return;
@@ -772,13 +773,13 @@ function openEpisodeRecapFromLink(event) {
   if (location.hash === event.currentTarget.hash) openEpisodeRecap();
 }
 
-for (const link of document.querySelectorAll('a[href="#episode-next-watch"], a[href="#episode-crossing-clue"]')) {
+for (const link of document.querySelectorAll(episodeRecapHashes.map(hash => 'a[href="' + hash + '"]').join(', '))) {
   link.addEventListener('click', openEpisodeRecapFromLink);
 }
 
 function openEpisodeDeepLink({restoreFocusOnly = false} = {}) {
   const hash = location.hash;
-  if (hash === '#episode-next-watch' || hash === '#episode-crossing-clue') {
+  if (episodeRecapHashes.includes(hash)) {
     openEpisodeRecap({restoreFocusOnly});
     return;
   }
@@ -800,7 +801,7 @@ const initialEpisodeHash = location.hash;
 openEpisodeDeepLink();
 window.addEventListener('hashchange', openEpisodeDeepLink);
 // Restore the initial fragment position without replaying its setup.
-if (['#episode-next-watch', '#episode-crossing-clue', '#episode-radio-cue', '#episode-la-jefa-cue'].includes(initialEpisodeHash)) {
+if ([...episodeRecapHashes, '#episode-radio-cue', '#episode-la-jefa-cue'].includes(initialEpisodeHash)) {
   window.addEventListener('pageshow', () => {
     if (location.hash === initialEpisodeHash) openEpisodeDeepLink({restoreFocusOnly: true});
   }, {once: true});
