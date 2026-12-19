@@ -253,12 +253,15 @@ function playIntro(button) {
   const attempt = introVideo.play();
   introPlayAttempt = attempt;
   attempt.catch(error => {
-    if (error.name !== 'NotAllowedError' || introPlayAttempt !== attempt || !introDialog.open
+    if (error.name === 'AbortError' || introPlayAttempt !== attempt || !introDialog.open
         || !introVideo.paused || introVideo.error) return;
     const directLink = document.createElement('a');
     directLink.href = source;
     directLink.textContent = 'Open ' + button.dataset.name + ' intro directly';
-    introPlaybackStatus.replaceChildren('Playback was blocked. Try Play in the video player or ', directLink, '.');
+    const message = error.name === 'NotAllowedError'
+      ? 'Playback was blocked. Try Play in the video player or '
+      : 'Playback could not start. Try Play in the video player or ';
+    introPlaybackStatus.replaceChildren(message, directLink, '.');
   });
 }
 
