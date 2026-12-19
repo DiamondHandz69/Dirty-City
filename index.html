@@ -333,7 +333,7 @@ button.intro-link[data-share-url]{min-height:44px}
 <summary>After the radio call · Episode 1 to Chapter Two</summary>
 <ol class="episode-recap-beats">
 <li id="episode-crossing-clue" tabindex="-1"><strong>The crossing.</strong> After the radio call, a ticket beside a yellow mitten gives La Jefa the next crossing: Berth 9 at <time datetime="00:05">12:05 a.m.</time></li>
-<li><strong>The blackout.</strong> Dread sees the harbor lights go out, then hears a ferry bell. <a class="intro-link" href="#chapter-two-seal">Read Dread’s report in The Seal</a>.</li>
+<li><strong>The blackout.</strong> Dread sees the harbor lights go out, then hears a ferry bell. <a class="intro-link" href="#chapter-two-dread-report">Read Dread’s report in The Seal</a>.</li>
 <li><strong>The two cases.</strong> Chapter Two opens in a waterfront diner. Connect finds two sealed cases, and his signature appears on both entries. <a class="intro-link" href="#chapter-two-manifest">Read Connect’s manifest</a>.</li>
 </ol>
 <div class="episode-actions">
@@ -450,7 +450,7 @@ button.intro-link[data-share-url]{min-height:44px}
 <details id="chapter-two-seal">
 <summary>Continue to The Seal (draft script)</summary>
 <p>Rain taps the diner windows. Connect is still holding his phone when Dread comes over the radio.</p>
-<p><strong>Dread (radio):</strong> “Berth Nine. Everything went dark. Then I heard the ferry bell.”</p>
+<p id="chapter-two-dread-report" tabindex="-1"><strong>Dread (radio):</strong> “Berth Nine. Everything went dark. Then I heard the ferry bell.”</p>
 <p>Connect lifts the case nearest the window onto the round table and checks its seal in the red light. Its metal lip is smooth. He crouches beside the other case. A nick runs under its seal.</p>
 <p><strong>Connect:</strong> “I remember that dent.”</p>
 <p>He takes the scuffed case into the aisle. The other case stays on the table, sealed.</p>
@@ -848,16 +848,17 @@ function openLinkedChapterSection({restoreFocusOnly = false} = {}) {
     });
     return;
   }
-  if (hash === '#chapter-two-seal') {
+  if (hash === '#chapter-two-seal' || hash === '#chapter-two-dread-report') {
     if (!restoreFocusOnly) {
       chapterScript.open = true;
       sealScript.open = true;
     }
-    const summary = sealScript.querySelector('summary');
+    const report = hash === '#chapter-two-dread-report' ? document.getElementById('chapter-two-dread-report') : null;
+    const target = report ?? sealScript.querySelector('summary');
     requestAnimationFrame(() => {
-      if (!canFocus(summary) || !chapterScript.open || !sealScript.open) return;
-      summary.focus({preventScroll: true});
-      sealScript.scrollIntoView({block: 'start'});
+      if (!canFocus(target) || !chapterScript.open || !sealScript.open) return;
+      target.focus({preventScroll: true});
+      (report ?? sealScript).scrollIntoView({block: 'start'});
     });
     return;
   }
@@ -911,7 +912,7 @@ window.addEventListener('hashchange', openLinkedChapterSection);
 
 document.addEventListener('click', event => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
-  const link = event.target.closest?.('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"], a[href="#chapter-two-cold-open"], a[href="#chapter-two-seal"]');
+  const link = event.target.closest?.('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"], a[href="#chapter-two-cold-open"], a[href="#chapter-two-seal"], a[href="#chapter-two-dread-report"]');
   if (!link) return;
   if (episodeNextWatch.contains(link) && !episodePlayer.paused) episodePlayer.pause();
   if (link.hash === '#chapter-two-next-scene') chapterScript.open = true;
