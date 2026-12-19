@@ -145,10 +145,10 @@ for (const video of videos) {
   }
 
   let retryAttempt;
-  let blockedSource;
+  let retryFailureSource;
   video.addEventListener('playing', () => {
     retryAttempt = undefined;
-    blockedSource = undefined;
+    retryFailureSource = undefined;
     clearVideoError();
   });
 
@@ -160,8 +160,8 @@ for (const video of videos) {
   }
 
   function clearVideoError() {
-    if (blockedSource === video.src) return;
-    blockedSource = undefined;
+    if (retryFailureSource === video.src) return;
+    retryFailureSource = undefined;
     videoErrors.get(video)?.remove();
     videoErrors.delete(video);
   }
@@ -171,8 +171,8 @@ for (const video of videos) {
 
   video.addEventListener('error', () => {
     if (!video.getAttribute('src')) return;
-    if (blockedSource !== undefined) {
-      blockedSource = undefined;
+    if (retryFailureSource !== undefined) {
+      retryFailureSource = undefined;
       clearVideoError();
     }
     if (videoErrors.has(video)) return;
@@ -186,18 +186,19 @@ for (const video of videos) {
     retry.textContent = 'Retry playback';
     retry.addEventListener('click', () => {
       video.focus({preventScroll: true});
-      blockedSource = undefined;
+      retryFailureSource = undefined;
       video.load();
       if (position > 0) video.currentTime = position;
       const source = video.src;
       const attempt = video.play();
       retryAttempt = attempt;
       attempt.catch(error => {
-        if (retryAttempt !== attempt || video.src !== source || error.name !== 'NotAllowedError' || !video.paused || video.error) return;
+        if (retryAttempt !== attempt || video.src !== source || error.name === 'AbortError' || !video.paused || video.error) return;
         const currentMessage = videoErrors.get(video);
         if (currentMessage && currentMessage !== message) return;
-        blockedSource = source;
-        message.replaceChildren('Playback was blocked. ', retry, ' ', link);
+        retryFailureSource = source;
+        const failure = error.name === 'NotAllowedError' ? 'Playback was blocked. ' : 'Playback could not restart. ';
+        message.replaceChildren(failure, retry, ' ', link);
         if (!currentMessage) showVideoError(message);
       });
     });
