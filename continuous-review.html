@@ -54,6 +54,7 @@ button[data-start][aria-current="step"]{text-decoration:underline;outline:2px so
 <button type="button" data-frame-step="-1" aria-controls="movie">Previous frame</button>
 <button type="button" data-frame-step="1" aria-controls="movie">Next frame</button>
 </div>
+<p id="review-scene-status" role="status"></p>
 <div class="actions">
 <button type="button" data-start="107.500" data-part-one-only aria-controls="movie" hidden><span>1:47.500</span> · Truck on the dock</button>
 <button type="button" data-start="234.084" data-excerpt-start="0" aria-controls="movie"><span>3:54.084</span> · Yellow mitten</button>
@@ -143,6 +144,7 @@ const manifestDescription = document.getElementById('manifest-description');
 const cueButtons = Array.from(reviewCues.querySelectorAll('button[data-start]'));
 const previousReviewScene = document.getElementById('previous-review-scene');
 const nextReviewScene = document.getElementById('next-review-scene');
+const reviewSceneStatus = document.getElementById('review-scene-status');
 const partOneItems = reviewCues.querySelectorAll('[data-part-one-only]');
 const finaleItems = reviewCues.querySelectorAll('[data-finale-only]');
 const berthExcerptSize = 2146346;
@@ -164,10 +166,15 @@ for (const [control, step] of [[previousReviewScene, -1], [nextReviewScene, 1]])
   control.addEventListener('click', () => {
     const cue = adjacentReviewScene(step);
     if (!cue) return;
-    movie.pause();
-    movie.currentTime = cueStart(cue);
-    updateReviewTime();
+    selectReviewScene(cue);
   });
+}
+
+function selectReviewScene(cue) {
+  movie.pause();
+  movie.currentTime = cueStart(cue);
+  updateReviewTime();
+  reviewSceneStatus.textContent = 'Selected scene: ' + cue.textContent.trim();
 }
 
 function cueStart(button) {
@@ -192,6 +199,7 @@ file.addEventListener('change',()=>{
   const selected=file.files[0];if(!selected)return;
   reviewPosition.hidden = true;
   reviewCues.hidden = true;
+  reviewSceneStatus.textContent = '';
   updateCurrentCue(-1);
   copyReviewStatus.textContent = '';
   seekForm.reset();
@@ -299,8 +307,7 @@ copyReviewTime.addEventListener('click', async () => {
 for (const button of cueButtons) {
   button.addEventListener('click', event => {
     if (reviewCues.hidden || button.hidden) return;
-    movie.pause();
-    movie.currentTime = cueStart(button);
+    selectReviewScene(button);
     if (event.detail === 0) movie.focus({preventScroll: true});
     movie.scrollIntoView({block: 'nearest'});
   });
@@ -393,6 +400,7 @@ movie.addEventListener('error', () => {
   reviewPosition.hidden = true;
   copyReviewStatus.textContent = '';
   reviewCues.hidden = true;
+  reviewSceneStatus.textContent = '';
   updateCurrentCue(-1);
   play.disabled = true;
   full.disabled = true;
