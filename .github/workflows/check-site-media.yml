@@ -40,6 +40,8 @@ jobs:
             /continuous-review.html
             /watch.html
             /scripts/check-site-media.py
+            /assets/movie/*.mp4
+            /assets/movie/*.vtt
           sparse-checkout-cone-mode: false
       - name: Check homepage media and playback targets
         run: python3 scripts/check-site-media.py
