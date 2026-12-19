@@ -423,7 +423,7 @@ if (teaserSound) {
       : isPlayingWithSound(opening) ? 'Mute trailer' : 'Turn trailer sound on';
   };
 
-  for (const event of ['play', 'playing', 'pause', 'ended', 'volumechange', 'error']) {
+  for (const event of ['play', 'playing', 'pause', 'ended', 'volumechange', 'seeked', 'emptied', 'error']) {
     opening.addEventListener(event, updateTeaserSound);
   }
 
