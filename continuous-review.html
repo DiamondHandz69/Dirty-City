@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Dirty City — Continuous Cut Review</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0a0a0c;color:#f4f0ed;font:16px system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 16px}h1{margin:8px 0;font-size:clamp(28px,6vw,48px)}.eyebrow{color:#f26d65;letter-spacing:.14em;font-weight:750;font-size:13px}p{line-height:1.5;color:#c8c5c3}video{display:block;width:100%;max-height:70vh;aspect-ratio:16/9;background:#000;border:1px solid #393435;border-radius:8px}button,input::file-selector-button,a.action{font:inherit;font-weight:700;min-height:44px;padding:12px 16px;border-radius:6px;border:1px solid #a52e29;color:#fff;background:#991f1c}input{display:block;max-width:100%;margin:12px 0}a{color:#ff9c94}a.action{display:inline-flex;align-items:center;text-decoration:none}button:disabled{opacity:.45}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}#status{min-height:3em}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0a0a0c;color:#f4f0ed;font:16px system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 16px}h1{margin:8px 0;font-size:clamp(28px,6vw,48px)}.eyebrow{color:#f26d65;letter-spacing:.14em;font-weight:750;font-size:13px}p{line-height:1.5;color:#c8c5c3}video{display:block;width:100%;max-height:70vh;aspect-ratio:16/9;background:#000;border:1px solid #393435;border-radius:8px}button,input::file-selector-button,a.action{font:inherit;font-weight:700;min-height:44px;padding:12px 16px;border-radius:6px;border:1px solid #a52e29;color:#fff;background:#991f1c}input{display:block;max-width:100%;margin:12px 0}a{color:#ff9c94}a.action{display:inline-flex;align-items:center;text-decoration:none}button:disabled,button[aria-disabled="true"]{opacity:.45}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}#status{min-height:3em}
 main {
   padding-top: calc(24px + env(safe-area-inset-top, 0px));
   padding-right: calc(16px + env(safe-area-inset-right, 0px));
@@ -49,6 +49,8 @@ button[data-start][aria-current="step"]{text-decoration:underline;outline:2px so
 <h2 id="review-cues-title">Review key scenes</h2>
 <p>Choose a scene to pause at the time shown.</p>
 <div class="actions" role="group" aria-label="Review playback controls">
+<button type="button" id="previous-review-scene" aria-controls="movie" aria-disabled="true">Previous scene</button>
+<button type="button" id="next-review-scene" aria-controls="movie" aria-disabled="true">Next scene</button>
 <button type="button" data-frame-step="-1" aria-controls="movie">Previous frame</button>
 <button type="button" data-frame-step="1" aria-controls="movie">Next frame</button>
 </div>
@@ -138,12 +140,35 @@ seekForm.addEventListener('submit', event => {
 });
 const manifestCue = document.getElementById('manifest-cue');
 const manifestDescription = document.getElementById('manifest-description');
-const cueButtons = reviewCues.querySelectorAll('button[data-start]');
+const cueButtons = Array.from(reviewCues.querySelectorAll('button[data-start]'));
+const previousReviewScene = document.getElementById('previous-review-scene');
+const nextReviewScene = document.getElementById('next-review-scene');
 const partOneItems = reviewCues.querySelectorAll('[data-part-one-only]');
 const finaleItems = reviewCues.querySelectorAll('[data-finale-only]');
 const berthExcerptSize = 2146346;
 let isBerthExcerpt = false;
 let currentCue;
+
+function adjacentReviewScene(step) {
+  if (reviewCues.hidden) return;
+  const visibleCues = cueButtons.filter(cue => !cue.hidden);
+  return visibleCues[visibleCues.indexOf(currentCue) + step];
+}
+
+function syncReviewSceneControls() {
+  previousReviewScene.setAttribute('aria-disabled', String(!adjacentReviewScene(-1)));
+  nextReviewScene.setAttribute('aria-disabled', String(!adjacentReviewScene(1)));
+}
+
+for (const [control, step] of [[previousReviewScene, -1], [nextReviewScene, 1]]) {
+  control.addEventListener('click', () => {
+    const cue = adjacentReviewScene(step);
+    if (!cue) return;
+    movie.pause();
+    movie.currentTime = cueStart(cue);
+    updateReviewTime();
+  });
+}
 
 function cueStart(button) {
   return Number(isBerthExcerpt ? button.dataset.excerptStart : button.dataset.start);
@@ -221,16 +246,19 @@ function formatReviewPosition(time) {
 }
 
 function updateCurrentCue(time) {
+  if (reviewCues.hidden) time = -1;
   let nextCue;
   for (const cue of cueButtons) {
     if (cue.hidden) continue;
     if (cueStart(cue) > time) break;
     nextCue = cue;
   }
-  if (nextCue === currentCue) return;
-  currentCue?.removeAttribute('aria-current');
-  currentCue = nextCue;
-  currentCue?.setAttribute('aria-current', 'step');
+  if (nextCue !== currentCue) {
+    currentCue?.removeAttribute('aria-current');
+    currentCue = nextCue;
+    currentCue?.setAttribute('aria-current', 'step');
+  }
+  syncReviewSceneControls();
 }
 
 function updateReviewTime() {
