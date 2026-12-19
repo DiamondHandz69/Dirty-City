@@ -334,6 +334,7 @@ if (canAutoplayTrailer() && typeof IntersectionObserver === 'function') {
     watchingPreview = false;
     observer.disconnect();
     opening.removeEventListener('timeupdate', limitAutomaticPreview);
+    radioButton.removeEventListener('click', handOffPreviewToRadio);
     document.removeEventListener('visibilitychange', updateAutomaticPreview);
     reducedMotion.removeEventListener?.('change', honorPreviewPreferences);
     connection?.removeEventListener?.('change', honorPreviewPreferences);
@@ -346,6 +347,11 @@ if (canAutoplayTrailer() && typeof IntersectionObserver === 'function') {
 
   function limitAutomaticPreview() {
     if (automaticPreview && opening.currentTime >= 10) pauseAutomaticPreview();
+  }
+
+  function handOffPreviewToRadio() {
+    if (automaticPreview) pauseAutomaticPreview();
+    else stopWatchingPreview();
   }
 
   function honorPreviewPreferences() {
@@ -383,6 +389,7 @@ if (canAutoplayTrailer() && typeof IntersectionObserver === 'function') {
   });
 
   document.querySelector('#teaser-sound')?.addEventListener('click', stopWatchingPreview, {once: true});
+  radioButton.addEventListener('click', handOffPreviewToRadio, {once: true});
   opening.addEventListener('timeupdate', limitAutomaticPreview);
   document.addEventListener('visibilitychange', updateAutomaticPreview);
   reducedMotion.addEventListener?.('change', honorPreviewPreferences);
