@@ -747,8 +747,8 @@ watchCurrentScene(episodePlayer, Array.from(document.querySelectorAll('.episode-
 episodePlayer.addEventListener('ended', () => {
   episodeNextWatch.open = true;
   const continuation = document.createElement('a');
-  continuation.href = '#episode-next-watch';
-  continuation.textContent = 'See what happens after the radio call';
+  continuation.href = '#episode-crossing-clue';
+  continuation.textContent = 'Follow La Jefa’s Berth 9 clue';
   continuation.addEventListener('click', openEpisodeRecapFromLink);
   episodeBufferStatus.replaceChildren('Episode 1 preview finished. ', continuation);
 });
