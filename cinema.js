@@ -333,6 +333,7 @@ if (canAutoplayTrailer() && typeof IntersectionObserver === 'function') {
   function stopWatchingPreview() {
     watchingPreview = false;
     observer.disconnect();
+    opening.removeEventListener('timeupdate', limitAutomaticPreview);
     document.removeEventListener('visibilitychange', updateAutomaticPreview);
     reducedMotion.removeEventListener?.('change', honorPreviewPreferences);
     connection?.removeEventListener?.('change', honorPreviewPreferences);
@@ -341,6 +342,10 @@ if (canAutoplayTrailer() && typeof IntersectionObserver === 'function') {
   function pauseAutomaticPreview() {
     stopWatchingPreview();
     if (opening.muted && !opening.paused) opening.pause();
+  }
+
+  function limitAutomaticPreview() {
+    if (automaticPreview && opening.currentTime >= 10) pauseAutomaticPreview();
   }
 
   function honorPreviewPreferences() {
@@ -378,6 +383,7 @@ if (canAutoplayTrailer() && typeof IntersectionObserver === 'function') {
   });
 
   document.querySelector('#teaser-sound')?.addEventListener('click', stopWatchingPreview, {once: true});
+  opening.addEventListener('timeupdate', limitAutomaticPreview);
   document.addEventListener('visibilitychange', updateAutomaticPreview);
   reducedMotion.addEventListener?.('change', honorPreviewPreferences);
   connection?.addEventListener?.('change', honorPreviewPreferences);
@@ -401,7 +407,7 @@ if (teaserSound) {
     }
     teaserSound.textContent = opening.ended
       ? 'Replay trailer with sound'
-      : opening.paused ? 'Play trailer with sound'
+      : opening.paused ? (opening.currentTime > 0.25 ? 'Resume trailer with sound' : 'Play trailer with sound')
       : isPlayingWithSound(opening) ? 'Mute trailer' : 'Turn trailer sound on';
   };
 
