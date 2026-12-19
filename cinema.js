@@ -162,8 +162,13 @@ for (const video of videos) {
 
   function showVideoError(message) {
     const copy = video.nextElementSibling;
-    if (copy?.matches('.feature-copy, .scene-card-copy')) copy.append(message);
-    else video.after(message);
+    if (copy?.matches('.feature-copy, .scene-card-copy')) {
+      const playControl = copy.querySelector('[data-cinema-play]');
+      if (playControl) playControl.after(message);
+      else copy.append(message);
+    } else {
+      video.after(message);
+    }
     videoErrors.set(video, message);
   }
 
