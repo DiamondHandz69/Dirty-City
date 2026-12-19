@@ -577,7 +577,7 @@ function requestCinemaPlayback(player, status, directUrl, linkText, updateLabel)
 
 function watchBuffering(player, playbackStatus, bufferMessage) {
   let bufferTimer;
-  player.addEventListener('waiting', () => {
+  function scheduleBufferingNotice() {
     if (player.paused || bufferTimer || playbackStatus.textContent) return;
     bufferTimer = setTimeout(() => {
       bufferTimer = undefined;
@@ -585,7 +585,9 @@ function watchBuffering(player, playbackStatus, bufferMessage) {
         playbackStatus.textContent = bufferMessage;
       }
     }, 450);
-  });
+  }
+  player.addEventListener('waiting', scheduleBufferingNotice);
+  player.addEventListener('stalled', scheduleBufferingNotice);
   for (const event of ['play', 'playing', 'pause', 'ended', 'seeking', 'emptied', 'error']) {
     player.addEventListener(event, () => {
       clearTimeout(bufferTimer);
