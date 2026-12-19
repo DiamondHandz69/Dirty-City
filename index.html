@@ -833,6 +833,8 @@ const revealChapter = document.getElementById('reveal-chapter');
 const chapterScript = document.getElementById('chapter-two-script');
 const sealScript = document.getElementById('chapter-two-seal');
 const chapterManifest = document.getElementById('chapter-two-manifest');
+const chapterColdOpen = document.getElementById('chapter-two-cold-open');
+const chapterColdOpenPlayer = chapterColdOpen.querySelector('video');
 
 function syncChapterDisclosure() {
   revealChapter.setAttribute('aria-expanded', String(chapterCast.open));
@@ -846,11 +848,10 @@ function openLinkedChapterSection({restoreFocusOnly = false} = {}) {
       document.activeElement === document.body || document.activeElement === target);
   }
   if (hash === '#chapter-two-cold-open') {
-    const video = document.querySelector('#chapter-two-cold-open video');
     requestAnimationFrame(() => {
-      if (!canFocus(video)) return;
-      video.focus({preventScroll: true});
-      video.scrollIntoView({block: 'start'});
+      if (!canFocus(chapterColdOpenPlayer)) return;
+      chapterColdOpenPlayer.focus({preventScroll: true});
+      chapterColdOpenPlayer.scrollIntoView({block: 'start'});
     });
     return;
   }
@@ -921,6 +922,9 @@ document.addEventListener('click', event => {
   const link = event.target.closest?.('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"], a[href="#chapter-two-cold-open"], a[href="#chapter-two-seal"], a[href="#chapter-two-dread-report"]');
   if (!link) return;
   if (episodeNextWatch.contains(link) && !episodePlayer.paused) episodePlayer.pause();
+  if (link.hash !== '#chapter-two-cold-open' && chapterColdOpen.contains(link) && !chapterColdOpenPlayer.paused) {
+    chapterColdOpenPlayer.pause();
+  }
   if (link.hash === '#chapter-two-next-scene') chapterScript.open = true;
   if (location.hash === link.hash) openLinkedChapterSection();
 });
