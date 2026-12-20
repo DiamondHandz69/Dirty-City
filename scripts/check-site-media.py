@@ -261,7 +261,7 @@ def check(homepage, tracked):
             errors.append(f"data-share-url points to missing homepage anchor {share_target}")
         if tag == "a" and "download" in attrs and href:
             media_paths.add(href)
-        for attribute in ("data-cinema-play", "aria-controls", "data-share-status"):
+        for attribute in ("data-cinema-play", "aria-controls", "aria-describedby", "aria-labelledby", "data-share-status"):
             for target in (attrs.get(attribute) or "").split():
                 if target not in ids:
                     errors.append(f"{attribute} points to missing #{target}")
