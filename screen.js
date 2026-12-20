@@ -93,6 +93,15 @@ if (stage) {
 if (dialog) {
   const status = get('dialog p');
   let playAttempt;
+  video.addEventListener('ended', () => {
+    if (!dialog.open || !video.ended || !video.src.endsWith('/dirty-city-episode-1-radio-cut.mp4')) return;
+    const next = document.createElement('a');
+    next.href = 'library.html#episode-next-watch';
+    next.textContent = 'Follow La Jefa’s Berth 9 clue';
+    status.replaceChildren('Episode 1 preview finished. ', next);
+  });
+  video.addEventListener('playing', () => { status.textContent = ''; });
+
   for (const link of document.querySelectorAll('.shelf a')) {
     link.onclick = event => {
       if (!dialog.showModal || event.ctrlKey || event.metaKey) return;
