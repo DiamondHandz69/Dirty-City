@@ -43,8 +43,8 @@ function syncRadio() {
   if (radioEnabled) {
     let label = 'Radio on';
     if (featureHasSound) label = 'Radio paused';
-    else if (radio.paused || radioPlayAttempt) label = 'Loading radio…';
     else if (radioBuffering) label = 'Buffering radio…';
+    else if (radio.paused || radioPlayAttempt) label = 'Loading radio…';
     showRadioStatus(label, featureHasSound ? 'Radio paused while a video or soundtrack plays.' : label);
   }
   if (!radioEnabled || featureHasSound) {
@@ -96,10 +96,15 @@ radio.addEventListener('pause', () => {
   }
 });
 
-radio.addEventListener('waiting', () => {
-  if (radio.paused) return;
+function showRadioBuffering() {
+  if (radio.paused || radio.error) return;
   radioBuffering = true;
   syncRadio();
+}
+
+radio.addEventListener('waiting', showRadioBuffering);
+radio.addEventListener('stalled', () => {
+  if (radio.readyState < radio.HAVE_FUTURE_DATA) showRadioBuffering();
 });
 
 radio.addEventListener('playing', () => {
