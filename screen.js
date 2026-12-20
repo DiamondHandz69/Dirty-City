@@ -92,6 +92,7 @@ if (stage) {
 
 if (dialog) {
   const status = get('dialog p');
+  let playAttempt;
   for (const link of document.querySelectorAll('.shelf a')) {
     link.onclick = event => {
       if (!dialog.showModal || event.ctrlKey || event.metaKey) return;
@@ -102,6 +103,7 @@ if (dialog) {
       get('#guide').href = 'library.html#' + link.dataset.guide;
       get('#open').href = get('#save').href = link.href;
       get('#share').onclick = () => share(link.href, status);
+      video.replaceChildren();
       video.poster = link.querySelector('img').src;
       video.src = link.href;
       const chapters = {'dc-film-feature':'episode-one','cast-reel':'cast-reel'}[link.dataset.guide];
@@ -115,10 +117,17 @@ if (dialog) {
         video.append(track);
       }
       dialog.showModal();
-      video.play().catch(() => { if (dialog.open) status.textContent = 'Tap play to start or open More options.'; });
+      const attempt = video.play();
+      playAttempt = attempt;
+      attempt.catch(error => {
+        if (playAttempt !== attempt || !dialog.open || !video.paused || error.name === 'AbortError') return;
+        status.textContent = 'Tap play to start or open More options.';
+      });
     };
   }
   dialog.onclose = () => {
+    if (dialog.open) return;
+    playAttempt = undefined;
     video.pause();
     video.replaceChildren();
     video.removeAttribute('src');
