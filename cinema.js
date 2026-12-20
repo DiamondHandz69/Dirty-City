@@ -289,8 +289,9 @@ for (const event of ['playing', 'error']) {
 }
 
 for (const trigger of document.querySelectorAll('[data-intro]')) {
+  if (typeof introDialog.showModal !== 'function') break;
+  trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.addEventListener('click', event => {
-    if (typeof introDialog.showModal !== 'function') return;
     if (trigger.tagName === 'A') {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
       event.preventDefault();
