@@ -141,6 +141,10 @@ def check_chapters(label, scene_starts, vtt, duration):
         previous_end > start for (_, previous_end), (start, _) in zip(ranges, ranges[1:])
     ):
         return [f"{label} chapter ranges must have positive lengths and must not overlap"]
+    if ranges[0][0] != 0 or any(
+        previous_end < start for (_, previous_end), (start, _) in zip(ranges, ranges[1:])
+    ):
+        return [f"{label} chapter track must cover playback from 0:00 without gaps"]
     if duration is not None and abs(ranges[-1][1] - duration) > Decimal("0.001"):
         return [f"{label} chapter track ends at {ranges[-1][1]:.3f}s but the MP4 ends at {duration:.3f}s"]
     return []
