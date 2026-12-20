@@ -19,18 +19,30 @@ document.addEventListener('keydown', event => {
 document.addEventListener('click', event => {
   if (!event.target.closest('header')) closeMenu();
 });
+function showRadioFailure() {
+  sound.setAttribute('aria-pressed', 'false');
+  sound.setAttribute('aria-label', 'Radio unavailable. Retry');
+}
+
 sound.onclick = async () => {
   if (!radio.paused) return radio.pause();
   video?.pause();
+  if (radio.error) radio.load();
   try {
     await radio.play();
-  } catch {
-    sound.setAttribute('aria-label', 'Radio unavailable. Retry');
+  } catch (error) {
+    if (error.name !== 'AbortError' && radio.paused) showRadioFailure();
   }
 };
-for (const event of ['playing','pause','error']) {
-  radio.addEventListener(event, () => sound.setAttribute('aria-pressed', String(!radio.paused)));
-}
+radio.addEventListener('playing', () => {
+  if (radio.paused) return;
+  sound.setAttribute('aria-pressed', 'true');
+  sound.setAttribute('aria-label', 'Radio');
+});
+radio.addEventListener('pause', () => {
+  if (radio.paused) sound.setAttribute('aria-pressed', 'false');
+});
+radio.addEventListener('error', showRadioFailure);
 video?.addEventListener('play', () => radio.pause());
 
 async function share(url, status) {
