@@ -347,6 +347,7 @@ if (canAutoplayTrailer() && typeof IntersectionObserver === 'function') {
     opening.removeEventListener('timeupdate', limitAutomaticPreview);
     radioButton.removeEventListener('click', handOffPreviewToRadio);
     document.removeEventListener('visibilitychange', updateAutomaticPreview);
+    window.removeEventListener('hashchange', honorPreviewPreferences);
     reducedMotion.removeEventListener?.('change', honorPreviewPreferences);
     connection?.removeEventListener?.('change', honorPreviewPreferences);
   }
@@ -403,6 +404,7 @@ if (canAutoplayTrailer() && typeof IntersectionObserver === 'function') {
   radioButton.addEventListener('click', handOffPreviewToRadio, {once: true});
   opening.addEventListener('timeupdate', limitAutomaticPreview);
   document.addEventListener('visibilitychange', updateAutomaticPreview);
+  window.addEventListener('hashchange', honorPreviewPreferences);
   reducedMotion.addEventListener?.('change', honorPreviewPreferences);
   connection?.addEventListener?.('change', honorPreviewPreferences);
   const observer = new IntersectionObserver(([entry]) => {
