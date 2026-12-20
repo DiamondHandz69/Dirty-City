@@ -409,7 +409,7 @@ button.intro-link[data-share-url]{min-height:44px}
 <a class="intro-link" href="#chapter-two-manifest">Compare Connect’s signatures</a>
 <a class="intro-link" href="#chapter-two-next-scene">Read The Duplicate script preview</a>
 </div>
-<details>
+<details id="chapter-two-cold-open-notes">
 <summary>Read the scene description</summary>
 <p>Two closed metal cases sit on the tiled floor between empty red diner booths. The camera moves past the scuffed case in the foreground, bringing the second case into focus. Red neon reflects across the floor beneath the windows.</p>
 <p><a class="intro-link" href="#chapter-two-seal">Follow the scuffed case in The Seal draft script</a></p>
@@ -847,6 +847,10 @@ const sealScript = document.getElementById('chapter-two-seal');
 const chapterManifest = document.getElementById('chapter-two-manifest');
 const chapterColdOpen = document.getElementById('chapter-two-cold-open');
 const chapterColdOpenPlayer = chapterColdOpen.querySelector('video');
+const coldOpenNotes = document.getElementById('chapter-two-cold-open-notes');
+coldOpenNotes.addEventListener('toggle', () => {
+  if (coldOpenNotes.open && !chapterColdOpenPlayer.paused) chapterColdOpenPlayer.pause();
+});
 
 function syncChapterDisclosure() {
   revealChapter.setAttribute('aria-expanded', String(chapterCast.open));
