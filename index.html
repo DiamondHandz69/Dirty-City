@@ -38,7 +38,7 @@ html{scroll-padding-top:var(--header-scroll-padding,88px)}
   .episode-actions .intro-link{padding-inline:8px}
 }
 #episode-buffer-status,.cinema-play-status{display:block;margin:0}
-#episode-current-scene:empty{margin:0}
+#episode-current-scene:empty,#cast-reel-now:empty{margin:0}
 button.intro-link[data-share-url]{min-height:44px}
 .share-fallback{overflow-wrap:anywhere}
 .portrait-button{text-decoration:none;text-align:center}
@@ -354,8 +354,8 @@ button.intro-link[data-share-url]{min-height:44px}
 </details>
 </div></article>
 <article class="feature" id="cast-reel" tabindex="-1" aria-labelledby="cast-reel-title">
-<video id="cast-reel-video" controls playsinline preload="none" src="assets/movie/dirty-city-cast-reel.mp4" poster="assets/movie/cast-reel-poster-720.webp" aria-label="Dirty City cast reel"><track kind="chapters" label="Cast reel chapters" srclang="en" src="assets/movie/cast-reel-chapters.vtt" default></video>
-<div class="feature-copy"><h3 id="cast-reel-title">Meet the crew in 81 seconds</h3><p id="cast-reel-now" role="status">Watch all nine character intros in one video.</p><button type="button" class="primary cinema-play" data-cinema-play="cast-reel" aria-controls="cast-reel-video">▶ Play cast reel</button>
+<video id="cast-reel-video" aria-describedby="cast-reel-description" controls playsinline preload="none" src="assets/movie/dirty-city-cast-reel.mp4" poster="assets/movie/cast-reel-poster-720.webp" aria-label="Dirty City cast reel"><track kind="chapters" label="Cast reel chapters" srclang="en" src="assets/movie/cast-reel-chapters.vtt" default></video>
+<div class="feature-copy"><h3 id="cast-reel-title">Meet the crew in 81 seconds</h3><p id="cast-reel-description">Watch all nine character intros in one video.</p><p id="cast-reel-now" class="watch-note" role="status"></p><button type="button" class="primary cinema-play" data-cinema-play="cast-reel" aria-controls="cast-reel-video">▶ Play cast reel</button>
 <details>
 <summary>Jump to a crew intro</summary>
 <ul>
@@ -652,7 +652,6 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
   if (control.dataset.cinemaPlay === 'cast-reel') {
     const cues = Array.from(document.querySelectorAll('[data-cast-reel-start]'));
     const castReelNow = document.getElementById('cast-reel-now');
-    const reelDescription = castReelNow.textContent;
 
     for (const profile of document.querySelectorAll('#cast-reel .cast-reel-profile')) {
       profile.addEventListener('click', event => {
@@ -667,7 +666,7 @@ for (const control of document.querySelectorAll('[data-cinema-play]')) {
       playbackStatus.replaceChildren('Cast reel finished. ', browseIntros);
     });
     watchCurrentScene(player, cues.map(link => ({link, start: Number(link.dataset.castReelStart)})), scene => {
-      castReelNow.textContent = scene ? 'Current intro: ' + scene.textContent : reelDescription;
+      castReelNow.textContent = scene ? 'Current intro: ' + scene.textContent : '';
     });
     for (const cue of cues) {
       cue.addEventListener('click', event => {
