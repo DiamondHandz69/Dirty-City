@@ -204,6 +204,7 @@ for (const video of videos) {
     retry.textContent = 'Retry playback';
     retry.addEventListener('click', () => {
       video.focus({preventScroll: true});
+      video.scrollIntoView({block: 'nearest', behavior: 'auto'});
       retryFailureSource = undefined;
       video.load();
       if (position > 0) video.currentTime = position;
