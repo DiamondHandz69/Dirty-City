@@ -125,7 +125,8 @@ seekForm.addEventListener('submit', event => {
 
   const match = /^(\d+):([0-5]\d(?:\.\d{1,3})?)$/.exec(seekTime.value.trim());
   const time = match ? Number(match[1]) * 60 + Number(match[2]) : NaN;
-  if (!match || time > movie.duration) {
+  // Accept the displayed end time when the media duration rounds up to a millisecond.
+  if (!match || Math.round(time * 1000) > Math.round(movie.duration * 1000)) {
     seekTime.setAttribute('aria-invalid', 'true');
     seekStatus.textContent = match
       ? 'Enter a time within this cut, up to ' + formatReviewPosition(movie.duration) + '.'
@@ -136,8 +137,9 @@ seekForm.addEventListener('submit', event => {
 
   seekTime.removeAttribute('aria-invalid');
   movie.pause();
-  movie.currentTime = time;
-  seekStatus.textContent = 'Selected ' + formatReviewPosition(time) + '.';
+  const position = Math.min(time, movie.duration);
+  movie.currentTime = position;
+  seekStatus.textContent = 'Selected ' + formatReviewPosition(position) + '.';
 });
 const manifestCue = document.getElementById('manifest-cue');
 const manifestDescription = document.getElementById('manifest-description');
