@@ -930,9 +930,11 @@ window.addEventListener('hashchange', openLinkedChapterSection);
 
 document.addEventListener('click', event => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
-  const link = event.target.closest?.('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"], a[href="#chapter-two-cold-open"], a[href="#chapter-two-seal"], a[href="#chapter-two-dread-report"]');
+  const link = event.target.closest?.('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"], a[href="#chapter-two-cold-open"], a[href="#chapter-two-seal"], a[href="#chapter-two-dread-report"], #dc-film-feature a[href="#next-chapter"]');
   if (!link) return;
-  if (episodeNextWatch.contains(link) && !episodePlayer.paused) episodePlayer.pause();
+  if ((episodeNextWatch.contains(link) || link.hash === '#next-chapter') && !episodePlayer.paused) {
+    episodePlayer.pause();
+  }
   if (link.hash !== '#chapter-two-cold-open' && chapterColdOpen.contains(link) && !chapterColdOpenPlayer.paused) {
     chapterColdOpenPlayer.pause();
   }
