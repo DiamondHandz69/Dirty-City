@@ -75,8 +75,10 @@ if (stage) {
     video.focus({preventScroll:true});
   };
   video.onended = () => {
+    const restoreFocus = document.activeElement === video;
     video.load();
     cover();
+    if (restoreFocus) button.focus({preventScroll:true});
   };
   video.onerror = () => {
     if (video.dataset.film && stage.classList.contains('ready')) {
