@@ -105,12 +105,27 @@ if (stage) {
 if (typeof dialog?.showModal === 'function') {
   const status = get('dialog p');
   let playAttempt;
+  const continuations = new Map([
+    ['dirty-city-episode-1-radio-cut.mp4', {
+      message: 'Episode 1 preview finished.',
+      anchor: 'episode-next-watch',
+      label: 'Follow La Jefa’s Berth 9 clue',
+    }],
+    ['dirty-city-episode-2-cold-open.mp4', {
+      message: 'Two Cases finished.',
+      anchor: 'chapter-two-manifest',
+      label: 'Compare the signatures on Connect’s manifest',
+    }],
+  ]);
   video.addEventListener('ended', () => {
-    if (!dialog.open || !video.ended || !video.src.endsWith('/dirty-city-episode-1-radio-cut.mp4')) return;
+    if (!dialog.open || !video.ended) return;
+    const clip = new URL(video.src).pathname.split('/').pop();
+    const continuation = continuations.get(clip);
+    if (!continuation) return;
     const next = document.createElement('a');
-    next.href = 'library.html#episode-next-watch';
-    next.textContent = 'Follow La Jefa’s Berth 9 clue';
-    status.replaceChildren('Episode 1 preview finished. ', next);
+    next.href = 'library.html#' + continuation.anchor;
+    next.textContent = continuation.label;
+    status.replaceChildren(continuation.message + ' ', next);
   });
   video.addEventListener('playing', () => { status.textContent = ''; });
 
