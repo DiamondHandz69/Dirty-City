@@ -239,6 +239,9 @@ def check(homepage, tracked):
     media_paths = set()
 
     for tag, attrs in homepage.tags:
+        if tag == "video" and ("playsinline" not in attrs or "controls" not in attrs):
+            label = attrs.get("id") or attrs.get("src") or "without an ID"
+            errors.append(f"Homepage video {label} needs playsinline and native controls")
         if tag in ("video", "audio", "source", "track", "img", "script") and attrs.get("src"):
             media_paths.add(attrs["src"])
         if tag in ("img", "source") and attrs.get("srcset"):
