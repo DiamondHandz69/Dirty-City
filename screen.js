@@ -128,6 +128,13 @@ if (typeof dialog?.showModal === 'function') {
     status.replaceChildren(continuation.message + ' ', next);
   });
   video.addEventListener('playing', () => { status.textContent = ''; });
+  video.addEventListener('error', () => {
+    if (!dialog.open || !video.error || !video.src) return;
+    const fallback = document.createElement('a');
+    fallback.href = video.src;
+    fallback.textContent = 'Open the MP4 directly';
+    status.replaceChildren('This clip could not play. ', fallback);
+  });
 
   for (const link of document.querySelectorAll('.shelf a[data-guide]')) {
     link.setAttribute('aria-haspopup', 'dialog');
@@ -157,7 +164,7 @@ if (typeof dialog?.showModal === 'function') {
       const attempt = video.play();
       playAttempt = attempt;
       attempt.catch(error => {
-        if (playAttempt !== attempt || !dialog.open || !video.paused || error.name === 'AbortError') return;
+        if (playAttempt !== attempt || !dialog.open || !video.paused || video.error || error.name === 'AbortError') return;
         status.textContent = 'Tap play to start or open More options.';
       });
     };
