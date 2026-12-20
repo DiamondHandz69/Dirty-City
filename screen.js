@@ -102,7 +102,7 @@ if (stage) {
   }
 }
 
-if (dialog) {
+if (typeof dialog?.showModal === 'function') {
   const status = get('dialog p');
   let playAttempt;
   video.addEventListener('ended', () => {
@@ -114,9 +114,10 @@ if (dialog) {
   });
   video.addEventListener('playing', () => { status.textContent = ''; });
 
-  for (const link of document.querySelectorAll('.shelf a')) {
+  for (const link of document.querySelectorAll('.shelf a[data-guide]')) {
+    link.setAttribute('aria-haspopup', 'dialog');
     link.onclick = event => {
-      if (!dialog.showModal || event.ctrlKey || event.metaKey) return;
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
       event.preventDefault();
       status.textContent = '';
       get('details').open = false;
