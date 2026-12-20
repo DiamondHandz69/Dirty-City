@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d10">
+<meta name="description" content="Watch the trailer and 42-second Episode 1 preview, meet all nine crew members, and explore Chapter Two of The Christmas Heist.">
+<link rel="canonical" href="https://dirtycity.xyz/library.html">
+<meta property="og:title" content="Dirty City | The Christmas Heist">
+<meta property="og:image" content="https://dirtycity.xyz/assets/movie/launch-poster.webp"><meta property="og:image:width" content="960"><meta property="og:image:height" content="540"><meta property="og:image:alt" content="Dirty raises a radio in front of concrete steps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dirtycity.xyz/library.html">
+<meta property="og:description" content="Watch the trailer and 42-second Episode 1 preview, meet all nine crew members, and explore Chapter Two of The Christmas Heist.">
+<meta name="twitter:card" content="summary_large_image">
+<title>Dirty City | The Christmas Heist</title>
+<link rel="stylesheet" href="cinema.css?v=heist-embers">
+<script src="cinema.js?v=slow-network" defer></script>
+<style>
+html{scroll-padding-top:var(--header-scroll-padding,88px)}
+:is(.opening,#dc-film-feature,#next-chapter) details > summary{box-sizing:border-box;min-height:44px}
+.episode-scenes{margin:12px 0}
+#episode-next-watch summary{padding-block:12px;font-weight:750}
+.episode-scenes ul{margin:8px 0 0;padding-inline-start:24px}
+.episode-recap-beats{padding-inline-start:24px}
+.episode-recap-beats li+li{margin-block-start:8px}
+#dc-film-feature a[data-episode-start],#cast-reel a[data-cast-reel-start],.opening a[data-trailer-start]{display:inline-flex;align-items:center;min-height:44px;text-align:start}
+#cast-reel a[data-cast-reel-start],.opening a[data-trailer-start]{min-width:44px;padding-inline:8px}
+.cast-reel-profile{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:8px}
+#cast-reel details > summary{box-sizing:border-box;min-height:44px}
+:is(.episode-scenes,#cast-reel,.opening details) a[aria-current="true"]{border-color:var(--red);box-shadow:inset 3px 0 var(--red);text-decoration:underline}
+.episode-scenes li+li{margin-top:8px}
+.episode-scenes li p{margin:0}
+.episode-scenes time,#cast-reel time{font-variant-numeric:tabular-nums}
+.episode-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
+.episode-actions .intro-link{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){
+  .episode-actions{flex-direction:column;align-items:stretch}
+  .episode-actions .intro-link{padding-inline:8px}
+}
+#episode-buffer-status,.cinema-play-status{display:block;margin:0}
+#episode-current-scene:empty,#cast-reel-now:empty{margin:0}
+button.intro-link[data-share-url]{min-height:44px}
+.share-fallback{overflow-wrap:anywhere}
+.portrait-button{text-decoration:none;text-align:center}
+.intro-actions{display:flex;gap:6px;flex:none}
+.intro-actions button{min-height:44px}
+.intro-controls,.trailer-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.intro-controls button,.intro-controls a,.trailer-actions button,.trailer-actions a{min-height:44px}
+.intro-controls a,.trailer-actions a{display:inline-flex;align-items:center}
+.intro-controls [role=status]{margin:0;overflow-wrap:anywhere}
+#teaser-sound-status:empty,#intro-playback-status:empty{margin:0}
+#teaser-sound{padding:7px 12px;background:var(--panel);border:1px solid #785058;font-weight:700}
+.token-emblems{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+.token-emblem{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;background:var(--panel);border:1px solid var(--edge);border-radius:5px;color:var(--ink);font-size:.875rem;font-weight:750}
+.token-emblem svg{flex:none}
+.token-emblems-link{width:fit-content;min-height:44px;text-decoration:none}
+.token-emblems-link:hover .token-emblem{border-color:#ff9c9f}
+
+.dc-soundtrack-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;margin-top:14px}.dc-soundtrack-player{display:block;width:100%;margin-top:16px}@media(max-width:760px){.dc-soundtrack-layout{grid-template-columns:1fr}}
+
+.dc-album-art{position:relative;isolation:isolate;margin:0;overflow:hidden;aspect-ratio:1/1;border:1px solid #6b3b43;border-radius:10px;background:#0a0b10}.dc-album-art img{width:100%;height:100%;display:block;object-fit:cover}.dc-album-art::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(0deg,rgba(4,5,9,.96) 0%,rgba(4,5,9,.72) 18%,transparent 53%);pointer-events:none}.dc-album-art figcaption{position:absolute;z-index:1;left:6%;right:6%;bottom:5%;color:#f5f1e9;text-shadow:0 2px 8px #000}.dc-album-art figcaption small,.dc-album-art figcaption span{display:block;font-size:clamp(10px,1.4vw,14px);letter-spacing:.12em;font-weight:800}.dc-album-art figcaption strong{display:block;font-size:clamp(25px,4.2vw,48px);font-weight:900;letter-spacing:-.035em;line-height:1.03;margin:5px 0}.dc-album-art figcaption span{color:#ff8185}
+</style>
+<style>
+.chapter-cast{margin-top:18px}
+.chapter-cast summary{padding:12px 16px;background:var(--panel);border:1px solid var(--edge);color:var(--ink);font-weight:800}
+.chapter-cast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0;margin:12px 0 0;list-style:none}
+.chapter-cast-grid li{padding:18px;background:var(--panel);border:1px solid var(--edge);border-top:2px solid var(--red)}
+.chapter-cast-grid p:last-child{margin-bottom:0}
+.chapter-cast-grid li:target,
+.episode-recap-beats li:target,
+#chapter-two-dread-report:target{outline:2px solid var(--red);outline-offset:2px}
+.chapter-cast-grid h3 a{color:inherit;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:.15em}
+.chapter-cast-grid h3 a:hover{text-decoration-color:currentColor}
+.chapter-cast-role{font-weight:700}
+</style>
+<style>
+@media (max-width:760px){
+  #cinema .hero-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  #cinema .hero-copy > :not(.eyebrow),#cinema .opening{grid-column:1;min-width:0}
+  #cinema .opening{width:100%}
+  #cinema .hero-lede{max-width:none}
+  #cinema .hero-actions{grid-row:4}
+  #cinema .token-emblems-link{grid-row:5;margin-top:0}
+}
+</style>
+<style>
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.hero-actions > a{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
+.token-panel{padding:clamp(20px,4vw,38px);background:var(--panel);border:1px solid var(--edge);border-top:2px solid var(--red)}
+.token-panel .token-emblems{margin-top:0}
+.token-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin:20px 0 0}
+.token-facts > div{padding:12px 14px;border:1px solid var(--edge)}
+.token-facts dt{font-weight:750}
+.token-facts dd{margin:5px 0 0;color:var(--muted)}
+.launch-hero-label{color:var(--ink)}
+.launch-heading,.launch-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+.launch-heading h2,.launch-status{margin:0}
+.launch-status{padding:4px 10px;border:1px solid #885259;border-radius:4px;color:#ffc1c3;font-size:.875rem;font-weight:750}
+.launch-actions{margin-top:20px}
+.launch-actions a{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
+.launch-share{border:1px solid #a4515b;background:var(--panel);padding:8px 14px;font-weight:750}
+#launch-share-status:empty{display:none}
+#launch-share-status{overflow-wrap:anywhere}
+@media(max-width:420px){.nav{column-gap:8px;row-gap:0;flex-wrap:wrap}.nav-links{gap:8px}.nav-links a,#radio-button{font-size:.8rem}}
+</style>
+<style>
+/* Nine-member cinematic billboard: centered Boss, larger mobile portraits. */
+.cast-banner{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.45fr) repeat(4,minmax(0,1fr));gap:4px}
+.cast-banner .billboard-dirty{box-shadow:inset 0 0 0 2px #f94250}
+.cast-banner .billboard-dirty::before{content:"";position:absolute;inset:0;border:2px solid #f94250;z-index:1;pointer-events:none}
+@media(max-width:760px){
+  .cast-banner{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .cast-banner a,.cast-banner .billboard-dirty{aspect-ratio:1}
+  .cast-banner .banner-country{font-size:clamp(.65rem,2.7vw,.875rem)}
+}
+</style>
+<style>
+.watch-lede{max-width:55ch;margin-bottom:0}
+.watch-menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 20px}
+.watch-menu a{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:78px;padding:12px 14px;border:1px solid var(--edge);border-top:2px solid var(--red);background:linear-gradient(135deg,#29151e,var(--panel));text-decoration:none;overflow-wrap:anywhere}
+.watch-menu a:hover,.watch-menu a:focus-visible{border-color:#ff9c9f;background:#382029}
+.watch-menu small{color:#ff9c9f;font-size:.7rem;font-weight:850;letter-spacing:.075em}
+.watch-menu strong{font-size:.95rem;line-height:1.2}
+#watch .feature+.feature{margin-top:18px}
+#watch .feature video{object-fit:contain}
+.cinema-play{border:0;font:inherit;font-weight:850;margin-top:8px}
+.watch-note{font-size:.8rem;margin-top:10px}
+.scene-heading{margin-top:26px}
+.scene-heading .eyebrow{margin-bottom:6px}
+.scene-library-note{margin:8px 0 0}
+.scene-card{display:flex;flex-direction:column;min-width:0}
+.scene-card-copy{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:16px;gap:8px}
+.scene-card-copy .eyebrow{margin:0;font-size:.72rem}
+.scene-grid .scene-card-copy h3{padding:0}
+.scene-card-copy p{margin:0}
+.scene-card-copy > .intro-link{display:inline-flex;align-items:center;min-height:44px}
+.scene-card-copy .cinema-play{margin-top:auto;align-self:stretch;justify-content:center}
+.scene-card-copy .cinema-play:focus-visible{outline-offset:3px}
+@media(max-width:760px){.watch-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-menu a{min-height:60px;padding:8px 10px;gap:4px}.cinema-play{width:100%;justify-content:center}.scene-grid{grid-template-columns:1fr}}
+</style>
+<style>
+.chapter-teaser{overflow:hidden;border:1px solid #7c3e48;background:radial-gradient(ellipse at 80% 25%,#43202a,var(--panel) 65%);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.chapter-teaser blockquote{margin:22px 0;padding:12px 0 12px 16px;border-left:3px solid var(--red);font-size:clamp(1.05rem,2vw,1.35rem);font-weight:750}
+.chapter-teaser cite{color:var(--muted);font-size:.8rem;font-weight:500}
+.chapter-transmission{min-width:0;min-height:300px;padding:clamp(16px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:repeating-linear-gradient(0deg,#ff7a7a08 0 1px,transparent 1px 5px),radial-gradient(ellipse at center,#401620,#100d10 75%);border-left:1px solid #7c3e48;color:#ffb2ae;font-family:ui-monospace,monospace}
+.transmission-top,.transmission-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.7rem;letter-spacing:.04em}
+.signal-dot::before{content:"";display:inline-block;width:7px;height:7px;background:#fa4c59;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #fa4c59}
+.transmission-center{display:grid;gap:10px;font-size:.8rem;letter-spacing:.12em}
+.transmission-center strong{font-family:Impact,"Arial Black",system-ui,sans-serif;font-size:clamp(54px,8vw,106px);line-height:.78;letter-spacing:-.045em;color:#ffded1;text-shadow:3px 3px #a52f40}
+#intro-dialog{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;scroll-padding-top:6rem}
+#intro-dialog .dialog-head{position:sticky;top:0;z-index:1;background:var(--panel)}
+@media(max-height:560px){
+  #intro-video{max-height:calc(100vh - 152px);max-height:calc(100dvh - 152px)}
+}
+.chapter-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.chapter-actions a:not(.primary){display:inline-flex;min-height:44px;align-items:center;font-weight:750}
+.chapter-note{font-size:.8rem}
+.chapter-manifest table{width:100%;max-width:360px;border-collapse:collapse;text-align:start}
+.chapter-manifest caption{text-align:start;font-weight:750;padding-block:8px}
+.chapter-manifest th,.chapter-manifest td{padding:6px;border-bottom:1px solid var(--edge);text-align:start}
+.chapter-manifest img{display:block;width:100%;max-width:360px;height:auto;margin-block:8px}
+.chapter-count{float:right;color:#ff9c9f;font-size:.75rem;letter-spacing:.08em}
+.chapter-cast-grid{counter-reset:dossier}
+.chapter-cast-grid li{counter-increment:dossier;position:relative;padding-top:32px}
+.chapter-cast-grid li::before{content:"FILE 0" counter(dossier);position:absolute;top:8px;right:12px;color:#ff9c9f;font:700 .7rem ui-monospace,monospace}
+.story-preview-tag{color:#ff9c9f;font-size:.75rem}
+@media(max-width:760px){.chapter-teaser{grid-template-columns:1fr}.chapter-transmission{min-height:240px;border-left:0;border-top:1px solid #7c3e48}.chapter-actions .primary{width:100%;justify-content:center}}
+</style>
+<style>
+#roadmap .project-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+#roadmap .project-grid article{padding:clamp(16px,3vw,28px)}
+.production-steps{list-style:none;margin:20px 0 0;padding:0 0 0 17px;border-left:1px solid #82404a}
+.production-steps li{position:relative;padding:0 0 22px 10px}
+.production-steps li:last-child{padding-bottom:0}
+.production-steps li::before{content:"";position:absolute;left:-22px;top:5px;width:9px;height:9px;border-radius:50%;background:#fa4c59;border:1px solid #ff9c9f}
+.production-state{font-size:.7rem;font-weight:800;letter-spacing:.08em;color:#ffb4aa}
+.production-wip{color:var(--muted)}
+.production-steps h4{font-size:1.1rem;line-height:1.3;margin:5px 0}
+.production-steps p{margin:4px 0}
+.production-steps a{display:inline-flex;align-items:center;min-height:44px;color:#ffb4aa;font-weight:750}
+@media(max-width:760px){#roadmap .project-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="launch-poster.css?v=dirty01">
+<style>
+.city-buttons{max-width:max(35vw,315px)}
+@media(max-width:700px){.city-buttons{max-width:100%}}
+#memes{padding-block:clamp(38px,6vw,94px);background:radial-gradient(ellipse at 15% 65%,#491029,transparent 60%),#100b10;border-top:1px solid var(--edge)}
+#memes h2{font:normal clamp(40px,6vw,88px)/1.2 CityPoster,Impact,sans-serif;transform:skew(-6deg);margin-bottom:26px}
+#memes h2 span{color:#ffce19}
+.mf-grid{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+#memes canvas{width:100%;display:block;border:2px solid #fff3e5;box-shadow:7px 7px #ff2775}
+#memes label,#memes legend{display:block;font-weight:750;margin-bottom:6px}
+#memes input{display:block;width:100%;font:inherit;background:#211821;border:1px solid #866777;color:white;padding:10px 12px;border-radius:5px;margin:5px 0 15px}
+#memes fieldset{border:none;padding:0;margin:0 0 18px;min-width:0}
+#mf-cast{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+#mf-cast button{padding:0;min-height:0;aspect-ratio:1;border:2px solid transparent;border-radius:50%;overflow:hidden;background:#351d27}
+#mf-cast img{width:100%;height:100%;object-fit:cover}
+#mf-cast button[aria-pressed=true]{border-color:#ffce19;box-shadow:0 0 0 2px black,0 0 0 3px #ffce19}
+#mf-name{color:#ffce19}
+.mf-controls{display:flex;gap:10px;flex-wrap:wrap}
+.mf-controls button{border:1px solid #ac858e;background:transparent;padding:11px 16px;font-weight:bold;border-radius:4px}
+#mf-save{background:#ffce19;color:#130a10;border-color:#ffce19}
+#mf-save:disabled{opacity:.5}
+#memes button:hover{filter:brightness(1.2)}
+#memes input:focus-visible{outline:2px solid #ffce19}
+#mf-status{color:var(--muted);margin-bottom:0;font-size:14px}
+@media(max-width:800px){.mf-grid{grid-template-columns:1fr;gap:24px}#memes canvas{max-width:min(100%,48vh);margin:auto}#mf-cast{grid-template-columns:repeat(5,1fr);max-width:320px;gap:9px}.mf-controls button{padding:10px;font-size:15px}}
+</style>
+<style>
+#radio-button{font-size:0;width:44px;height:44px;padding:0}
+#radio-button::before{content:"♫";font-size:20px}
+#radio-button[aria-pressed=true]::before{color:#efbf73}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="header"><nav class="wrap nav" aria-label="Main navigation">
+<a class="brand" href="./">DIRTY<span>CITY</span></a>
+<div class="nav-links"><a href="cinema.html">Cinema</a><a href="crew.html">Crew</a><a href="token.html">$DIRTY</a></div>
+<button type="button" id="radio-button" aria-label="Radio" aria-pressed="false">Radio off</button><span id="radio-status" class="sr-only" role="status"></span>
+</nav></header>
+<script>
+{
+  const header = document.querySelector('.header');
+  const updateScrollPadding = () => {
+    document.documentElement.style.setProperty('--header-scroll-padding', (header.offsetHeight + 12) + 'px');
+  };
+  updateScrollPadding();
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(updateScrollPadding).observe(header);
+  } else {
+    window.addEventListener('resize', updateScrollPadding);
+  }
+}
+</script>
+<main id="main" tabindex="-1">
+<section class="hero" id="cinema" aria-labelledby="hero-title">
+<div class="wrap hero-grid">
+<div class="hero-copy"><p class="eyebrow">DIRTY CITY · SEASON ONE</p><h2 id="hero-title"><span class="heist-christmas">THE CHRISTMAS</span> <em class="heist-ember-title">HEIST</em></h2><p class="hero-lede">An original cinematic crime series. A holiday shipment vanishes, and nine crew members have one night to take it back.</p><div class="hero-actions"><a class="primary" href="#dc-film-feature">Watch Episode 1 preview</a><a href="#cast-reel">Meet the nine</a></div>
+</div>
+<figure class="opening"><video controls playsinline preload="none" src="assets/movie/dirty-city-launch-trailer.mp4" poster="assets/movie/launch-poster.webp" aria-label="The Christmas Heist launch trailer" id="opening" muted></video><figcaption>The Christmas Heist launch trailer</figcaption><div class="trailer-actions"><button type="button" id="teaser-sound" aria-controls="opening">Play trailer with sound</button></div>
+<p id="teaser-sound-status" class="watch-note" role="status"></p>
+<details>
+<summary>Open, download, or share the trailer</summary>
+<div class="trailer-actions"><a class="intro-link" href="assets/movie/dirty-city-launch-trailer.mp4">Open trailer (MP4)</a> <a class="intro-link" href="assets/movie/dirty-city-launch-trailer.mp4" download="Dirty-City-Launch-Trailer.mp4">Download trailer (MP4, 9.3 MB)</a> <button type="button" class="intro-link" data-share-url="#opening" data-share-title="The Christmas Heist trailer | Dirty City" data-share-status="trailer-share-status">Share trailer</button></div>
+<p id="trailer-share-status" class="watch-note" role="status"></p>
+</details>
+<details>
+<summary>Read the trailer’s visual description</summary>
+<ul>
+<li><a href="assets/movie/dirty-city-launch-trailer.mp4#t=0" data-trailer-start="0" aria-controls="opening" aria-label="Play trailer at 0:00, the harbor opening"><time datetime="PT0S">0:00</time></a> — Dark SUVs cross wet roads near the harbor. Dirty steps out of an SUV in a fur-trimmed coat.</li>
+<li><a href="assets/movie/dirty-city-launch-trailer.mp4#t=19" data-trailer-start="19" aria-controls="opening" aria-label="Play trailer at 0:19, Dirty and La Jefa"><time datetime="PT19S">0:19</time></a> — Dirty walks toward the camera in front of concrete steps. The trailer cuts to La Jefa at the wheel behind a rain-streaked window.</li>
+<li><a href="assets/movie/dirty-city-launch-trailer.mp4#t=35" data-trailer-start="35" aria-controls="opening" aria-label="Play trailer at 0:35, the crew montage"><time datetime="PT35S">0:35</time></a> — A rapid montage labels the nine crew members. It shows Dread in a narrow passage, Nadya in a fur coat, Sheikh at an oil field, Connect reading, Tank outside a garage, The Jobber at a table with a case, and Outlaw on a neon street.</li>
+<li><a href="assets/movie/dirty-city-launch-trailer.mp4#t=53" data-trailer-start="53" aria-controls="opening" aria-label="Play trailer at 0:53, the closing title"><time datetime="PT53S">0:53</time></a> — The closing title reads “Dirty City: The Christmas Heist” and “Watch Episode 1.”</li>
+</ul>
+</details>
+</figure>
+</div>
+</section>
+
+<div class="wrap cast-banner" aria-label="The nine Dirty City crew members">
+<a href="#nadya" class="billboard-nadya"><img src="assets/crew/realistic/nadya.webp" srcset="assets/crew/billboard/nadya.webp 384w, assets/crew/realistic/nadya.webp 720w" sizes="(max-width: 760px) calc(33.33vw - 13px), (max-width: 1248px) calc(10.58vw - 8px), 124px" width="720" height="720" loading="lazy" decoding="async" alt=""><span>Nadya<small class="banner-country">Russia</small></span></a>
+<a href="#dread" class="billboard-dread"><img src="assets/crew/realistic/dread.webp" srcset="assets/crew/billboard/dread.webp 384w, assets/crew/realistic/dread.webp 720w" sizes="(max-width: 760px) calc(33.33vw - 13px), (max-width: 1248px) calc(10.58vw - 8px), 124px" width="720" height="720" loading="lazy" decoding="async" alt=""><span>Dread<small class="banner-country">Jamaica</small></span></a>
+<a href="#la-jefa" class="billboard-la-jefa"><img src="assets/crew/realistic/la-jefa.webp" srcset="assets/crew/billboard/la-jefa.webp 384w, assets/crew/realistic/la-jefa.webp 720w" sizes="(max-width: 760px) calc(33.33vw - 13px), (max-width: 1248px) calc(10.58vw - 8px), 124px" width="720" height="720" loading="lazy" decoding="async" alt=""><span>La Jefa<small class="banner-country">Mexico</small></span></a>
+<a href="#connect" class="billboard-connect"><img src="assets/crew/realistic/connect.webp" srcset="assets/crew/billboard/connect.webp 384w, assets/crew/realistic/connect.webp 720w" sizes="(max-width: 760px) calc(33.33vw - 13px), (max-width: 1248px) calc(10.58vw - 8px), 124px" width="720" height="720" loading="lazy" decoding="async" alt=""><span>Connect<small class="banner-country">China</small></span></a>
+<a href="#dirty" class="billboard-dirty"><img src="assets/crew/realistic/dirty.webp" srcset="assets/crew/billboard/dirty.webp 384w, assets/crew/realistic/dirty.webp 720w" sizes="(max-width: 760px) calc(33.33vw - 13px), (max-width: 1248px) calc(15.35vw - 12px), 179px" width="720" height="720" loading="lazy" decoding="async" alt=""><span>Dirty<small class="banner-country">Colombia</small></span></a>
+<a href="#tank" class="billboard-tank"><img src="assets/crew/realistic/tank.webp" srcset="assets/crew/billboard/tank.webp 384w, assets/crew/realistic/tank.webp 720w" sizes="(max-width: 760px) calc(33.33vw - 13px), (max-width: 1248px) calc(10.58vw - 8px), 124px" width="720" height="720" loading="lazy" decoding="async" alt=""><span>Tank<small class="banner-country">USA</small></span></a>
+<a href="#sheikh" class="billboard-sheikh"><img src="assets/crew/realistic/sheikh-oil.webp" srcset="assets/crew/billboard/sheikh-oil.webp 384w, assets/crew/realistic/sheikh-oil.webp 720w" sizes="(max-width: 760px) calc(33.33vw - 13px), (max-width: 1248px) calc(10.58vw - 8px), 124px" width="720" height="720" loading="lazy" decoding="async" alt=""><span>Sheikh<small class="banner-country">Middle East</small></span></a>
+<a href="#the-jobber" class="billboard-the-jobber"><img src="assets/crew/realistic/the-jobber.webp" srcset="assets/crew/billboard/the-jobber.webp 384w, assets/crew/realistic/the-jobber.webp 720w" sizes="(max-width: 760px) calc(33.33vw - 13px), (max-width: 1248px) calc(10.58vw - 8px), 124px" width="720" height="720" loading="lazy" decoding="async" alt=""><span>The Jobber<small class="banner-country">Nigeria</small></span></a>
+<a href="#outlaw" class="billboard-outlaw"><img src="assets/crew/realistic/outlaw.webp" srcset="assets/crew/billboard/outlaw.webp 384w, assets/crew/realistic/outlaw.webp 720w" sizes="(max-width: 760px) calc(33.33vw - 13px), (max-width: 1248px) calc(10.58vw - 8px), 124px" width="720" height="720" loading="lazy" decoding="async" alt=""><span>Outlaw<small class="banner-country">USA</small></span></a>
+</div>
+<section class="wrap section" id="watch" aria-labelledby="watch-title">
+<div class="section-head"><p class="eyebrow">DIRTY CITY CINEMA · SEASON ONE</p><h2 id="watch-title">Watch the heist</h2><p class="watch-lede">Enter the city, meet the crew, and follow the story. All available films play here.</p></div>
+<nav class="watch-menu" aria-label="Film and soundtrack">
+<a href="#opening"><small>TRAILER</small><strong>The Christmas Heist</strong></a>
+<a href="#dc-film-feature"><small>42-SECOND EPISODE PREVIEW</small><strong>The radio cut</strong></a>
+<a href="#cast-reel"><small>CAST REEL</small><strong>Meet all nine</strong></a>
+<a href="#scene-library"><small>SCENES</small><strong>Explore the footage</strong></a>
+<a href="#chapter-two-cold-open"><small>CHAPTER TWO</small><strong>Two Cases</strong></a>
+<a href="#soundtrack"><small>SOUNDTRACK</small><strong>Last Ferry Out</strong></a>
+</nav>
+<article class="feature" id="dc-film-feature" tabindex="-1" aria-labelledby="episode-one-title"><video id="episode-one-video" aria-describedby="episode-one-video-description" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist Episode 1 radio cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt?v=radio-reply" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3 id="episode-one-title">The radio cut</h3><p id="episode-one-video-description">The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature" aria-controls="episode-one-video">▶ Play Episode 1 preview</button><span id="episode-buffer-status" class="watch-note" role="status"></span><p id="episode-current-scene" class="watch-note" role="status"></p><p class="watch-note">42-second preview · Full episode in production</p>
+<div class="episode-actions">
+<a class="intro-link" id="episode-radio-cue" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=24.8" data-episode-start="24.8" aria-controls="episode-one-video">Play the radio exchange</a>
+<a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=32.938" data-episode-start="32.938" aria-controls="episode-one-video">Play La Jefa’s reply</a>
+<a class="intro-link" id="episode-recap-link" href="#episode-next-watch">Read what happens next</a>
+</div>
+<details class="episode-scenes">
+<summary>Jump to an Episode 1 scene</summary>
+<ul>
+<li><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=0" data-episode-start="0" aria-controls="episode-one-video">Dirty arrives</a> <time datetime="PT0S">0:00</time><p>An SUV pulls up on a neon-lit street. Dirty steps out in a fur-trimmed coat.</p></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=7.521" data-episode-start="7.521" aria-controls="episode-one-video">The convoy</a> <time datetime="PT7.521S">0:07</time><p>Two SUVs flank a cargo truck. Flames erupt at the warehouse behind them.</p></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=17.688" data-episode-start="17.688" aria-controls="episode-one-video">The escape</a> <time datetime="PT17.688S">0:17</time><p>An SUV races past the warehouse and disappears into a tunnel.</p></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=25.021" data-episode-start="25.021" aria-controls="episode-one-video">Dirty's radio call</a> <time datetime="PT25.021S">0:25</time><p>Dirty lifts his radio.</p></li>
+<li><a class="intro-link" id="episode-la-jefa-cue" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=32.938" data-episode-start="32.938" aria-controls="episode-one-video">La Jefa's reply</a> <time datetime="PT32.938S">0:32</time><p>La Jefa answers from behind a rain-streaked windshield.</p>
+<button type="button" class="intro-link" data-share-url="#episode-la-jefa-cue" data-share-title="La Jefa’s reply | Dirty City" data-share-status="episode-la-jefa-share-status">Share La Jefa’s reply</button><p id="episode-la-jefa-share-status" class="watch-note" role="status"></p></li>
+</ul>
+</details>
+<details id="episode-next-watch" class="watch-note">
+<summary>After the radio call · Episode 1 to Chapter Two</summary>
+<p>The Episode 1 preview ends with La Jefa’s reply. The next clue is the Berth 9 crossing.</p>
+<ol class="episode-recap-beats">
+<li id="episode-crossing-clue" tabindex="-1"><strong>The crossing.</strong> After the radio call, a ticket beside a yellow mitten gives La Jefa the next crossing: Berth 9 at <time datetime="00:05">12:05 a.m.</time></li>
+<li id="episode-blackout-clue" tabindex="-1"><strong>The blackout.</strong> At Berth 9, Dread sees the harbor lights go out, then hears a ferry bell.
+<div class="episode-actions"><a class="intro-link" href="#chapter-two-dread-report">Read Dread’s report in The Seal</a></div>
+</li>
+<li><strong>The two cases.</strong> Chapter Two opens in a waterfront diner. Connect finds two sealed cases, and his signature appears on both entries.
+<div class="episode-actions"><a class="intro-link" href="#chapter-two-manifest">Read Connect’s manifest</a></div>
+</li>
+</ol>
+<div class="episode-actions">
+<a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=24.8" data-episode-start="24.8" aria-controls="episode-one-video">Replay the radio exchange</a>
+<a class="intro-link" href="#dc-film-feature">Back to the Episode 1 player</a>
+<a class="intro-link" href="#chapter-two-cold-open">Watch the Chapter Two cold open</a><a class="intro-link" href="#chapter-two-next-scene">Read the next Chapter Two scene</a>
+<button type="button" class="intro-link" data-share-url="#episode-next-watch" data-share-title="After the radio call | Dirty City" data-share-status="episode-next-share-status">Share the story recap</button>
+<button type="button" class="intro-link" data-share-url="#episode-crossing-clue" data-share-title="The Berth 9 crossing clue | Dirty City" data-share-status="episode-next-share-status">Share the Berth 9 clue</button>
+</div>
+<p id="episode-next-share-status" class="watch-note" role="status"></p>
+</details>
+<a class="intro-link" href="#next-chapter">Read the Chapter Two preview</a>
+<details>
+<summary>Open, download, or share the Episode 1 preview</summary>
+<div class="episode-actions"><button type="button" class="intro-link" data-share-url="#dc-film-feature" data-share-title="The Christmas Heist — Episode 1 preview | Dirty City" data-share-status="episode-share-status">Share Episode 1 preview</button><button type="button" class="intro-link" data-share-url="#episode-radio-cue" data-share-title="Dirty and La Jefa’s radio exchange | Dirty City" data-share-status="episode-share-status">Share radio exchange</button><a class="intro-link" id="episode-open-mp4" href="assets/movie/dirty-city-episode-1-radio-cut.mp4">Open Episode 1 preview (MP4)</a><a class="intro-link" id="episode-download-mp4" href="assets/movie/dirty-city-episode-1-radio-cut.mp4" download="Dirty-City-Episode-1-Preview.mp4">Download Episode 1 preview (MP4, 7.4 MB)</a></div><p id="episode-share-status" role="status" class="watch-note"></p>
+</details>
+</div></article>
+<article class="feature" id="cast-reel" tabindex="-1" aria-labelledby="cast-reel-title">
+<video id="cast-reel-video" aria-describedby="cast-reel-description" controls playsinline preload="none" loading="lazy" src="assets/movie/dirty-city-cast-reel.mp4" poster="assets/movie/cast-reel-poster-720.webp" aria-label="Dirty City cast reel"><track kind="chapters" label="Cast reel chapters" srclang="en" src="assets/movie/cast-reel-chapters.vtt" default></video>
+<div class="feature-copy"><h3 id="cast-reel-title">Meet the crew in 81 seconds</h3><p id="cast-reel-description">Watch all nine character intros in one video.</p><p id="cast-reel-now" class="watch-note" role="status"></p><button type="button" class="primary cinema-play" data-cinema-play="cast-reel" aria-controls="cast-reel-video">▶ Play cast reel</button>
+<details>
+<summary>Jump to a crew intro</summary>
+<ul>
+<li><a class="intro-link" href="assets/movie/dirty-city-cast-reel.mp4#t=0.000" data-cast-reel-start="0.000" aria-controls="cast-reel-video">Dirty</a> <time datetime="PT0.000S">0:00</time> <a class="intro-link cast-reel-profile" href="#dirty" aria-label="View Dirty’s profile">Profile</a></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-cast-reel.mp4#t=7.480" data-cast-reel-start="7.480" aria-controls="cast-reel-video">La Jefa</a> <time datetime="PT7.480S">0:07</time> <a class="intro-link cast-reel-profile" href="#la-jefa" aria-label="View La Jefa’s profile">Profile</a></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-cast-reel.mp4#t=17.480" data-cast-reel-start="17.480" aria-controls="cast-reel-video">Dread</a> <time datetime="PT17.480S">0:17</time> <a class="intro-link cast-reel-profile" href="#dread" aria-label="View Dread’s profile">Profile</a></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-cast-reel.mp4#t=27.480" data-cast-reel-start="27.480" aria-controls="cast-reel-video">Nadya</a> <time datetime="PT27.480S">0:27</time> <a class="intro-link cast-reel-profile" href="#nadya" aria-label="View Nadya’s profile">Profile</a></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-cast-reel.mp4#t=37.480" data-cast-reel-start="37.480" aria-controls="cast-reel-video">Sheikh</a> <time datetime="PT37.480S">0:37</time> <a class="intro-link cast-reel-profile" href="#sheikh" aria-label="View Sheikh’s profile">Profile</a></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-cast-reel.mp4#t=45.396" data-cast-reel-start="45.396" aria-controls="cast-reel-video">Connect</a> <time datetime="PT45.396S">0:45</time> <a class="intro-link cast-reel-profile" href="#connect" aria-label="View Connect’s profile">Profile</a></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-cast-reel.mp4#t=53.313" data-cast-reel-start="53.313" aria-controls="cast-reel-video">Tank</a> <time datetime="PT53.313S">0:53</time> <a class="intro-link cast-reel-profile" href="#tank" aria-label="View Tank’s profile">Profile</a></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-cast-reel.mp4#t=63.313" data-cast-reel-start="63.313" aria-controls="cast-reel-video">The Jobber</a> <time datetime="PT63.313S">1:03</time> <a class="intro-link cast-reel-profile" href="#the-jobber" aria-label="View The Jobber’s profile">Profile</a></li>
+<li><a class="intro-link" href="assets/movie/dirty-city-cast-reel.mp4#t=73.313" data-cast-reel-start="73.313" aria-controls="cast-reel-video">Outlaw</a> <time datetime="PT73.313S">1:13</time> <a class="intro-link cast-reel-profile" href="#outlaw" aria-label="View Outlaw’s profile">Profile</a></li>
+</ul>
+</details>
+<details>
+<summary>Open, download, or share the cast reel</summary>
+<div class="episode-actions">
+<a class="intro-link" id="cast-reel-open-mp4" href="assets/movie/dirty-city-cast-reel.mp4">Open cast reel (MP4)</a>
+<a class="intro-link" id="cast-reel-download-mp4" href="assets/movie/dirty-city-cast-reel.mp4" download="Dirty-City-Cast-Reel.mp4">Download cast reel (MP4, 10.6 MB)</a>
+<button type="button" class="intro-link" data-share-url="#cast-reel" data-share-title="Dirty City cast reel" data-share-status="cast-reel-share-status">Share cast reel</button>
+</div>
+<p id="cast-reel-share-status" role="status" class="watch-note"></p>
+</details>
+</div>
+</article>
+<div class="scene-heading" id="scene-library" tabindex="-1" role="group" aria-labelledby="scene-library-title"><p class="eyebrow">FROM THE FILM</p><h3 id="scene-library-title">Scene collection</h3><p class="scene-library-note">Three scenes from the Dirty City universe. Choose a scene to watch with sound, right here.</p></div>
+<div class="scene-grid"><article id="the-convoy-final" class="scene-card"><video id="the-convoy-final-video" controls playsinline preload="none" loading="lazy" poster="assets/movie/the-convoy-final-poster.webp" src="assets/movie/the-convoy-final.mp4#t=0.1" aria-label="The Convoy"></video><div class="scene-card-copy"><p class="eyebrow">SCENE 01</p><h3>The Convoy</h3><p>The shipment sets the night in motion.</p><button type="button" class="primary cinema-play" data-cinema-play="the-convoy-final" aria-controls="the-convoy-final-video">▶ Play The Convoy</button><a class="intro-link" href="assets/movie/the-convoy-final.mp4#t=0.1">Open The Convoy (MP4)</a></div></article>
+<article id="the-escape-final" class="scene-card"><video id="the-escape-final-video" controls playsinline preload="none" loading="lazy" poster="assets/movie/the-escape-final-poster.webp" src="assets/movie/the-escape-final.mp4#t=0.1" aria-label="The Escape"></video><div class="scene-card-copy"><p class="eyebrow">SCENE 02</p><h3>The Escape</h3><p>The crew faces the fallout as the escape unfolds.</p><button type="button" class="primary cinema-play" data-cinema-play="the-escape-final" aria-controls="the-escape-final-video">▶ Play The Escape</button><a class="intro-link" href="assets/movie/the-escape-final.mp4#t=0.1">Open The Escape (MP4)</a></div></article>
+<article id="the-boss-final" class="scene-card"><video id="the-boss-final-video" controls playsinline preload="none" loading="lazy" src="assets/movie/the-boss-final.mp4" poster="assets/crew/realistic/dirty.webp" aria-label="The Boss"></video><div class="scene-card-copy"><p class="eyebrow">SCENE 03</p><h3>The Boss</h3><p>Meet Dirty, the man at the center of the heist.</p><button type="button" class="primary cinema-play" data-cinema-play="the-boss-final" aria-controls="the-boss-final-video">▶ Play The Boss</button><a class="intro-link" href="assets/movie/the-boss-final.mp4">Open The Boss (MP4)</a></div></article></div>
+</section>
+<section class="wrap section" id="next-chapter" aria-labelledby="next-chapter-title">
+<div class="feature chapter-teaser">
+<div class="feature-copy">
+<p class="eyebrow">Chapter 02 · Story preview</p>
+<h2 id="next-chapter-title" tabindex="-1">The Missing Cargo</h2>
+<p>After the Berth 9 blackout, Connect finds his signature on both entries of the missing shipment’s manifest. A distress call from inside a sealed terminal brings Whitewake over the harbor.</p>
+<blockquote>“Connect, I found your cargo. It just asked for you by name.”<br><cite>Whitewake, over the radio</cite></blockquote>
+<div class="chapter-actions"><a class="primary" href="#chapter-cast" id="reveal-chapter" aria-controls="chapter-cast">Meet the next nine</a><a class="intro-link" href="assets/movie/connect-intro-cinematic.mp4" data-intro="connect-intro-cinematic" data-name="CONNECT" data-poster="assets/crew/realistic/connect.webp">Watch Connect’s intro</a><button type="button" class="intro-link" data-share-url="#next-chapter" data-share-title="The Missing Cargo — Chapter Two preview | Dirty City" data-share-status="chapter-share-status">Share Chapter Two preview</button></div><p class="chapter-note">Story preview · Chapter Two in production</p><p id="chapter-share-status" role="status" class="chapter-note"></p>
+</div>
+<div class="chapter-transmission" aria-label="Fictional story transmission: harbor blackout, missing cargo, unknown distress signal"><div class="transmission-top"><span>DIRTY CITY // 02</span><span class="signal-dot">SIGNAL LOST</span></div><div class="transmission-center"><span>HARBOR DISTRICT</span><strong>BLACK<br>OUT.</strong><span>INCOMING DISTRESS CALL</span></div><div class="transmission-bottom"><span>MANIFEST / 02</span><span>STATUS: UNKNOWN</span></div></div>
+</div>
+<article class="feature" id="chapter-two-cold-open">
+<video id="chapter-two-cold-open-video" aria-describedby="chapter-two-cold-open-description" controls playsinline preload="none" loading="lazy" poster="assets/movie/chapter-two-cold-open-poster.webp" src="assets/movie/dirty-city-episode-2-cold-open.mp4" aria-label="The Missing Cargo cold open"></video>
+<div class="feature-copy"><p class="eyebrow">Chapter Two footage · 8 seconds</p><h3>Two Cases</h3><p id="chapter-two-cold-open-description">After the harbor blackout, two identical cases turn up in an empty waterfront diner.</p><button type="button" class="primary cinema-play" data-cinema-play="chapter-two-cold-open" aria-controls="chapter-two-cold-open-video">▶ Play cold open</button>
+<div class="chapter-actions">
+<a class="intro-link" href="#chapter-two-manifest">Compare Connect’s signatures</a>
+<a class="intro-link" href="#chapter-two-next-scene">Read The Duplicate script preview</a>
+</div>
+<details id="chapter-two-cold-open-notes">
+<summary>Read the scene description</summary>
+<p>Two closed metal cases sit on the tiled floor between empty red diner booths. The camera moves past the scuffed case in the foreground, bringing the second case into focus. Red neon reflects across the floor beneath the windows.</p>
+<p><a class="intro-link" href="#chapter-two-seal">Follow the scuffed case in The Seal draft script</a></p>
+</details>
+<details>
+<summary>Open, download, or share the cold open</summary>
+<div class="episode-actions" role="group" aria-label="Cold open sharing and MP4 options">
+<button type="button" class="intro-link" data-share-url="#chapter-two-cold-open" data-share-title="Two Cases — Chapter Two cold open | Dirty City" data-share-status="cold-open-share-status">Share cold open</button>
+<a class="intro-link" href="assets/movie/dirty-city-episode-2-cold-open.mp4">Open cold open (MP4)</a>
+<a class="intro-link" href="assets/movie/dirty-city-episode-2-cold-open.mp4" download="Dirty-City-Two-Cases.mp4">Download cold open (MP4, 1.0 MB)</a>
+</div>
+<p id="cold-open-share-status" role="status" class="watch-note"></p>
+</details>
+</div>
+</article>
+<article class="token-panel" id="chapter-two-next-scene" style="margin-top:18px" aria-labelledby="chapter-two-next-title">
+<p class="eyebrow">Chapter 02 · Script preview · Footage in production</p>
+<h3 id="chapter-two-next-title">The Duplicate</h3>
+<p>Minutes after the blackout, Connect steps into the waterfront diner. Rain runs down the windows. Two identical cases wait beneath the red neon. On his phone, the missing shipment's manifest shows his signature twice.</p>
+<details id="chapter-two-manifest" class="chapter-manifest">
+<summary>Inspect Connect’s manifest</summary>
+<table>
+<caption>Shipment B09-118 · Berth 09</caption>
+<thead><tr><th scope="col">Cargo</th><th scope="col">Signature</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sealed case<br>B09-118 / A</th><td>Connect</td></tr>
+<tr><th scope="row">Sealed case<br>B09-118 / B</th><td>Connect</td></tr>
+</tbody>
+</table>
+<img src="production/props/duplicate-manifest.svg" width="900" height="1100" loading="lazy" decoding="async" alt="Freight manifest prop showing two identical handwritten signatures.">
+<div class="chapter-actions">
+<a class="intro-link" href="production/props/duplicate-manifest.svg">Open the full-size manifest</a>
+<button type="button" class="intro-link" data-share-url="#chapter-two-manifest" data-share-title="Connect’s manifest | Dirty City" data-share-status="manifest-share-status">Share Connect’s manifest</button>
+</div>
+<p id="manifest-share-status" class="watch-note" role="status"></p>
+<div class="chapter-actions">
+<a class="intro-link" href="#chapter-two-seal">Follow the scuffed case in The Seal</a>
+<a class="intro-link" href="#episode-crossing-clue">Revisit the Berth 9 crossing clue</a>
+</div>
+</details>
+<details id="chapter-two-script">
+<summary>Read the next scene</summary>
+<p><strong>Whitewake (radio):</strong> “Connect, I'm over the harbor. Every light is out.”</p>
+<p><strong>Connect:</strong> “I'm looking at two cases. I only signed for one.”</p>
+<p><strong>Whitewake (radio):</strong> “Then who's on the other end of this call?”</p>
+<p>Connect stops beside the window. In the reflection, a figure stands outside the diner. He turns. The street is empty. His phone lights up with an incoming call from Dirty.</p>
+<p><strong>Dirty (phone):</strong> “Tell me you haven't opened them.”</p>
+<p><em>Cut to black. The Missing Cargo continues.</em></p>
+<details id="chapter-two-seal">
+<summary>Continue to The Seal (draft script)</summary>
+<p>Rain taps the diner windows. Connect is still holding his phone when Dread comes over the radio.</p>
+<p id="chapter-two-dread-report" tabindex="-1"><strong>Dread (radio):</strong> “Berth Nine. Everything went dark. Then I heard the ferry bell.”</p>
+<div class="chapter-actions">
+<button type="button" class="intro-link" data-share-url="#chapter-two-dread-report" data-share-title="Dread’s Berth 9 blackout report | Dirty City" data-share-status="dread-report-share-status">Share Dread’s blackout report</button>
+</div>
+<p id="dread-report-share-status" class="watch-note" role="status"></p>
+<p>Connect lifts the case nearest the window onto the round table and checks its seal in the red light. Its metal lip is smooth. He crouches beside the other case. A nick runs under its seal.</p>
+<p><strong>Connect:</strong> “I remember that dent.”</p>
+<p>He takes the scuffed case into the aisle. The other case stays on the table, sealed.</p>
+<p><a class="intro-link" href="#chapter-two-manifest">Inspect the Berth 9 shipment on Connect’s manifest</a></p>
+<button type="button" class="intro-link" data-share-url="#chapter-two-seal" data-share-title="The Seal — Dirty City draft script" data-share-status="seal-share-status">Share The Seal draft</button>
+<p id="seal-share-status" class="watch-note" role="status"></p>
+<p><a class="intro-link" href="#episode-blackout-clue">Back to the Episode 1 blackout clue</a></p>
+</details>
+</details>
+<div class="chapter-actions"><a class="intro-link" href="#chapter-two-cold-open">Watch the existing cold open</a><a class="intro-link" href="#connect">Meet Connect</a><a class="intro-link" href="#chapter-whitewake">Meet Whitewake</a><button type="button" class="intro-link" data-share-url="#chapter-two-next-scene" data-share-title="The Duplicate — Dirty City script preview" data-share-status="duplicate-share-status">Share script preview</button></div>
+<p id="duplicate-share-status" class="watch-note" role="status"></p>
+<p class="chapter-note">Written story preview, not a finished film clip.</p>
+</article>
+<details class="chapter-cast" id="chapter-cast">
+<summary>Reveal the nine new characters <span class="chapter-count">09 FILES</span></summary>
+<ul class="chapter-cast-grid">
+<li id="chapter-whitewake"><p class="eyebrow">Canada</p><h3><a href="#chapter-whitewake">Whitewake</a></h3><p class="chapter-cast-role">Elias Kalluk · The Pilot</p><p>A distress call from a sealed terminal brings his rescue helicopter into the blackout.</p></li>
+<li id="chapter-black-tide"><p class="eyebrow">Portugal</p><h3><a href="#chapter-black-tide">Black Tide</a></h3><p class="chapter-cast-role">Inês Vale · The Salvage Captain</p><p>A burning freighter bears the name of the ship she watched sink six years ago.</p></li>
+<li id="chapter-floodline"><p class="eyebrow">India</p><h3><a href="#chapter-floodline">Floodline</a></h3><p class="chapter-cast-role">Anika Rao · The Demolition Chief</p><p>She calls off the implosion when someone starts hammering from a floor missing from the blueprints.</p></li>
+<li id="chapter-railkey"><p class="eyebrow">Poland</p><h3><a href="#chapter-railkey">Railkey</a></h3><p class="chapter-cast-role">Marek Wrona · The Freight Engineer</p><p>His missing brother’s voice comes over the radio of a runaway freight train.</p></li>
+<li id="chapter-nightframe"><p class="eyebrow">South Korea</p><h3><a href="#chapter-nightframe">Nightframe</a></h3><p class="chapter-cast-role">Han Seo-jin · The Aerial Camera Operator</p><p>Her camera catches the cargo transfer seconds before the dock lights go out.</p></li>
+<li id="chapter-mirrorglass"><p class="eyebrow">Brazil</p><h3><a href="#chapter-mirrorglass">Mirrorglass</a></h3><p class="chapter-cast-role">Camila Vilar · The Recovery Diver</p><p>A painting in her mother’s last photograph leads her into a flooded cargo hold.</p></li>
+<li id="chapter-red-ink"><p class="eyebrow">Argentina</p><h3><a href="#chapter-red-ink">Red Ink</a></h3><p class="chapter-cast-role">Lucía Ferreyra · The Forensic Auditor</p><p>She finds nine names on the manifest for an empty shipment. Hers is last.</p></li>
+<li id="chapter-low-signal"><p class="eyebrow">Kenya</p><h3><a href="#chapter-low-signal">Low Signal</a></h3><p class="chapter-cast-role">Wanjiku Njoroge · The Emergency Broadcaster</p><p>She takes over the emergency broadcast and hears her own voice answer from inside the terminal.</p></li>
+<li id="chapter-afterbell"><p class="eyebrow">Türkiye</p><h3><a href="#chapter-afterbell">Afterbell</a></h3><p class="chapter-cast-role">Selin Aras · The Port Fire Chief</p><p>Inside the burning terminal, she opens the silver case and finds a hotel room key.</p></li>
+</ul>
+</details>
+</section>
+<section class="wrap section" id="crew" tabindex="-1" aria-labelledby="crew-title">
+<div class="section-head"><h2 id="crew-title">Meet the crew</h2><a href="#cast-reel">Watch the cast reel</a></div>
+<div class="crew-grid"><article class="cast-card" id="dirty" tabindex="-1" aria-labelledby="dirty-profile-title"><div class="cast-portrait"><a class="portrait-button" href="assets/movie/the-boss-final.mp4" data-intro="the-boss-final" data-name="DIRTY" data-poster="assets/crew/realistic/dirty.webp" aria-label="Watch DIRTY intro"><img src="assets/crew/realistic/dirty.webp" srcset="assets/crew/billboard/dirty.webp 384w, assets/crew/realistic/dirty.webp 720w" sizes="(max-width: 760px) calc(50vw - 23px), (max-width: 1248px) calc(25vw - 24.5px), 288px" alt="DIRTY" width="720" height="720" loading="lazy" decoding="async"><span aria-hidden="true">▶</span></a><span class="portrait-country">Colombia</span></div><div class="card-copy"><p class="eyebrow">THE BOSS</p><h3 id="dirty-profile-title">DIRTY</h3><a class="intro-link" href="assets/movie/the-boss-final.mp4" data-intro="the-boss-final" data-name="DIRTY" data-poster="assets/crew/realistic/dirty.webp">Watch Intro<span class="sr-only"> for DIRTY</span></a><a class="profile-link" href="dirty.html">Character profile →</a></div></article><article class="cast-card" id="la-jefa" tabindex="-1" aria-labelledby="la-jefa-profile-title"><div class="cast-portrait"><a class="portrait-button" href="assets/movie/la-jefa-intro.mp4" data-intro="la-jefa-intro" data-name="LA JEFA" data-poster="assets/crew/realistic/la-jefa.webp" aria-label="Watch LA JEFA intro"><img src="assets/crew/realistic/la-jefa.webp" srcset="assets/crew/billboard/la-jefa.webp 384w, assets/crew/realistic/la-jefa.webp 720w" sizes="(max-width: 760px) calc(50vw - 23px), (max-width: 1248px) calc(25vw - 24.5px), 288px" alt="LA JEFA" width="720" height="720" loading="lazy" decoding="async"><span aria-hidden="true">▶</span></a><span class="portrait-country">Mexico</span></div><div class="card-copy"><p class="eyebrow">THE DRIVER</p><h3 id="la-jefa-profile-title">LA JEFA</h3><a class="intro-link" href="assets/movie/la-jefa-intro.mp4" data-intro="la-jefa-intro" data-name="LA JEFA" data-poster="assets/crew/realistic/la-jefa.webp">Watch Intro<span class="sr-only"> for LA JEFA</span></a><a class="profile-link" href="la-jefa.html">Character profile →</a></div></article><article class="cast-card" id="dread" tabindex="-1" aria-labelledby="dread-profile-title"><div class="cast-portrait"><a class="portrait-button" href="assets/movie/dread-intro.mp4" data-intro="dread-intro" data-name="DREAD" data-poster="assets/crew/realistic/dread.webp" aria-label="Watch DREAD intro"><img src="assets/crew/realistic/dread.webp" srcset="assets/crew/billboard/dread.webp 384w, assets/crew/realistic/dread.webp 720w" sizes="(max-width: 760px) calc(50vw - 23px), (max-width: 1248px) calc(25vw - 24.5px), 288px" alt="DREAD" width="720" height="720" loading="lazy" decoding="async"><span aria-hidden="true">▶</span></a><span class="portrait-country">Jamaica</span></div><div class="card-copy"><p class="eyebrow">THE GHOST</p><h3 id="dread-profile-title">DREAD</h3><a class="intro-link" href="assets/movie/dread-intro.mp4" data-intro="dread-intro" data-name="DREAD" data-poster="assets/crew/realistic/dread.webp">Watch Intro<span class="sr-only"> for DREAD</span></a><a class="profile-link" href="dread.html">Character profile →</a></div></article><article class="cast-card" id="nadya" tabindex="-1" aria-labelledby="nadya-profile-title"><div class="cast-portrait"><a class="portrait-button" href="assets/movie/nadya-intro.mp4" data-intro="nadya-intro" data-name="NADYA “BLACK ICE” VOLKOVA" data-poster="assets/crew/realistic/nadya.webp" aria-label="Watch NADYA “BLACK ICE” VOLKOVA intro"><img src="assets/crew/realistic/nadya.webp" srcset="assets/crew/billboard/nadya.webp 384w, assets/crew/realistic/nadya.webp 720w" sizes="(max-width: 760px) calc(50vw - 23px), (max-width: 1248px) calc(25vw - 24.5px), 288px" alt="NADYA “BLACK ICE” VOLKOVA" width="720" height="720" loading="lazy" decoding="async"><span aria-hidden="true">▶</span></a><span class="portrait-country">Russia</span></div><div class="card-copy"><p class="eyebrow">THE SPY</p><h3 id="nadya-profile-title">NADYA “BLACK ICE” VOLKOVA</h3><a class="intro-link" href="assets/movie/nadya-intro.mp4" data-intro="nadya-intro" data-name="NADYA “BLACK ICE” VOLKOVA" data-poster="assets/crew/realistic/nadya.webp">Watch Intro<span class="sr-only"> for NADYA “BLACK ICE” VOLKOVA</span></a><a class="profile-link" href="nadya.html">Character profile →</a></div></article><article class="cast-card" id="sheikh" tabindex="-1" aria-labelledby="sheikh-profile-title"><div class="cast-portrait"><a class="portrait-button" href="assets/movie/sheikh-intro-cinematic.mp4" data-intro="sheikh-intro-cinematic" data-name="SHEIKH" data-poster="assets/crew/realistic/sheikh-oil.webp" aria-label="Watch Sheikh intro"><img src="assets/crew/realistic/sheikh-oil.webp" srcset="assets/crew/billboard/sheikh-oil.webp 384w, assets/crew/realistic/sheikh-oil.webp 720w" sizes="(max-width: 760px) calc(50vw - 23px), (max-width: 1248px) calc(25vw - 24.5px), 288px" alt="SHEIKH" width="720" height="720" loading="lazy" decoding="async"><span aria-hidden="true">▶</span></a><span class="portrait-country">Middle East</span></div><div class="card-copy"><p class="eyebrow">THE HACKER</p><h3 id="sheikh-profile-title">SHEIKH</h3><a class="intro-link" href="assets/movie/sheikh-intro-cinematic.mp4" data-intro="sheikh-intro-cinematic" data-name="SHEIKH" data-poster="assets/crew/realistic/sheikh-oil.webp">Watch Intro<span class="sr-only"> for Sheikh</span></a><a class="profile-link" href="sheikh.html">Character profile →</a></div></article><article class="cast-card" id="connect" tabindex="-1" aria-labelledby="connect-profile-title"><div class="cast-portrait"><a class="portrait-button" href="assets/movie/connect-intro-cinematic.mp4" data-intro="connect-intro-cinematic" data-name="CONNECT" data-poster="assets/crew/realistic/connect.webp" aria-label="Watch Connect intro"><img src="assets/crew/realistic/connect.webp" srcset="assets/crew/billboard/connect.webp 384w, assets/crew/realistic/connect.webp 720w" sizes="(max-width: 760px) calc(50vw - 23px), (max-width: 1248px) calc(25vw - 24.5px), 288px" alt="CONNECT" width="720" height="720" loading="lazy" decoding="async"><span aria-hidden="true">▶</span></a><span class="portrait-country">China</span></div><div class="card-copy"><p class="eyebrow">THE DEALMAKER</p><h3 id="connect-profile-title">CONNECT</h3><a class="intro-link" href="assets/movie/connect-intro-cinematic.mp4" data-intro="connect-intro-cinematic" data-name="CONNECT" data-poster="assets/crew/realistic/connect.webp">Watch Intro<span class="sr-only"> for Connect</span></a><a class="profile-link" href="connect.html">Character profile →</a></div></article><article class="cast-card" id="tank" tabindex="-1" aria-labelledby="tank-profile-title"><div class="cast-portrait"><a class="portrait-button" href="assets/movie/tank-intro.mp4" data-intro="tank-intro" data-name="TANK" data-poster="assets/crew/realistic/tank.webp" aria-label="Watch TANK intro"><img src="assets/crew/realistic/tank.webp" srcset="assets/crew/billboard/tank.webp 384w, assets/crew/realistic/tank.webp 720w" sizes="(max-width: 760px) calc(50vw - 23px), (max-width: 1248px) calc(25vw - 24.5px), 288px" alt="TANK" width="720" height="720" loading="lazy" decoding="async"><span aria-hidden="true">▶</span></a><span class="portrait-country">USA</span></div><div class="card-copy"><p class="eyebrow">THE HITMAN</p><h3 id="tank-profile-title">TANK</h3><a class="intro-link" href="assets/movie/tank-intro.mp4" data-intro="tank-intro" data-name="TANK" data-poster="assets/crew/realistic/tank.webp">Watch Intro<span class="sr-only"> for TANK</span></a><a class="profile-link" href="tank.html">Character profile →</a></div></article><article class="cast-card" id="the-jobber" tabindex="-1" aria-labelledby="the-jobber-profile-title"><div class="cast-portrait"><a class="portrait-button" href="assets/movie/the-jobber-intro.mp4" data-intro="the-jobber-intro" data-name="THE JOBBER" data-poster="assets/crew/realistic/the-jobber.webp" aria-label="Watch THE JOBBER intro"><img src="assets/crew/realistic/the-jobber.webp" srcset="assets/crew/billboard/the-jobber.webp 384w, assets/crew/realistic/the-jobber.webp 720w" sizes="(max-width: 760px) calc(50vw - 23px), (max-width: 1248px) calc(25vw - 24.5px), 288px" alt="THE JOBBER" width="720" height="720" loading="lazy" decoding="async"><span aria-hidden="true">▶</span></a><span class="portrait-country">Nigeria</span></div><div class="card-copy"><p class="eyebrow">THE FIXER</p><h3 id="the-jobber-profile-title">THE JOBBER</h3><a class="intro-link" href="assets/movie/the-jobber-intro.mp4" data-intro="the-jobber-intro" data-name="THE JOBBER" data-poster="assets/crew/realistic/the-jobber.webp">Watch Intro<span class="sr-only"> for THE JOBBER</span></a><a class="profile-link" href="the-jobber.html">Character profile →</a></div></article><article class="cast-card" id="outlaw" tabindex="-1" aria-labelledby="outlaw-profile-title"><div class="cast-portrait"><a class="portrait-button" href="assets/movie/outlaw-intro-cinematic.mp4" data-intro="outlaw-intro-cinematic" data-name="OUTLAW" data-poster="assets/crew/realistic/outlaw.webp" aria-label="Watch OUTLAW intro"><img src="assets/crew/realistic/outlaw.webp" srcset="assets/crew/billboard/outlaw.webp 384w, assets/crew/realistic/outlaw.webp 720w" sizes="(max-width: 760px) calc(50vw - 23px), (max-width: 1248px) calc(25vw - 24.5px), 288px" alt="OUTLAW" width="720" height="720" loading="lazy" decoding="async"><span aria-hidden="true">▶</span></a><span class="portrait-country">USA</span></div><div class="card-copy"><p class="eyebrow">THE WILDCARD</p><h3 id="outlaw-profile-title">OUTLAW</h3><a class="intro-link" href="assets/movie/outlaw-intro-cinematic.mp4" data-intro="outlaw-intro-cinematic" data-name="OUTLAW" data-poster="assets/crew/realistic/outlaw.webp">Watch Intro<span class="sr-only"> for OUTLAW</span></a><a class="profile-link" href="outlaw.html">Character profile →</a></div></article></div>
+</section>
+<section class="wrap section" id="story" aria-labelledby="story-title">
+<div class="story-layout" id="lore"><div><p class="eyebrow">Season One</p><h2 id="story-title">The story</h2><p>A holiday shipment brings Dirty and his crew together. When the cargo vanishes, loyalties split and an uneasy alliance begins to unravel.</p></div>
+<div class="story-chapters"><h3>Season One chapters</h3><ol><li>The Christmas Shipment</li><li><a href="#next-chapter">The Missing Cargo</a> <span class="story-preview-tag">Preview</span></li><li>The Crew Split</li><li>The Christmas Escape</li><li>The Santa Takeover</li></ol></div></div>
+</section>
+
+<section class="wrap section project" id="roadmap" aria-labelledby="project-title">
+<h2 id="project-title">Project roadmap</h2>
+<div class="project-grid">
+<article id="progress" class="production-roadmap"><p class="eyebrow">SEASON ONE · PRODUCTION</p><h3>From trailer to series</h3><ol class="production-steps"><li><span class="production-state">WATCH NOW</span><h4>01 / Launch trailer</h4><p>The first look at the Christmas Heist.</p><a href="#opening">Watch trailer</a></li><li><span class="production-state">WATCH NOW</span><h4>02 / Meet the crew</h4><p>Nine character introductions in one cast reel.</p><a href="#cast-reel">Watch cast reel</a></li><li><span class="production-state production-wip">IN PRODUCTION</span><h4>03 / The full episode</h4><p>Watch the 42-second radio cut while the full episode is in production.</p><a href="#dc-film-feature">Watch Episode 1 preview</a></li><li><span class="production-state production-wip">STORY PREVIEW</span><h4>04 / The Missing Cargo</h4><p>Chapter Two introduces nine new characters and a harbor blackout.</p><a href="#next-chapter">Explore Chapter Two</a></li><li><span class="production-state production-wip">PLANNED</span><h4>05 / Weekly story additions</h4><p>New installments will continue the story as production progresses.</p></li><li><span class="production-state">LISTEN NOW</span><h4>06 / Original soundtrack</h4><p>Listen to the Dockside Instrumental. The vocal recording is in development.</p><a href="#soundtrack">Listen to Last Ferry Out</a></li>
+<li id="holder-cameos"><span class="production-state production-wip">PLANNED</span><h4>07 / Night Shift at Berth 9</h4><p>The top nine eligible $DIRTY holders at a future, announced balance snapshot will each be invited to create a guest character for a Dirty City scene. Each character gets an on-screen moment. The episode will be public.</p><p>The snapshot date and eligibility details will be announced before casting. Project and liquidity wallets will be excluded.</p></li>
+<li><span class="production-state production-wip">IN EXPLORATION</span><h4>08 / Round two for holders ranked 10–20</h4><p>We’re exploring a follow-up for eligible holders ranked 10–20. The format and timing are open.</p></li>
+</ol></article>
+
+<article id="soundtrack" tabindex="-1" class="production-roadmap" style="grid-column:1/-1" aria-labelledby="soundtrack-title">
+<p class="eyebrow">DIRTY CITY · ORIGINAL SOUNDTRACK</p>
+<div class="dc-soundtrack-layout">
+<figure class="dc-album-art"><img src="assets/movie/episode-one-poster.webp" loading="lazy" alt="Dirty City Episode One film artwork"><figcaption><small>DIRTY CITY · ORIGINAL SOUNDTRACK</small><strong>LAST FERRY OUT</strong><span>DOCKSIDE INSTRUMENTAL</span></figcaption></figure>
+<div>
+<h3 id="soundtrack-title">Last Ferry Out — Dockside Instrumental</h3>
+<p><strong>Dirty City</strong> · 0:45 · 88 BPM</p>
+<button type="button" class="primary" id="soundtrack-play" aria-controls="soundtrack-audio">▶ Play instrumental preview</button>
+<audio id="soundtrack-audio" class="dc-soundtrack-player" controls preload="none" src="assets/audio/last-ferry-out-dockside.mp3" aria-labelledby="soundtrack-title"></audio>
+<p id="soundtrack-playback-status" class="watch-note cinema-play-status" role="status"></p>
+<div class="episode-actions"><a class="intro-link" href="assets/audio/last-ferry-out-dockside.mp3">Open MP3 directly</a><a class="intro-link" href="assets/audio/last-ferry-out-dockside.mp3" download="Dirty-City-Last-Ferry-Out-Dockside.mp3">Download instrumental (MP3)</a><button type="button" class="intro-link" data-share-url="#soundtrack" data-share-title="Last Ferry Out — Dockside Instrumental | Dirty City" data-share-status="soundtrack-share-status">Share instrumental preview</button></div>
+<p id="soundtrack-share-status" class="watch-note" role="status"></p><p class="watch-note">On iPhone, tap Play, open the MP3 directly, or download it to Files. This is the 45-second instrumental, not the full vocal recording.</p>
+<p class="watch-note">Vocal recording in development.</p>
+</div>
+</div>
+</article>
+<article id="join"><h3>Share Dirty City</h3><button type="button" id="share" data-share-url="" data-share-status="share-status">Share website</button><p id="share-status" role="status"></p></article>
+</div>
+</section>
+</main>
+<footer class="wrap footer"><span>DIRTY CITY · Original fiction</span><span>Music: <a href="https://commons.wikimedia.org/wiki/File:Griphop_(ISRC_USUAN1100413).mp3">“Griphop”</a> by <a href="https://incompetech.com/">Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></span></footer>
+<audio id="radio" loop preload="none" data-src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Griphop_%28ISRC_USUAN1100413%29.mp3"></audio>
+<script>
+{
+  const radio = document.getElementById('radio');
+  // Select the stream before the deferred player handles this first click.
+  document.getElementById('radio-button').addEventListener('click', () => {
+    radio.src = radio.dataset.src;
+  }, {once: true});
+}
+</script>
+<dialog id="intro-dialog" aria-labelledby="intro-title"><div class="dialog-head"><h2 id="intro-title" aria-live="polite"></h2><form method="dialog" class="intro-actions"><button aria-label="Close intro" autofocus>Close</button></form></div><div class="intro-controls" role="group" aria-label="Browse character intros"><button id="intro-prev" type="button" class="intro-link" aria-label="Previous intro" aria-controls="intro-video">Previous intro</button><button id="intro-next" type="button" class="intro-link" aria-controls="intro-video">Next intro</button></div><video id="intro-video" controls playsinline preload="none" aria-label="Character intro"></video><p id="intro-playback-status" role="status"></p><div class="intro-controls"><button id="intro-share" type="button" class="intro-link" aria-label="Share character" data-share-url="" data-share-status="intro-share-status">Share</button><a id="intro-open" class="intro-link">Open MP4</a><a id="intro-download" class="intro-link" download>Download MP4</a><p id="intro-share-status" role="status"></p></div></dialog>
+<script>
+const soundtrackPreview = document.getElementById('soundtrack-audio');
+const soundtrackPreviewButton = document.getElementById('soundtrack-play');
+const soundtrackPreviewStatus = document.getElementById('soundtrack-playback-status');
+function syncSoundtrackPreviewButton() {
+  soundtrackPreviewButton.textContent = soundtrackPreview.error ? 'Retry instrumental preview' : soundtrackPreview.ended ? '▶ Replay instrumental preview' : soundtrackPreview.paused ? (soundtrackPreview.currentTime > 0.25 ? '▶ Resume instrumental preview' : '▶ Play instrumental preview') : '❚❚ Pause instrumental preview';
+}
+soundtrackPreviewButton.addEventListener('click', () => {
+  if (!soundtrackPreview.error && !soundtrackPreview.paused && !soundtrackPreview.ended) {
+    soundtrackPreview.pause();
+    return;
+  }
+  const start = soundtrackPreview.ended ? 0 : soundtrackPreview.currentTime;
+  if (soundtrackPreview.error) soundtrackPreview.load();
+  if (soundtrackPreview.currentTime !== start) soundtrackPreview.currentTime = start;
+  if (soundtrackPreview.volume === 0) soundtrackPreview.volume = 1;
+  soundtrackPreview.muted = false;
+  const directUrl = new URL(soundtrackPreview.src);
+  if (start > 0.25) directUrl.hash = 't=' + start.toFixed(3);
+  requestCinemaPlayback(soundtrackPreview, soundtrackPreviewStatus, directUrl.href, 'Open MP3 directly', syncSoundtrackPreviewButton);
+});
+for (const event of ['play', 'pause', 'ended', 'error', 'seeked', 'emptied']) soundtrackPreview.addEventListener(event, syncSoundtrackPreviewButton);
+const episodePlayer = document.getElementById('episode-one-video');
+const episodeBufferStatus = document.getElementById('episode-buffer-status');
+const cinemaPlayAttempts = new WeakMap();
+
+function requestCinemaPlayback(player, status, directUrl, linkText, updateLabel) {
+  status.textContent = '';
+  const attempt = player.play();
+  cinemaPlayAttempts.set(player, attempt);
+  attempt.catch(error => {
+    if (cinemaPlayAttempts.get(player) !== attempt) return;
+    updateLabel?.();
+    if (error.name === 'AbortError' || !player.paused || player.error) return;
+    const link = document.createElement('a');
+    link.href = directUrl;
+    link.textContent = linkText;
+    const message = error.name === 'NotAllowedError' ? 'Playback was blocked. ' : 'Playback could not start. ';
+    status.replaceChildren(message, link);
+  });
+}
+
+function watchBuffering(player, playbackStatus, bufferMessage) {
+  let bufferTimer;
+  function scheduleBufferingNotice() {
+    if (player.paused || bufferTimer || playbackStatus.textContent) return;
+    bufferTimer = setTimeout(() => {
+      bufferTimer = undefined;
+      if (!player.paused && player.readyState < player.HAVE_FUTURE_DATA && !playbackStatus.textContent) {
+        playbackStatus.textContent = bufferMessage;
+      }
+    }, 450);
+  }
+  player.addEventListener('waiting', scheduleBufferingNotice);
+  player.addEventListener('stalled', scheduleBufferingNotice);
+  for (const event of ['play', 'playing', 'pause', 'ended', 'seeking', 'emptied', 'error']) {
+    player.addEventListener(event, () => {
+      clearTimeout(bufferTimer);
+      bufferTimer = undefined;
+      if ((event !== 'pause' && event !== 'ended') || playbackStatus.textContent === bufferMessage) {
+        playbackStatus.textContent = '';
+      }
+    });
+  }
+}
+
+const trailerPlayer = document.getElementById('opening');
+const trailerStatus = document.getElementById('teaser-sound-status');
+watchBuffering(trailerPlayer, trailerStatus, 'Buffering trailer…');
+trailerPlayer.addEventListener('ended', () => {
+  const next = document.createElement('a');
+  next.href = '#dc-film-feature';
+  next.textContent = 'Watch the Episode 1 radio cut';
+  trailerStatus.replaceChildren('Trailer finished. ', next);
+});
+const trailerCues = Array.from(document.querySelectorAll('[data-trailer-start]'));
+watchCurrentScene(trailerPlayer, trailerCues.map(link => ({link, start: Number(link.dataset.trailerStart)})));
+for (const cue of trailerCues) {
+  cue.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+    event.preventDefault();
+    if (trailerPlayer.error) trailerPlayer.load();
+    trailerPlayer.currentTime = Number(cue.dataset.trailerStart);
+    if (trailerPlayer.volume === 0) trailerPlayer.volume = 1;
+    trailerPlayer.muted = false;
+    requestCinemaPlayback(trailerPlayer, trailerStatus, cue.href, 'Open this scene in the trailer MP4');
+    trailerPlayer.focus({preventScroll: true});
+    trailerPlayer.scrollIntoView({block: 'center'});
+  });
+}
+watchBuffering(episodePlayer, episodeBufferStatus, 'Buffering Episode 1…');
+watchBuffering(document.getElementById('intro-video'), document.getElementById('intro-playback-status'), 'Buffering intro…');
+
+for (const control of document.querySelectorAll('[data-cinema-play]')) {
+  const player = document.getElementById(control.dataset.cinemaPlay)?.querySelector('video');
+  if (!player) continue;
+
+  let playbackStatus = episodeBufferStatus;
+  if (player !== episodePlayer) {
+    playbackStatus = document.createElement('span');
+    playbackStatus.className = 'watch-note cinema-play-status';
+    playbackStatus.setAttribute('role', 'status');
+    control.after(playbackStatus);
+    watchBuffering(player, playbackStatus, 'Buffering video…');
+
+    if (control.dataset.cinemaPlay === 'chapter-two-cold-open') {
+      player.addEventListener('ended', () => {
+        const continuation = document.createElement('a');
+        continuation.href = '#chapter-two-manifest';
+        continuation.textContent = 'Compare the signatures on Connect’s manifest';
+        playbackStatus.replaceChildren('Two Cases finished. ', continuation);
+      });
+    }
+  }
+
+  if (control.dataset.cinemaPlay === 'cast-reel') {
+    const cues = Array.from(document.querySelectorAll('[data-cast-reel-start]'));
+    const castReelNow = document.getElementById('cast-reel-now');
+
+    for (const profile of document.querySelectorAll('#cast-reel .cast-reel-profile')) {
+      profile.addEventListener('click', event => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+        if (!player.paused) player.pause();
+      });
+    }
+    player.addEventListener('ended', () => {
+      const browseIntros = document.createElement('a');
+      browseIntros.href = '#crew';
+      browseIntros.textContent = 'Browse the individual crew intros';
+      playbackStatus.replaceChildren('Cast reel finished. ', browseIntros);
+    });
+    watchCurrentScene(player, cues.map(link => ({link, start: Number(link.dataset.castReelStart)})), scene => {
+      castReelNow.textContent = scene ? 'Current intro: ' + scene.textContent : '';
+    });
+    for (const cue of cues) {
+      cue.addEventListener('click', event => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+        event.preventDefault();
+        if (player.error) player.load();
+        player.currentTime = Number(cue.dataset.castReelStart);
+        if (player.volume === 0) player.volume = 1;
+        player.muted = false;
+        requestCinemaPlayback(player, playbackStatus, cue.href, 'Open this intro in the cast reel');
+        player.focus({preventScroll: true});
+        player.scrollIntoView({block: 'center', behavior: 'auto'});
+      });
+    }
+  }
+
+  const playLabel = control.textContent;
+  const title = playLabel.replace(/^▶ Play /, '');
+  const initialTime = Number(player.getAttribute('src')?.split('#t=')[1]) || 0;
+  function updateLabel() {
+    if (player.error) control.textContent = 'Retry ' + title;
+    else if (player.ended) control.textContent = '▶ Replay ' + title;
+    else if (!player.paused) control.textContent = 'Pause ' + title;
+    else if (player.currentTime > initialTime + 0.25) control.textContent = '▶ Resume ' + title;
+    else control.textContent = playLabel;
+  }
+  for (const event of ['play', 'pause', 'ended', 'seeked', 'emptied', 'error']) {
+    player.addEventListener(event, updateLabel);
+  }
+
+  control.addEventListener('click', () => {
+    if (!player.error && !player.paused && !player.ended) {
+      player.pause();
+      return;
+    }
+    const start = player.ended ? initialTime : player.currentTime;
+    if (player.error) player.load();
+    if (player.currentTime !== start) player.currentTime = start;
+    if (player.volume === 0) player.volume = 1;
+    player.muted = false;
+    const directUrl = new URL(player.src);
+    if (start > initialTime + 0.25) {
+      directUrl.hash = 't=' + start.toFixed(3);
+    }
+    requestCinemaPlayback(player, playbackStatus, directUrl.href, 'Open ' + title + ' in the MP4', updateLabel);
+    player.focus({preventScroll: true});
+    player.scrollIntoView({block: 'center', behavior: 'auto'});
+  });
+}
+
+const episodeNextWatch = document.getElementById('episode-next-watch');
+const episodeRecapHashes = ['#episode-next-watch', '#episode-crossing-clue', '#episode-blackout-clue'];
+
+function watchCurrentScene(player, scenes, onSceneChange) {
+  let currentScene;
+
+  function updateCurrentScene() {
+    let scene;
+    if (!player.error && !player.ended && player.readyState > 0) {
+      for (const candidate of scenes) {
+        if (candidate.start > player.currentTime) break;
+        scene = candidate.link;
+      }
+    }
+    if (scene === currentScene) return;
+    currentScene?.removeAttribute('aria-current');
+    scene?.setAttribute('aria-current', 'true');
+    currentScene = scene;
+    onSceneChange?.(scene);
+  }
+
+  for (const event of ['loadedmetadata', 'play', 'timeupdate', 'seeked', 'ended', 'emptied', 'error']) {
+    player.addEventListener(event, updateCurrentScene);
+  }
+  updateCurrentScene();
+}
+
+const episodeCurrentScene = document.getElementById('episode-current-scene');
+watchCurrentScene(episodePlayer, Array.from(document.querySelectorAll('.episode-scenes [data-episode-start]'), link => ({
+  link,
+  start: Number(link.dataset.episodeStart)
+})), scene => {
+  episodeCurrentScene.textContent = scene ? 'Current scene: ' + scene.textContent : '';
+});
+
+episodePlayer.addEventListener('ended', () => {
+  episodeNextWatch.open = true;
+  const continuation = document.createElement('a');
+  continuation.href = '#episode-crossing-clue';
+  continuation.textContent = 'Follow La Jefa’s Berth 9 clue';
+  continuation.addEventListener('click', openEpisodeRecapFromLink);
+  episodeBufferStatus.replaceChildren('Episode 1 preview finished. ', continuation);
+});
+
+function openEpisodeRecap({restoreFocusOnly = false} = {}) {
+  if (!restoreFocusOnly) episodeNextWatch.open = true;
+  const hash = location.hash;
+  const target = hash === '#episode-next-watch'
+    ? episodeNextWatch.querySelector('summary')
+    : document.getElementById(hash.slice(1));
+  requestAnimationFrame(() => {
+    if (location.hash !== hash || !episodeNextWatch.open) return;
+    if (restoreFocusOnly && ![document.body, target].includes(document.activeElement)) return;
+    target.focus({preventScroll: true});
+    target.scrollIntoView({block: 'start'});
+  });
+}
+
+function openEpisodeRecapFromLink(event) {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+  if (event.currentTarget.id === 'episode-recap-link' && !episodePlayer.paused) episodePlayer.pause();
+  if (location.hash === event.currentTarget.hash) openEpisodeRecap();
+}
+
+for (const link of document.querySelectorAll(episodeRecapHashes.map(hash => 'a[href="' + hash + '"]').join(', '))) {
+  link.addEventListener('click', openEpisodeRecapFromLink);
+}
+
+function openEpisodeDeepLink({restoreFocusOnly = false} = {}) {
+  const hash = location.hash;
+  if (episodeRecapHashes.includes(hash)) {
+    openEpisodeRecap({restoreFocusOnly});
+    return;
+  }
+  if (hash !== '#episode-radio-cue' && hash !== '#episode-la-jefa-cue') return;
+  const cue = document.getElementById(hash.slice(1));
+  if (!restoreFocusOnly) episodePlayer.currentTime = Number(cue.dataset.episodeStart);
+
+  const scenes = cue.closest('details');
+  if (scenes && !restoreFocusOnly) scenes.open = true;
+  requestAnimationFrame(() => {
+    if (location.hash !== hash || scenes && !scenes.open) return;
+    if (restoreFocusOnly && ![document.body, cue, episodePlayer].includes(document.activeElement)) return;
+    episodePlayer.focus({preventScroll: true});
+    episodePlayer.scrollIntoView({block: 'start'});
+  });
+}
+
+const initialEpisodeHash = location.hash;
+openEpisodeDeepLink();
+window.addEventListener('hashchange', openEpisodeDeepLink);
+// Restore the initial fragment position without replaying its setup.
+if ([...episodeRecapHashes, '#episode-radio-cue', '#episode-la-jefa-cue'].includes(initialEpisodeHash)) {
+  window.addEventListener('pageshow', () => {
+    if (location.hash === initialEpisodeHash) openEpisodeDeepLink({restoreFocusOnly: true});
+  }, {once: true});
+}
+
+for (const cue of document.querySelectorAll('#dc-film-feature [data-episode-start]')) {
+  cue.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+    event.preventDefault();
+    if (episodePlayer.error) episodePlayer.load();
+    episodePlayer.currentTime = Number(cue.dataset.episodeStart);
+    if (episodePlayer.volume === 0) episodePlayer.volume = 1;
+    episodePlayer.muted = false;
+    requestCinemaPlayback(episodePlayer, episodeBufferStatus, cue.href, 'Open this scene in the MP4');
+    episodePlayer.focus({preventScroll: true});
+    episodePlayer.scrollIntoView({block: 'center', behavior: 'auto'});
+  });
+}
+</script>
+<script>
+const chapterCast = document.getElementById('chapter-cast');
+const chapterSummary = chapterCast.querySelector('summary');
+const revealChapter = document.getElementById('reveal-chapter');
+const chapterScript = document.getElementById('chapter-two-script');
+const sealScript = document.getElementById('chapter-two-seal');
+const chapterManifest = document.getElementById('chapter-two-manifest');
+const chapterColdOpen = document.getElementById('chapter-two-cold-open');
+const chapterColdOpenPlayer = chapterColdOpen.querySelector('video');
+const coldOpenNotes = document.getElementById('chapter-two-cold-open-notes');
+coldOpenNotes.addEventListener('toggle', () => {
+  if (coldOpenNotes.open && !chapterColdOpenPlayer.paused) chapterColdOpenPlayer.pause();
+});
+
+function syncChapterDisclosure() {
+  revealChapter.setAttribute('aria-expanded', String(chapterCast.open));
+}
+
+function openLinkedChapterSection({restoreFocusOnly = false} = {}) {
+  const hash = location.hash;
+
+  function canFocus(target) {
+    return location.hash === hash && (!restoreFocusOnly ||
+      document.activeElement === document.body || document.activeElement === target);
+  }
+  if (hash === '#next-chapter') {
+    const overview = document.getElementById('next-chapter');
+    const heading = overview.querySelector('h2');
+    requestAnimationFrame(() => {
+      if (!canFocus(heading)) return;
+      heading.focus({preventScroll: true});
+      overview.scrollIntoView({block: 'start'});
+    });
+    return;
+  }
+  if (hash === '#chapter-two-cold-open') {
+    requestAnimationFrame(() => {
+      if (!canFocus(chapterColdOpenPlayer)) return;
+      chapterColdOpenPlayer.focus({preventScroll: true});
+      chapterColdOpenPlayer.scrollIntoView({block: 'start'});
+    });
+    return;
+  }
+  if (hash === '#chapter-two-seal' || hash === '#chapter-two-dread-report') {
+    if (!restoreFocusOnly) {
+      chapterScript.open = true;
+      sealScript.open = true;
+    }
+    const report = hash === '#chapter-two-dread-report' ? document.getElementById('chapter-two-dread-report') : null;
+    const target = report ?? sealScript.querySelector('summary');
+    requestAnimationFrame(() => {
+      if (!canFocus(target) || !chapterScript.open || !sealScript.open) return;
+      target.focus({preventScroll: true});
+      (report ?? sealScript).scrollIntoView({block: 'start'});
+    });
+    return;
+  }
+  if (hash === '#chapter-two-next-scene') {
+    if (!restoreFocusOnly) chapterScript.open = true;
+    const summary = chapterScript.querySelector('summary');
+    requestAnimationFrame(() => {
+      if (!canFocus(summary) || !chapterScript.open) return;
+      summary.focus({preventScroll: true});
+      summary.scrollIntoView({block: 'start'});
+    });
+    return;
+  }
+  if (hash === '#chapter-two-manifest') {
+    if (!restoreFocusOnly) chapterManifest.open = true;
+    const summary = chapterManifest.querySelector('summary');
+    requestAnimationFrame(() => {
+      if (!canFocus(summary) || !chapterManifest.open) return;
+      summary.focus({preventScroll: true});
+      chapterManifest.scrollIntoView({block: 'start'});
+    });
+    return;
+  }
+  const target = document.getElementById(hash.slice(1));
+  let focusTarget;
+  if (target === chapterCast) {
+    focusTarget = chapterSummary;
+  } else if (target?.matches('.chapter-cast-grid li') && chapterCast.contains(target)) {
+    focusTarget = target.querySelector('h3 a');
+  } else {
+    return;
+  }
+
+  if (!restoreFocusOnly) chapterCast.open = true;
+  requestAnimationFrame(() => {
+    if (!canFocus(focusTarget) || !chapterCast.open) return;
+    focusTarget?.focus({preventScroll: true});
+    target.scrollIntoView({block: 'start'});
+  });
+}
+
+const initialChapterHash = location.hash;
+openLinkedChapterSection();
+syncChapterDisclosure();
+chapterCast.addEventListener('toggle', syncChapterDisclosure);
+// Restore focus after the browser finishes its initial fragment navigation.
+window.addEventListener('pageshow', () => {
+  if (location.hash === initialChapterHash) openLinkedChapterSection({restoreFocusOnly: true});
+}, {once: true});
+window.addEventListener('hashchange', openLinkedChapterSection);
+
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+  const link = event.target.closest?.('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"], a[href="#chapter-two-cold-open"], a[href="#chapter-two-seal"], a[href="#chapter-two-dread-report"], #dc-film-feature a[href="#next-chapter"]');
+  if (!link) return;
+  if ((episodeNextWatch.contains(link) || link.hash === '#next-chapter') && !episodePlayer.paused) {
+    episodePlayer.pause();
+  }
+  if (link.hash !== '#chapter-two-cold-open' && chapterColdOpen.contains(link) && !chapterColdOpenPlayer.paused) {
+    chapterColdOpenPlayer.pause();
+  }
+  if (link.hash === '#chapter-two-next-scene') chapterScript.open = true;
+  if (location.hash === link.hash) openLinkedChapterSection();
+});
+
+revealChapter.addEventListener('click', event => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  chapterCast.open = true;
+  if (location.hash === '#chapter-cast') openLinkedChapterSection();
+});
+</script>
+</body></html>

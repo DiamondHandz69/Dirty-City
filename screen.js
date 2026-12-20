@@ -1,0 +1,141 @@
+const get = selector => document.querySelector(selector);
+const menu = get('#menu');
+const radio = get('#radio');
+const sound = get('#sound');
+const video = get('video');
+const stage = get('.stage');
+const dialog = get('dialog');
+
+function closeMenu() {
+  menu.setAttribute('aria-expanded', 'false');
+}
+menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menu.focus();
+  }
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('header')) closeMenu();
+});
+sound.onclick = async () => {
+  if (!radio.paused) return radio.pause();
+  video?.pause();
+  try {
+    await radio.play();
+  } catch {
+    sound.setAttribute('aria-label', 'Radio unavailable. Retry');
+  }
+};
+for (const event of ['playing','pause','error']) {
+  radio.addEventListener(event, () => sound.setAttribute('aria-pressed', String(!radio.paused)));
+}
+video?.addEventListener('play', () => radio.pause());
+
+async function share(url, status) {
+  try {
+    if (navigator.share) await navigator.share({url});
+    else {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Link copied';
+    }
+  } catch (e) {
+    if (e.name !== 'AbortError') status.textContent = url;
+  }
+}
+const launch = get('.launch-share');
+if (launch) launch.onclick = () => share(location.href, get('#launch-share-status'));
+
+if (stage) {
+  const button = get('.cover button');
+  const error = get('.error');
+  function cover() {
+    video.controls = false;
+    stage.classList.add('ready');
+  }
+  cover();
+  button.onclick = () => {
+    stage.classList.remove('ready');
+    error.hidden = true;
+    video.controls = true;
+    video.play().catch(() => { error.hidden = false; });
+    video.focus({preventScroll:true});
+  };
+  video.onended = () => {
+    video.load();
+    cover();
+  };
+  video.onerror = () => {
+    if (video.dataset.film && stage.classList.contains('ready')) {
+      button.disabled = true;
+      get('#runtime').textContent = 'Full movie unavailable';
+    } else error.hidden = false;
+  };
+  if (video.dataset.film) {
+    // GitHub Pages serves the master once it is added at the reserved path.
+    const film = video.dataset.film;
+    fetch(film, {method:'HEAD'}).then(response => {
+      if (!response.ok || !response.headers.get('content-type')?.includes('video/mp4')) return;
+      video.onloadedmetadata = () => {
+        const seconds = Math.round(video.duration);
+        if (!Number.isFinite(seconds) || seconds <= 0) return;
+        get('#runtime').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0');
+        button.disabled = false;
+      };
+      get('.error a').href = film;
+      video.preload = 'metadata';
+      video.src = film;
+    }).catch(() => {}); // Keep the unavailable state when offline.
+  }
+}
+
+if (dialog) {
+  const status = get('dialog p');
+  for (const link of document.querySelectorAll('.shelf a')) {
+    link.onclick = event => {
+      if (!dialog.showModal || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      status.textContent = '';
+      get('details').open = false;
+      get('#movie-title').textContent = getTitle(link);
+      get('#guide').href = 'library.html#' + link.dataset.guide;
+      get('#open').href = get('#save').href = link.href;
+      get('#share').onclick = () => share(link.href, status);
+      video.poster = link.querySelector('img').src;
+      video.src = link.href;
+      const chapters = {'dc-film-feature':'episode-one','cast-reel':'cast-reel'}[link.dataset.guide];
+      if (chapters && !link.href.includes('opener')) {
+        const track = document.createElement('track');
+        track.kind = 'chapters';
+        track.label = 'Chapters';
+        track.srclang = 'en';
+        track.src = 'assets/movie/' + chapters + '-chapters.vtt';
+        track.default = true;
+        video.append(track);
+      }
+      dialog.showModal();
+      video.play().catch(() => { if (dialog.open) status.textContent = 'Tap play to start or open More options.'; });
+    };
+  }
+  dialog.onclose = () => {
+    video.pause();
+    video.replaceChildren();
+    video.removeAttribute('src');
+    video.load();
+  };
+}
+function getTitle(link) {
+  return link.querySelector('span').textContent;
+}
+
+function bookmark() {
+  if (!get('.premiere')) return;
+  const id = location.hash.slice(1);
+  if (!id || id === 'home') return;
+  const routes = new Map([['launch','token'],['memes','memes'],['watch','cinema'],['crew','crew'],['cinema','cinema']]);
+  for (const slug of ['dirty','la-jefa','nadya','dread','outlaw','sheikh','the-jobber','tank','connect']) routes.set(slug,slug);
+  location.replace(routes.has(id) ? routes.get(id) + '.html' : 'library.html' + location.hash);
+}
+bookmark();
+window.addEventListener('hashchange', bookmark);

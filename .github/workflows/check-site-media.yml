@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - index.html
+      - "*.html"
+      - screen.js
       - cinema.js
       - continuous-review.html
       - watch.html
@@ -16,6 +18,8 @@ on:
     branches: [main]
     paths:
       - index.html
+      - "*.html"
+      - screen.js
       - cinema.js
       - continuous-review.html
       - watch.html
@@ -36,6 +40,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             /index.html
+            /*.html
+            /screen.js
             /cinema.js
             /continuous-review.html
             /watch.html
@@ -48,11 +54,12 @@ jobs:
       - name: Check playback JavaScript syntax
         run: |
           node --check cinema.js
+          node --check screen.js
           node <<'JS'
           const {readFileSync} = require('node:fs');
           const {Script} = require('node:vm');
 
-          for (const filename of ['index.html', 'continuous-review.html', 'watch.html']) {
+          for (const filename of ['index.html', 'memes.html', 'library.html', 'continuous-review.html', 'watch.html']) {
             const html = readFileSync(filename, 'utf8');
             for (const script of html.matchAll(/<script>([\s\S]*?)<\/script>/gi)) {
               const lineOffset = html.slice(0, script.index).split('\n').length - 1;

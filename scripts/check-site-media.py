@@ -233,7 +233,7 @@ def check_cast_cards(cast_cards):
     return errors
 
 
-def check(homepage, tracked):
+def check(homepage, tracked, *, library=True):
     ids = Counter(attrs["id"] for _, attrs in homepage.tags if attrs.get("id"))
     errors = [f"Duplicate homepage ID #{name}" for name, count in ids.items() if count > 1]
     media_paths = set()
@@ -273,7 +273,8 @@ def check(homepage, tracked):
                 if target not in ids:
                     errors.append(f"{attribute} points to missing #{target}")
 
-    errors.extend(check_cast_cards(homepage.cast_cards))
+    if library:
+        errors.extend(check_cast_cards(homepage.cast_cards))
     local = {local_path(url) for url in media_paths} - {None}
     errors.extend(f"Missing tracked media path {path}" for path in sorted(local - tracked))
     return sorted(set(errors)), local
@@ -284,9 +285,43 @@ def main():
     parser.add_argument("revision", nargs="?", default="HEAD", help="commit or ref to inspect")
     args = parser.parse_args()
     commit = git("rev-parse", "--verify", "--end-of-options", f"{args.revision}^{{commit}}").strip()
-    homepage = Homepage(git("show", f"{commit}:index.html"))
     tracked = set(git("ls-tree", "-r", "--name-only", "-z", commit).split("\0"))
+    catalog = "library.html" if "library.html" in tracked else "index.html"
+    homepage = Homepage(git("show", f"{commit}:{catalog}"))
     errors, media_paths = check(homepage, tracked)
+    if "library.html" in tracked:
+        sections = ["cinema.html", "crew.html", "memes.html", "token.html"] if "cinema.html" in tracked else []
+        for page in ["index.html", *sections, *(f"{slug}.html" for slug in homepage.cast_cards)]:
+            if page not in tracked:
+                errors.append(f"Missing page {page}")
+                continue
+            screen = Homepage(git("show", f"{commit}:{page}"))
+            issues, paths = check(screen, tracked, library=False)
+            errors.extend(f"{page}: {issue}" for issue in issues)
+            media_paths.update(paths)
+            players = [attrs for tag, attrs in screen.tags if tag == "video"]
+            if page in sections:
+                if page == "cinema.html":
+                    clips = {local_path(attrs["href"]) for tag, attrs in screen.tags
+                             if tag == "a" and "data-guide" in attrs}
+                    if not clips or clips - tracked:
+                        errors.append(f"Cinema clips missing: {clips - tracked}")
+                    media_paths.update(clips)
+                continue
+            if len(players) != 1 or not players[0].get("poster"):
+                errors.append(f"{page} needs one player with a poster")
+            elif page == "index.html" and sections:
+                master = "assets/movie/dirty-city-full.mp4"
+                if players[0].get("data-film") != master or players[0].get("src"):
+                    errors.append("Reserve the homepage player for the full movie")
+                if master in tracked:
+                    media_paths.add(master)
+                else:
+                    print(f"Full movie unavailable: {master}. Watch Movie must remain disabled.")
+                    if not any(tag == "button" and "disabled" in attrs for tag, attrs in screen.tags):
+                        errors.append("Missing film needs a disabled Watch Movie button")
+            elif not players[0].get("src"):
+                errors.append(f"{page} needs a video source")
     movie_durations = {}
     movie_sizes = {}
     for path in sorted(media_paths & tracked):
@@ -336,7 +371,7 @@ def main():
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"Verified {len(media_paths)} tracked media paths, fast start for {len(movie_durations)} homepage MP4s, nine matching crew intro controls, playback links, download links and sizes, and synchronized Episode 1 and cast reel chapters.")
+    print(f"Verified {len(media_paths)} tracked media paths, fast start for {len(movie_durations)} site MP4s, nine matching crew intro controls, playback links, download links and sizes, and synchronized Episode 1 and cast reel chapters.")
     return 0
 
 

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>Meme Factory | Dirty City</title>
+<meta property="og:image" content="https://dirtycity.xyz/assets/heist.webp">
+<link rel="stylesheet" href="screen.css">
+<script defer src="screen.js"></script>
+</head>
+<body>
+<header>
+<a class="logo" href="./">DIRTY <em>CITY</em></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>
+<nav id="nav"><a href="index.html">Home</a>
+<a href="cinema.html">Cinema</a>
+<a href="crew.html">Crew</a>
+<a href="memes.html" aria-current="page">Meme Factory</a>
+<a href="token.html">$DIRTY</a>
+</nav>
+<button id="sound" aria-label="Radio" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+<audio id="radio" loop preload="none" src="assets/audio/last-ferry-out-dockside.mp3"></audio>
+</header>
+<main>
+<section id="memes" aria-labelledby="mf-title"><div class="wrap">
+<h1 id="mf-title">MEME <span>FACTORY</span></h1>
+<div class="mf-grid">
+<canvas id="mf-preview" width="1080" height="1080" role="img" aria-label="Meme preview"></canvas>
+<div>
+<fieldset><legend>Pick your crew member · <span id="mf-name"></span></legend><div id="mf-cast"></div></fieldset>
+<label>Top caption<input id="mf-top" maxlength="64" value="WHEN THE GROUP CHAT SAYS" placeholder="Add a top line"></label>
+<label>Bottom caption<input id="mf-bottom" maxlength="64" value="DRESS CASUAL" placeholder="Add a punchline"></label>
+<div class="mf-controls"><button type="button" id="mf-save" disabled>Download PNG</button><button type="button" id="mf-mix">Shuffle captions</button></div>
+<p id="mf-status" role="status"></p>
+</div></div></div></section>
+<template><div class="rail">
+<a href="dirty.html"><img loading="lazy" width="384" height="384" src="assets/crew/billboard/dirty.webp" alt=""><strong>DIRTY</strong></a>
+<a href="la-jefa.html"><img loading="lazy" width="384" height="384" src="assets/crew/billboard/la-jefa.webp" alt=""><strong>LA JEFA</strong></a>
+<a href="dread.html"><img loading="lazy" width="384" height="384" src="assets/crew/billboard/dread.webp" alt=""><strong>DREAD</strong></a>
+<a href="nadya.html"><img loading="lazy" width="384" height="384" src="assets/crew/billboard/nadya.webp" alt=""><strong>NADYA</strong></a>
+<a href="sheikh.html"><img loading="lazy" width="384" height="384" src="assets/crew/billboard/sheikh-oil.webp" alt=""><strong>SHEIKH</strong></a>
+<a href="connect.html"><img loading="lazy" width="384" height="384" src="assets/crew/billboard/connect.webp" alt=""><strong>CONNECT</strong></a>
+<a href="tank.html"><img loading="lazy" width="384" height="384" src="assets/crew/billboard/tank.webp" alt=""><strong>TANK</strong></a>
+<a href="the-jobber.html"><img loading="lazy" width="384" height="384" src="assets/crew/billboard/the-jobber.webp" alt=""><strong>THE JOBBER</strong></a>
+<a href="outlaw.html"><img loading="lazy" width="384" height="384" src="assets/crew/billboard/outlaw.webp" alt=""><strong>OUTLAW</strong></a>
+</div></template>
+<script>
+(()=>{
+const el=id=>document.getElementById('mf-'+id)
+const canvas=el('preview'),ctx=canvas.getContext('2d'),save=el('save')
+const templates=[
+['WHEN THE GROUP CHAT SAYS','DRESS CASUAL'],
+['ME ON MY WAY TO','A MEETING THAT COULD BE A MEME'],
+['WHEN THE DRIVER SAYS','I KNOW A SHORTCUT'],
+['THE PLAN WAS SIMPLE','THEN THE GROUP CHAT VOTED'],
+['WHEN YOU DRAW YOUR OWN NAME','IN SECRET SANTA'],
+['NINE PEOPLE IN THE CREW','ONE PHONE CHARGER'],
+['WHEN THE BOSS SAYS','QUICK FAVOR'],
+['MY FACE WHEN','THE GPS SAYS RECALCULATING']
+]
+let active,photo,preset=0
+function caption(value,bottom){
+ const words=value.trim().toUpperCase().split(/\s+/)
+ let lines,size
+ for(size=112;size>=34;size-=2){
+  ctx.font=size+'px Anton, Impact, sans-serif'
+  lines=['']
+  for(const word of words.flatMap(w=>w.match(/.{1,24}/gu)||[''])){
+   let i=lines.length-1,next=(lines[i]+' '+word).trim()
+   if(lines[i] && ctx.measureText(next).width>990)lines.push(word)
+   else lines[i]=next
+  }
+  if(lines.length*size*1.2<=275 && lines.every(l=>ctx.measureText(l).width<=990))break
+ }
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round'
+ ctx.strokeStyle='#070407';ctx.lineWidth=size*.095
+ ctx.fillStyle=bottom?'#ffce19':'white'
+ lines.forEach((line,i)=>{
+  const y=bottom?1040-size*.6-(lines.length-1-i)*size*1.2:40+size*.6+i*size*1.2
+  ctx.strokeText(line,540,y,990);ctx.fillText(line,540,y,990)
+ })
+}
+function render(){
+ if(!photo)return
+ ctx.drawImage(photo,0,0,1080,1080)
+ const shade=ctx.createLinearGradient(0,0,0,1080)
+ shade.addColorStop(0,'#0009');shade.addColorStop(.32,'#0000');shade.addColorStop(.68,'#0000');shade.addColorStop(1,'#000b')
+ ctx.fillStyle=shade;ctx.fillRect(0,0,1080,1080)
+ caption(el('top').value,false);caption(el('bottom').value,true)
+ canvas.setAttribute('aria-label',[active.title,el('top').value,el('bottom').value].join(' — '))
+}
+for(const card of document.querySelectorAll('template')[0].content.querySelectorAll('a')){
+ const source=card.querySelector('img')
+ if(!source)continue
+ const b=document.createElement('button'),img=new Image()
+ b.type='button';b.title=card.textContent
+ b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed','false')
+ img.alt=''
+ img.loading='lazy'
+ img.sizes='64px'
+ img.srcset=source.srcset
+ img.src=source.src
+ b.append(img);el('cast').append(b)
+ b.onclick=async()=>{
+  active?.setAttribute('aria-pressed','false');active=b;b.setAttribute('aria-pressed','true')
+  el('name').textContent=b.title;photo=null;save.disabled=true
+  ctx.clearRect(0,0,1080,1080);el('status').textContent='Loading portrait…'
+  try{
+   const portrait = new Image()
+   portrait.src = source.src.replace("/billboard/","/realistic/")
+   await Promise.all([portrait.decode(),document.fonts.load('90px Anton').catch(()=>{})])
+   if(active!==b)return
+   photo=portrait;render();save.disabled=false
+   el('status').textContent='1080 × 1080 PNG · Captions stay on your device.'
+  }catch{if(active===b)el('status').textContent='Portrait unavailable. Choose another crew member or reload.'}
+ }
+}
+el('top').oninput=el('bottom').oninput=render
+el('mix').onclick=()=>{
+ preset=(preset+1+Math.floor(Math.random()*(templates.length-1)))%templates.length
+ el('top').value=templates[preset][0];el('bottom').value=templates[preset][1];render()
+}
+save.onclick=()=>{
+ const a=document.createElement('a')
+ a.download='dirty-city-'+active.title.toLowerCase().replace(/\W+/g,'-')+'.png'
+ a.href=canvas.toDataURL('image/png');a.click()
+}
+if ('IntersectionObserver' in window) {
+ const previewObserver = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return
+  previewObserver.disconnect()
+  if (!active) el('cast').firstElementChild?.click()
+ })
+ previewObserver.observe(canvas)
+} else {
+ el('cast').firstElementChild?.click()
+}
+})()
+</script>
+
+</main>
+<footer><a href="library.html#soundtrack">♫ Last Ferry Out</a><a href="https://x.com/intent/post?url=https%3A%2F%2Fdirtycity.xyz">Share on X</a><a href="https://solana.com/">Solana</a><a href="https://pump.fun/">Pump.fun</a></footer>
+</body></html>
