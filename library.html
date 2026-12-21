@@ -740,6 +740,15 @@ episodePlayer.addEventListener('ended', () => {
 });
 episodePlayer.addEventListener('error', () => {
   showEpisodeContinuation('The Episode 1 preview could not play.');
+
+  const directUrl = new URL(document.getElementById('episode-open-mp4').href);
+  const position = episodePlayer.currentTime;
+  const canResume = Number.isFinite(position) && position > 0.25;
+  if (canResume) directUrl.hash = 't=' + position.toFixed(3);
+  const fallback = document.createElement('a');
+  fallback.href = directUrl.href;
+  fallback.textContent = canResume ? 'Resume in the MP4' : 'Open the MP4 directly';
+  episodeBufferStatus.append(' · ', fallback);
 });
 
 function openEpisodeRecap({restoreFocusOnly = false} = {}) {
