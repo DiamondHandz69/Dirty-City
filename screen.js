@@ -226,6 +226,7 @@ if (typeof dialog?.showModal === 'function') {
         video.append(track);
       }
       dialog.showModal();
+      dialog.scrollTop = 0;
       const attempt = video.play();
       playAttempt = attempt;
       attempt.catch(error => {
