@@ -726,13 +726,20 @@ watchCurrentScene(episodePlayer, Array.from(document.querySelectorAll('.episode-
   episodeCurrentScene.textContent = scene ? 'Current scene: ' + scene.textContent : '';
 });
 
-episodePlayer.addEventListener('ended', () => {
-  episodeNextWatch.open = true;
+function showEpisodeContinuation(message) {
   const continuation = document.createElement('a');
   continuation.href = '#episode-crossing-clue';
   continuation.textContent = 'Follow La Jefa’s Berth 9 clue';
   continuation.addEventListener('click', openEpisodeRecapFromLink);
-  episodeBufferStatus.replaceChildren('Episode 1 preview finished. ', continuation);
+  episodeBufferStatus.replaceChildren(message + ' ', continuation);
+}
+
+episodePlayer.addEventListener('ended', () => {
+  episodeNextWatch.open = true;
+  showEpisodeContinuation('Episode 1 preview finished.');
+});
+episodePlayer.addEventListener('error', () => {
+  showEpisodeContinuation('The Episode 1 preview could not play.');
 });
 
 function openEpisodeRecap({restoreFocusOnly = false} = {}) {
