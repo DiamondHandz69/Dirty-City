@@ -26,7 +26,6 @@ function showRadioFailure() {
 
 sound.onclick = async () => {
   if (!radio.paused) return radio.pause();
-  video?.pause();
   if (radio.error) radio.load();
   try {
     await radio.play();
@@ -36,6 +35,7 @@ sound.onclick = async () => {
 };
 radio.addEventListener('playing', () => {
   if (radio.paused) return;
+  video?.pause();
   sound.setAttribute('aria-pressed', 'true');
   sound.setAttribute('aria-label', 'Radio');
 });
