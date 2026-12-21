@@ -45,15 +45,19 @@ radio.addEventListener('pause', () => {
 radio.addEventListener('error', showRadioFailure);
 video?.addEventListener('play', () => radio.pause());
 
+const shareRequests = new WeakMap();
 async function share(url, status) {
+  const request = Symbol();
+  shareRequests.set(status, request);
+  status.textContent = '';
   try {
     if (navigator.share) await navigator.share({url});
     else {
       await navigator.clipboard.writeText(url);
-      status.textContent = 'Link copied';
+      if (shareRequests.get(status) === request) status.textContent = 'Link copied';
     }
   } catch (e) {
-    if (e.name !== 'AbortError') status.textContent = url;
+    if (e.name !== 'AbortError' && shareRequests.get(status) === request) status.textContent = url;
   }
 }
 const launch = get('.launch-share');
@@ -169,6 +173,7 @@ if (typeof dialog?.showModal === 'function') {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
       event.preventDefault();
       clearBuffering();
+      shareRequests.delete(status);
       status.textContent = '';
       get('details').open = false;
       get('#movie-title').textContent = getTitle(link);
@@ -200,6 +205,7 @@ if (typeof dialog?.showModal === 'function') {
   dialog.onclose = () => {
     if (dialog.open) return;
     playAttempt = undefined;
+    shareRequests.delete(status);
     clearBuffering();
     video.pause();
     video.replaceChildren();
