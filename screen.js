@@ -107,6 +107,31 @@ if (stage) {
 if (typeof dialog?.showModal === 'function') {
   const status = get('dialog p');
   let playAttempt;
+  let bufferingTimer;
+  const bufferingMessage = 'Buffering clip…';
+
+  function clearBuffering() {
+    clearTimeout(bufferingTimer);
+    bufferingTimer = undefined;
+    if (status.textContent === bufferingMessage) status.textContent = '';
+  }
+
+  function showSustainedBuffering() {
+    if (!dialog.open || video.paused || video.error || bufferingTimer !== undefined) return;
+    bufferingTimer = setTimeout(() => {
+      bufferingTimer = undefined;
+      if (dialog.open && !video.paused && !video.error &&
+          video.readyState < video.HAVE_FUTURE_DATA && !status.textContent) {
+        status.textContent = bufferingMessage;
+      }
+    }, 500);
+  }
+
+  for (const event of ['waiting', 'stalled']) video.addEventListener(event, showSustainedBuffering);
+  for (const event of ['canplay', 'playing', 'pause', 'ended', 'emptied', 'error']) {
+    video.addEventListener(event, clearBuffering);
+  }
+
   const continuations = new Map([
     ['dirty-city-episode-1-radio-cut.mp4', {
       message: 'Episode 1 preview finished.',
@@ -143,6 +168,7 @@ if (typeof dialog?.showModal === 'function') {
     link.onclick = event => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
       event.preventDefault();
+      clearBuffering();
       status.textContent = '';
       get('details').open = false;
       get('#movie-title').textContent = getTitle(link);
@@ -174,6 +200,7 @@ if (typeof dialog?.showModal === 'function') {
   dialog.onclose = () => {
     if (dialog.open) return;
     playAttempt = undefined;
+    clearBuffering();
     video.pause();
     video.replaceChildren();
     video.removeAttribute('src');
