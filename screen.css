@@ -84,7 +84,10 @@ dialog form{float:right}
 dialog video{position:static;display:block;aspect-ratio:16/9;height:auto;max-height:67svh;background:black}
 details{padding:18px 0;border-bottom:1px solid #333}
 details a,details button{display:inline-block;margin:16px 20px 0 0;color:#efc888}
-dialog p:empty{display:none}
+dialog > p[role="status"]{margin:0}
+dialog > p[role="status"]:not(:empty){margin-top:12px}
+dialog > p[role="status"] a{display:inline-flex;align-items:center;min-height:44px;color:#efc888;text-decoration:underline}
+dialog > p[role="status"] a:focus-visible{outline:2px solid #efc888;outline-offset:3px}
 .token-panel,.token-panel+details{max-width:680px;margin:auto;line-height:1.6}
 .launch-status{font-weight:bold;font-size:20px}
 .token-emblems,.launch-actions,.token-facts div{display:flex;gap:16px;align-items:center}
