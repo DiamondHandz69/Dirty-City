@@ -74,12 +74,26 @@ if (stage) {
     video.controls = false;
     stage.classList.add('ready');
   }
+  function showStageError() {
+    error.hidden = false;
+    if (video.dataset.film || !video.controls) return;
+    const restoreFocus = document.activeElement === video;
+    cover();
+    if (restoreFocus) button.focus({preventScroll:true});
+  }
+
+  let stagePlayAttempt;
   cover();
   button.onclick = () => {
+    if (!video.dataset.film && video.error) video.load();
     stage.classList.remove('ready');
     error.hidden = true;
     video.controls = true;
-    video.play().catch(() => { error.hidden = false; });
+    const attempt = video.play();
+    stagePlayAttempt = attempt;
+    attempt.catch(reason => {
+      if (stagePlayAttempt === attempt && reason.name !== 'AbortError') showStageError();
+    });
     video.focus({preventScroll:true});
   };
   video.onended = () => {
@@ -92,7 +106,7 @@ if (stage) {
     if (video.dataset.film && stage.classList.contains('ready')) {
       button.disabled = true;
       get('#runtime').textContent = 'Full movie unavailable';
-    } else error.hidden = false;
+    } else showStageError();
   };
   if (video.dataset.film) {
     // GitHub Pages serves the master once it is added at the reserved path.
