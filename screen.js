@@ -56,8 +56,12 @@ async function share(url, status) {
       await navigator.clipboard.writeText(url);
       if (shareRequests.get(status) === request) status.textContent = 'Link copied';
     }
-  } catch (e) {
-    if (e.name !== 'AbortError' && shareRequests.get(status) === request) status.textContent = url;
+  } catch (error) {
+    if (error.name === 'AbortError' || shareRequests.get(status) !== request) return;
+    const fallback = document.createElement('a');
+    fallback.href = url;
+    fallback.textContent = 'Open the link';
+    status.replaceChildren('Sharing unavailable. ', fallback);
   }
 }
 const launch = get('.launch-share');
