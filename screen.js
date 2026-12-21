@@ -159,6 +159,11 @@ if (typeof dialog?.showModal === 'function') {
   }
 
   const continuations = new Map([
+    ['dirty-city-launch-trailer.mp4', {
+      message: 'Launch trailer finished.',
+      anchor: 'dc-film-feature',
+      label: 'Watch the Episode 1 radio cut',
+    }],
     ['dirty-city-episode-1-radio-cut.mp4', {
       message: 'Episode 1 preview finished.',
       anchor: 'episode-next-watch',
