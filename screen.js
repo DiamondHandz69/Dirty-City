@@ -114,6 +114,10 @@ if (stage) {
 
 if (typeof dialog?.showModal === 'function') {
   const status = get('dialog p');
+  const options = get('dialog details');
+  const shareStatus = document.createElement('div');
+  shareStatus.setAttribute('role', 'status');
+  options.append(shareStatus);
   let playAttempt;
   let bufferingTimer;
   const bufferingMessage = 'Buffering clip…';
@@ -181,13 +185,14 @@ if (typeof dialog?.showModal === 'function') {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
       event.preventDefault();
       clearBuffering();
-      shareRequests.delete(status);
+      shareRequests.delete(shareStatus);
+      shareStatus.textContent = '';
       status.textContent = '';
-      get('details').open = false;
+      options.open = false;
       get('#movie-title').textContent = getTitle(link);
       get('#guide').href = 'library.html#' + link.dataset.guide;
       get('#open').href = get('#save').href = link.href;
-      get('#share').onclick = () => share(link.href, status);
+      get('#share').onclick = () => share(link.href, shareStatus);
       video.replaceChildren();
       video.poster = link.querySelector('img').src;
       video.src = link.href;
@@ -213,7 +218,7 @@ if (typeof dialog?.showModal === 'function') {
   dialog.onclose = () => {
     if (dialog.open) return;
     playAttempt = undefined;
-    shareRequests.delete(status);
+    shareRequests.delete(shareStatus);
     clearBuffering();
     video.pause();
     video.replaceChildren();
