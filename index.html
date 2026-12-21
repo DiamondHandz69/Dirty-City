@@ -8,6 +8,22 @@
 <meta property="og:image" content="https://dirtycity.xyz/assets/heist.webp">
 <link rel="stylesheet" href="screen.css">
 <script defer src="screen.js"></script>
+<style>
+.premiere .cover button:disabled { display: none; }
+.premiere .cover button:disabled ~ .browse {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 5px;
+  background: #b91c2b;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.premiere .cover button:disabled ~ .browse:hover { text-decoration: underline; }
+.premiere .cover .browse:focus-visible { outline: 2px solid #efc888; outline-offset: 3px; }
+</style>
 </head>
 <body>
 <header>
@@ -30,8 +46,8 @@
 <h1>The Christmas<br>Heist</h1>
 <p>Nine outlaws. One missing shipment. A Christmas getaway turns into a hunt for the traitor.</p>
 <button disabled aria-describedby="runtime">WATCH MOVIE</button>
-<p id="runtime" role="status">Full movie unavailable</p>
 <a class="browse" href="library.html#dc-film-feature">Watch the Episode 1 preview →</a>
+<p id="runtime" role="status">Full movie unavailable</p>
 </div>
 <p class="error" hidden>Playback interrupted. <a >Open MP4 ↗</a></p>
 </section>
