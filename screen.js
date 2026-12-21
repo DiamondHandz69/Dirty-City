@@ -166,7 +166,7 @@ if (typeof dialog?.showModal === 'function') {
     }],
     ['dirty-city-episode-1-radio-cut.mp4', {
       message: 'Episode 1 preview finished.',
-      anchor: 'episode-next-watch',
+      anchor: 'episode-crossing-clue',
       label: 'Follow La Jefa’s Berth 9 clue',
     }],
     ['dirty-city-episode-2-cold-open.mp4', {
