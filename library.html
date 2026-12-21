@@ -731,7 +731,7 @@ function showEpisodeContinuation(message) {
   continuation.href = '#episode-crossing-clue';
   continuation.textContent = 'Follow La Jefa’s Berth 9 clue';
   continuation.addEventListener('click', openEpisodeRecapFromLink);
-  episodeBufferStatus.replaceChildren(message + ' ', continuation);
+  episodeBufferStatus.replaceChildren(message ? message + ' ' : '', continuation);
 }
 
 episodePlayer.addEventListener('ended', () => {
@@ -739,16 +739,7 @@ episodePlayer.addEventListener('ended', () => {
   showEpisodeContinuation('Episode 1 preview finished.');
 });
 episodePlayer.addEventListener('error', () => {
-  showEpisodeContinuation('The Episode 1 preview could not play.');
-
-  const directUrl = new URL(document.getElementById('episode-open-mp4').href);
-  const position = episodePlayer.currentTime;
-  const canResume = Number.isFinite(position) && position > 0.25;
-  if (canResume) directUrl.hash = 't=' + position.toFixed(3);
-  const fallback = document.createElement('a');
-  fallback.href = directUrl.href;
-  fallback.textContent = canResume ? 'Resume in the MP4' : 'Open the MP4 directly';
-  episodeBufferStatus.append(' · ', fallback);
+  showEpisodeContinuation();
 });
 
 function openEpisodeRecap({restoreFocusOnly = false} = {}) {
