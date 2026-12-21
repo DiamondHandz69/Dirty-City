@@ -166,8 +166,12 @@ if (typeof dialog?.showModal === 'function') {
   video.addEventListener('error', () => {
     if (!dialog.open || !video.error || !video.src) return;
     const fallback = document.createElement('a');
-    fallback.href = video.src;
-    fallback.textContent = 'Open the MP4 directly';
+    const directUrl = new URL(video.src);
+    const position = video.currentTime;
+    const canResume = Number.isFinite(position) && position > 0.25;
+    if (canResume) directUrl.hash = 't=' + position.toFixed(3);
+    fallback.href = directUrl.href;
+    fallback.textContent = canResume ? 'Resume in the MP4' : 'Open the MP4 directly';
     status.replaceChildren('This clip could not play. ', fallback);
   });
 
