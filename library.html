@@ -743,7 +743,10 @@ episodePlayer.addEventListener('error', () => {
 });
 
 function openEpisodeRecap({restoreFocusOnly = false} = {}) {
-  if (!restoreFocusOnly) episodeNextWatch.open = true;
+  if (!restoreFocusOnly) {
+    episodeNextWatch.open = true;
+    if (!episodePlayer.paused) episodePlayer.pause();
+  }
   const hash = location.hash;
   const target = hash === '#episode-next-watch'
     ? episodeNextWatch.querySelector('summary')
@@ -758,7 +761,6 @@ function openEpisodeRecap({restoreFocusOnly = false} = {}) {
 
 function openEpisodeRecapFromLink(event) {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
-  if (event.currentTarget.id === 'episode-recap-link' && !episodePlayer.paused) episodePlayer.pause();
   if (location.hash === event.currentTarget.hash) openEpisodeRecap();
 }
 
