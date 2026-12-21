@@ -230,7 +230,10 @@ if (typeof dialog?.showModal === 'function') {
       playAttempt = attempt;
       attempt.catch(error => {
         if (playAttempt !== attempt || !dialog.open || !video.paused || video.error || error.name === 'AbortError') return;
-        status.textContent = 'Tap play to start or open More options.';
+        const fallback = document.createElement('a');
+        fallback.href = link.href;
+        fallback.textContent = 'Open the MP4 directly';
+        status.replaceChildren('Tap play to start, or ', fallback, '.');
       });
     };
   }
