@@ -95,7 +95,11 @@ if (stage) {
   let stagePlayAttempt;
   cover();
   button.onclick = () => {
-    if (!video.dataset.film && video.error) video.load();
+    if (!video.dataset.film && video.error) {
+      const position = video.ended ? 0 : video.currentTime;
+      video.load();
+      if (Number.isFinite(position) && position > 0) video.currentTime = position;
+    }
     stage.classList.remove('ready');
     error.hidden = true;
     video.controls = true;
