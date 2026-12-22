@@ -832,6 +832,10 @@ function syncChapterDisclosure() {
 
 function openLinkedChapterSection({restoreFocusOnly = false} = {}) {
   const hash = location.hash;
+  const readingTargets = ['#chapter-two-next-scene', '#chapter-two-manifest', '#chapter-two-seal', '#chapter-two-dread-report'];
+  if (!restoreFocusOnly && readingTargets.includes(hash) && !chapterColdOpenPlayer.paused) {
+    chapterColdOpenPlayer.pause();
+  }
 
   function canFocus(target) {
     return location.hash === hash && (!restoreFocusOnly ||
@@ -923,9 +927,6 @@ document.addEventListener('click', event => {
   if (!link) return;
   if ((episodeNextWatch.contains(link) || link.hash === '#next-chapter') && !episodePlayer.paused) {
     episodePlayer.pause();
-  }
-  if (link.hash !== '#chapter-two-cold-open' && chapterColdOpen.contains(link) && !chapterColdOpenPlayer.paused) {
-    chapterColdOpenPlayer.pause();
   }
   if (link.hash === '#chapter-two-next-scene') chapterScript.open = true;
   if (location.hash === link.hash) openLinkedChapterSection();
