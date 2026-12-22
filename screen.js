@@ -123,20 +123,16 @@ if (stage) {
     } else showStageError();
   };
   if (video.dataset.film) {
-    // GitHub Pages serves the master once it is added at the reserved path.
     const film = video.dataset.film;
-    fetch(film, {method:'HEAD'}).then(response => {
-      if (!response.ok || !response.headers.get('content-type')?.includes('video/mp4')) return;
-      video.onloadedmetadata = () => {
-        const seconds = Math.round(video.duration);
-        if (!Number.isFinite(seconds) || seconds <= 0) return;
-        get('#runtime').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0');
-        button.disabled = false;
-      };
+    video.onloadedmetadata = () => {
+      const seconds = Math.round(video.duration);
+      if (!Number.isFinite(seconds) || seconds <= 0) return;
+      get('#runtime').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
       get('.error a').href = film;
-      video.preload = 'metadata';
-      video.src = film;
-    }).catch(() => {}); // Keep the unavailable state when offline.
+      button.disabled = false;
+    };
+    video.preload = 'metadata';
+    video.src = film;
   }
 }
 
