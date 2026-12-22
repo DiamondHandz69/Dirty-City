@@ -174,6 +174,11 @@ if (typeof dialog?.showModal === 'function') {
   }
 
   const continuations = new Map([
+    ['dirty-city-cast-reel.mp4', {
+      message: 'Cast reel finished.',
+      anchor: 'crew',
+      label: 'Browse the individual crew intros',
+    }],
     ['dirty-city-launch-trailer.mp4', {
       message: 'Launch trailer finished.',
       anchor: 'dc-film-feature',
