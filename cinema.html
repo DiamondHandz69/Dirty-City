@@ -8,8 +8,13 @@
 <meta property="og:image" content="https://dirtycity.xyz/assets/heist.webp">
 <link rel="stylesheet" href="screen.css">
 <script defer src="screen.js"></script>
+<style>
+.skip-to-content { position: absolute; inset: 8px auto auto 8px; z-index: 4; padding: 12px; background: #faf6ee; color: #09090b; transform: translateY(calc(-100% - 8px)); }
+.skip-to-content:focus { transform: none; outline: 2px solid #efc888; outline-offset: 2px; }
+</style>
 </head>
 <body>
+<a class="skip-to-content" href="#main">Skip to content</a>
 <header>
 <a class="logo" href="./">DIRTY <em>CITY</em></a>
 <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>
@@ -22,7 +27,7 @@
 <button id="sound" aria-label="Radio" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
 <audio id="radio" loop preload="none" src="assets/audio/last-ferry-out-dockside.mp3"></audio>
 </header>
-<main>
+<main id="main" tabindex="-1">
 <div class="wrap"><h1>Cinema</h1>
 <dialog aria-labelledby="movie-title">
 <form method="dialog"><button aria-label="Close player">×</button></form>
