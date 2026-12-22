@@ -138,6 +138,7 @@ if (typeof dialog?.showModal === 'function') {
   shareStatus.setAttribute('role', 'status');
   options.append(shareStatus);
   let playAttempt;
+  let clipTrigger;
   let bufferingTimer;
   const bufferingMessage = 'Buffering clip…';
 
@@ -230,6 +231,7 @@ if (typeof dialog?.showModal === 'function') {
         track.default = true;
         video.append(track);
       }
+      clipTrigger = link;
       dialog.showModal();
       dialog.scrollTop = 0;
       const attempt = video.play();
@@ -252,6 +254,10 @@ if (typeof dialog?.showModal === 'function') {
     video.replaceChildren();
     video.removeAttribute('src');
     video.load();
+    if (document.activeElement === document.body || dialog.contains(document.activeElement)) {
+      clipTrigger?.focus({preventScroll: true});
+    }
+    clipTrigger = undefined;
   };
 }
 function getTitle(link) {
