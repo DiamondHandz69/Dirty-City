@@ -24,13 +24,15 @@ function showRadioFailure() {
   sound.setAttribute('aria-label', 'Radio unavailable. Retry');
 }
 
+let radioRequest = 0;
 sound.onclick = async () => {
+  const request = ++radioRequest;
   if (!radio.paused) return radio.pause();
   if (radio.error) radio.load();
   try {
     await radio.play();
   } catch (error) {
-    if (error.name !== 'AbortError' && radio.paused) showRadioFailure();
+    if (request === radioRequest && error.name !== 'AbortError' && radio.paused) showRadioFailure();
   }
 };
 radio.addEventListener('playing', () => {
@@ -43,7 +45,10 @@ radio.addEventListener('pause', () => {
   if (radio.paused) sound.setAttribute('aria-pressed', 'false');
 });
 radio.addEventListener('error', showRadioFailure);
-video?.addEventListener('play', () => radio.pause());
+video?.addEventListener('play', () => {
+  radioRequest++;
+  radio.pause();
+});
 
 const shareRequests = new WeakMap();
 async function share(url, status) {
