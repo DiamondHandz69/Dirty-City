@@ -186,15 +186,18 @@ if (typeof dialog?.showModal === 'function') {
       label: 'Compare the signatures on Connect’s manifest',
     }],
   ]);
+  function createContinuationLink(continuation) {
+    const next = document.createElement('a');
+    next.href = 'library.html#' + continuation.anchor;
+    next.textContent = continuation.label;
+    return next;
+  }
   video.addEventListener('ended', () => {
     if (!dialog.open || !video.ended) return;
     const clip = new URL(video.src).pathname.split('/').pop();
     const continuation = continuations.get(clip);
     if (!continuation) return;
-    const next = document.createElement('a');
-    next.href = 'library.html#' + continuation.anchor;
-    next.textContent = continuation.label;
-    status.replaceChildren(continuation.message + ' ', next);
+    status.replaceChildren(continuation.message + ' ', createContinuationLink(continuation));
   });
   video.addEventListener('playing', () => { status.textContent = ''; });
   video.addEventListener('error', () => {
@@ -206,7 +209,10 @@ if (typeof dialog?.showModal === 'function') {
     if (canResume) directUrl.hash = 't=' + position.toFixed(3);
     fallback.href = directUrl.href;
     fallback.textContent = canResume ? 'Resume in the MP4' : 'Open the MP4 directly';
-    status.replaceChildren('This clip could not play. ', fallback);
+    const continuation = continuations.get(directUrl.pathname.split('/').pop());
+    const actions = ['This clip could not play. ', fallback];
+    if (continuation) actions.push(' · ', createContinuationLink(continuation));
+    status.replaceChildren(...actions);
   });
 
   for (const link of document.querySelectorAll('.shelf a[data-guide]')) {
