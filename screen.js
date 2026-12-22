@@ -55,12 +55,17 @@ async function share(url, status) {
   const request = Symbol();
   shareRequests.set(status, request);
   status.textContent = '';
-  try {
-    if (navigator.share) await navigator.share({url});
-    else {
-      await navigator.clipboard.writeText(url);
-      if (shareRequests.get(status) === request) status.textContent = 'Link copied';
+  if (navigator.share) {
+    try {
+      await navigator.share({url});
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError' || shareRequests.get(status) !== request) return;
     }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    if (shareRequests.get(status) === request) status.textContent = 'Link copied';
   } catch (error) {
     if (error.name === 'AbortError' || shareRequests.get(status) !== request) return;
     const fallback = document.createElement('a');
