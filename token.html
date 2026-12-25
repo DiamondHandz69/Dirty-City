@@ -16,6 +16,14 @@ gtag('config', 'G-XHR3QWX11D');
 <meta property="og:image" content="https://dirtycity.xyz/assets/heist.webp">
 <link rel="stylesheet" href="screen.css">
 <script defer src="screen.js"></script>
+<style>
+.dirty-hq{max-width:780px;margin:20px auto 28px;padding:20px;background:#141418;border:1px solid #343038;border-radius:10px}
+.dirty-hq h2{margin:0 0 8px;font-size:26px}.dirty-hq h3{margin:22px 0 8px;font-size:17px;color:#efc888}
+.dirty-hq p{line-height:1.5;font-size:14px;color:#d1cdca}.hq-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.hq-metrics div{padding:12px;background:#09090b;border:1px solid #333;border-radius:6px}.hq-metrics dt{font-size:12px;color:#c9c5c3}.hq-metrics dd{margin:4px 0 0;font-size:20px;color:#faf6ee}
+.hq-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hq-choices button{font:inherit;color:#faf6ee;background:#26232a;border:1px solid #555;border-radius:5px;padding:12px 6px;min-height:48px;cursor:pointer}.hq-choices button:disabled{opacity:.65;cursor:default}.hq-choices button[aria-pressed=true]{border-color:#efc888;color:#efc888}.hq-choices button:focus-visible{outline:2px solid #efc888;outline-offset:2px}.hq-choices small{display:block;margin-top:4px;font-size:12px;color:#d1cdca}
+.dirty-hq a{color:#efc888}.hq-status{min-height:2em}
+</style>
 </head>
 <body>
 <header>
@@ -52,6 +60,34 @@ gtag('config', 'G-XHR3QWX11D');
 <details><summary>What are the risks?</summary><p>Meme tokens can lose their entire value. Never share your wallet recovery phrase or private keys.</p></details>
 </div>
 </section>
+<section class="dirty-hq" id="dirty-hq" aria-labelledby="hq-title">
+<h2 id="hq-title">$DIRTY HQ</h2><p>PRE-LAUNCH · Official token statistics will be available after the verified launch.</p>
+<dl class="hq-metrics"><div><dt>Market cap</dt><dd>—</dd></div><div><dt>Token price</dt><dd>—</dd></div><div><dt>Holders</dt><dd>—</dd></div><div><dt>24h volume</dt><dd>—</dd></div></dl>
+<h3 id="story-poll">Community voting</h3><p>Who should lead the next mission?</p>
+<div class="hq-choices" role="group" aria-labelledby="story-poll">
+<button type="button" data-choice="DIRTY" aria-pressed="false" disabled>DIRTY<small>—</small></button>
+<button type="button" data-choice="LA JEFA" aria-pressed="false" disabled>LA JEFA<small>—</small></button>
+<button type="button" data-choice="NADYA" aria-pressed="false" disabled>NADYA<small>—</small></button>
+<button type="button" data-choice="JOBBER" aria-pressed="false" disabled>JOBBER<small>—</small></button>
+</div><p id="hq-status" class="hq-status" role="status">Connecting to the poll…</p>
+<p>No wallet or login required. Informal fan poll; one vote per browser where possible, with abuse limits using protected browser and network identifiers. Results help guide the story, but do not guarantee an outcome.</p>
+<p><a href="underground.html">Discuss the next mission ↗</a> · <a href="https://x.com/dirtycityxyz?s=11" rel="noopener noreferrer" target="_blank">X</a> · <a href="https://t.me/THEDIRTYCIYY" rel="noopener noreferrer" target="_blank">Telegram</a></p>
+<noscript><p>Enable JavaScript to participate in the poll.</p></noscript>
+</section>
+<script>
+(()=>{
+const endpoint="https://kaqqogiokzgfwgmjsxzg.supabase.co/functions/v1/story-poll";
+const buttons=[...document.querySelectorAll(".hq-choices button")],status=document.getElementById("hq-status");
+let guest="",voted="",busy=false,online=false;
+try{guest=localStorage.getItem("dc-story-guest")||"";voted=localStorage.getItem("dc-story-choice")||"";if(!/^[0-9a-f]{64}$/.test(guest)){guest=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,"0")).join("");localStorage.setItem("dc-story-guest",guest);voted="";localStorage.removeItem("dc-story-choice");}}catch{status.textContent="Voting requires browser storage. Please enable it.";return;}
+function controls(){for(const b of buttons){b.disabled=busy||!online||!!voted;b.setAttribute("aria-pressed",String(b.dataset.choice===voted));}}
+function show(counts){if(!counts||!buttons.every(b=>Number.isSafeInteger(counts[b.dataset.choice])&&counts[b.dataset.choice]>=0))throw Error("Invalid results");for(const b of buttons){const n=counts[b.dataset.choice];b.querySelector("small").textContent=n+" vote"+(n===1?"":"s");}}
+async function api(payload){const response=await fetch(endpoint,payload?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store"}:{cache:"no-store"});const data=await response.json();if(!response.ok)throw Error(data.error||"Poll unavailable.");return data;}
+async function load(){try{const data=await api();show(data.counts);online=true;status.textContent=voted?"Your vote: "+voted+".":"Choose your favorite character."; }catch{online=false;status.textContent="Poll temporarily unavailable. Refresh to try again.";}controls();}
+for(const b of buttons)b.addEventListener("click",async()=>{if(busy||!online||voted)return;busy=true;controls();status.textContent="Saving vote…";try{const data=await api({guest,choice:b.dataset.choice});if(!buttons.some(x=>x.dataset.choice===data.choice))throw Error("Vote not confirmed.");voted=data.choice;try{localStorage.setItem("dc-story-choice",voted);}catch{}show(data.counts);status.textContent=data.already?"Your existing vote: "+voted+".":"Vote saved: "+voted+".";}catch(e){status.textContent=e.message;}finally{busy=false;controls();}});
+load();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!busy)load();});
+})();
+</script>
 <details><summary>Holder plans</summary><ul><li id="holder-cameos"><span class="production-state production-wip">PLANNED</span><h4>07 / Night Shift at Berth 9</h4><p>The top nine eligible $DIRTY holders at a future, announced balance snapshot will each be invited to create a guest character for a Dirty City scene. Each character gets an on-screen moment. The episode will be public.</p><p>The snapshot date and eligibility details will be announced before casting. Project and liquidity wallets will be excluded.</p></li>
 <li><span class="production-state production-wip">IN EXPLORATION</span><h4>08 / Round two for holders ranked 10–20</h4><p>We’re exploring a follow-up for eligible holders ranked 10–20. The format and timing are open.</p></li>
 </ul></details></div>
