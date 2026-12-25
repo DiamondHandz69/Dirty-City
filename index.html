@@ -32,11 +32,14 @@ gtag('config', 'G-XHR3QWX11D');
 }
 .premiere .cover button:disabled ~ .browse:hover { text-decoration: underline; }
 .premiere .cover .browse:focus-visible { outline: 2px solid #efc888; outline-offset: 3px; }
-.coming-next { padding: 16px var(--edge) 8px; border-top: 1px solid #28282a; color: #c9c5c3; font-size: 13px; }
-.coming-next h2 { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #efc888; }
-.coming-next ul { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 0; padding-left: 18px; line-height: 1.55; }
-.coming-next li::marker { color: #efc888; }
-@media (max-width: 730px) { .coming-next ul { display: block; } .coming-next li + li { margin-top: 3px; } }
+.home-shortcuts { padding: 5px var(--edge); border-top: 1px solid #242426; border-bottom: 1px solid #242426; }
+.home-shortcuts ul { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 17px; padding: 0; margin: 0; list-style: none; }
+.home-shortcuts li { display: flex; align-items: center; gap: 5px; }
+.home-shortcuts li::before { content: "•"; color: #efc888; font-size: 11px; }
+.home-shortcuts a { display: inline-flex; align-items: center; min-height: 36px; font-size: 12px; font-weight: 600; color: #e4e0dc; text-decoration: none; }
+.home-shortcuts a[aria-current] { color: #efc888; }
+.home-shortcuts a:hover { text-decoration: underline; }
+.home-shortcuts a:focus-visible { outline: 2px solid #efc888; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -54,6 +57,16 @@ gtag('config', 'G-XHR3QWX11D');
 <audio id="radio" loop preload="none" src="assets/audio/last-ferry-out-dockside.mp3"></audio>
 </header>
 <main>
+<section class="home-shortcuts" aria-label="Quick navigation">
+<ul>
+<li><a href="index.html" aria-current="page">Home</a></li>
+<li><a href="cinema.html">Trailers</a></li>
+<li><a href="crew.html">Crew</a></li>
+<li><a href="memes.html">Meme Factory</a></li>
+<li><a href="underground.html">Underground</a></li>
+<li><a href="token.html">$DIRTY</a></li>
+</ul>
+</section>
 <section class="stage ready premiere">
 <video playsinline controls preload="none" poster="assets/heist.webp" data-film="assets/movie/dirty-city-full.mp4" aria-label="The Christmas Heist"></video>
 <div class="cover">
@@ -65,15 +78,6 @@ gtag('config', 'G-XHR3QWX11D');
 <p id="runtime" role="status">Full movie unavailable</p>
 </div>
 <p class="error" hidden>Playback interrupted. <a>Open MP4 ↗</a> · <a href="library.html#dc-film-feature">Watch the Episode 1 preview</a></p>
-</section>
-<section class="coming-next" id="coming-next" aria-labelledby="coming-next-title">
-<h2 id="coming-next-title">Coming next · In development</h2>
-<ul>
-<li>Criminal Fails: The Worst Getaway Ever</li>
-<li>The $10 Million Mistake</li>
-<li>Nobody Read the Plan</li>
-<li>Crypto comedy &amp; crew roasts</li>
-</ul>
 </section>
 </main>
 <footer><a href="library.html#soundtrack">♫ Last Ferry Out</a><a href="https://x.com/intent/post?url=https%3A%2F%2Fdirtycity.xyz">Share on X</a><a href="https://solana.com/">Solana</a><a href="https://pump.fun/">Pump.fun</a><a href="https://t.me/THEDIRTYCIYY" target="_blank" rel="noopener noreferrer">Join Telegram ↗</a><a href="https://x.com/dirtycityxyz?s=11" target="_blank" rel="noopener noreferrer">Follow on X ↗</a></footer>
