@@ -40,6 +40,21 @@ gtag('config', 'G-XHR3QWX11D');
 .home-shortcuts a[aria-current] { color: #efc888; }
 .home-shortcuts a:hover { text-decoration: underline; }
 .home-shortcuts a:focus-visible { outline: 2px solid #efc888; outline-offset: 2px; }
+
+/* Compact launch announcement, independent of movie playback. */
+.launch-countdown { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 24px; padding:12px var(--edge,16px); background:#101012; border-bottom:1px solid #78303b; color:#f5f0eb; text-align:center; }
+.launch-countdown .launch-label { margin:0; font-size:12px; font-weight:800; letter-spacing:.13em; color:#efc888; text-transform:uppercase; }
+.launch-countdown .launch-date { margin:3px 0 0; font-size:11px; color:#d3ceca; }
+.launch-clock { display:flex; align-items:center; justify-content:center; gap:8px; font-variant-numeric:tabular-nums; }
+.launch-clock span { min-width:44px; display:grid; gap:2px; }
+.launch-clock strong { font-size:clamp(23px,5vw,32px); line-height:1; color:#fff; }
+.launch-clock small { font-size:9px; letter-spacing:.08em; color:#d3ceca; }
+.launch-clock b { color:#efc888; font-size:20px; align-self:start; }
+.launch-countdown [hidden] { display:none !important; }
+.launch-status { margin:0; font-size:14px; font-weight:700; }
+.launch-countdown a { color:#efc888; font-size:12px; text-decoration:underline; text-underline-offset:3px; }
+.launch-countdown a:focus-visible { outline:2px solid #efc888; outline-offset:3px; }
+@media(max-width:480px){.launch-countdown {gap:8px 16px;padding:10px 12px;}.launch-countdown .launch-details { flex-basis:100%; }}
 </style>
 <script defer src="site-language.js?v=1"></script>
 </head>
@@ -67,6 +82,19 @@ gtag('config', 'G-XHR3QWX11D');
 <li><a href="underground.html">Underground</a></li>
 <li><a href="token.html">$DIRTY</a></li>
 </ul>
+</section>
+<section class="launch-countdown" id="launch-countdown" aria-label="Scheduled Pump.fun launch">
+  <div class="launch-details">
+    <p class="launch-label">DIRTY CITY · PUMP.FUN LAUNCH</p>
+    <p class="launch-date"><time datetime="2026-12-25T23:00:00-08:00">Dec 25 · 11:00 PM Pacific (PST)</time></p>
+  </div>
+  <div class="launch-clock" id="launch-clock" role="timer" aria-label="Time until scheduled launch" aria-live="off" hidden>
+    <span><strong id="launch-hours">00</strong><small>HOURS</small></span><b aria-hidden="true">:</b>
+    <span><strong id="launch-minutes">00</strong><small>MIN</small></span><b aria-hidden="true">:</b>
+    <span><strong id="launch-seconds">00</strong><small>SEC</small></span>
+  </div>
+  <p class="launch-status" id="launch-status" role="status" hidden>Scheduled launch time reached. Check official updates.</p>
+  <a href="token.html">Launch details ↗</a>
 </section>
 <section class="stage ready premiere">
 <video playsinline controls preload="none" poster="assets/heist.webp" data-film="assets/movie/dirty-city-full.mp4" aria-label="The Christmas Heist"></video>
@@ -128,6 +156,35 @@ gtag('config', 'G-XHR3QWX11D');
   movie.addEventListener('error', () => {
     emit('movie_error', { media_error_code: movie.error?.code || 0 });
   });
+})();
+</script>
+<script>
+(() => {
+  const deadline = Date.parse('2026-12-25T23:00:00-08:00');
+  const clock = document.getElementById('launch-clock');
+  const status = document.getElementById('launch-status');
+  const hours = document.getElementById('launch-hours');
+  const minutes = document.getElementById('launch-minutes');
+  const seconds = document.getElementById('launch-seconds');
+  if (!clock || !status || !hours || !minutes || !seconds) return;
+  let interval;
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    if (left === 0) {
+      clock.hidden = true;
+      status.hidden = false;
+      if (interval !== undefined) clearInterval(interval);
+      return;
+    }
+    hours.textContent = pad(Math.floor(left / 3600));
+    minutes.textContent = pad(Math.floor(left / 60) % 60);
+    seconds.textContent = pad(left % 60);
+    clock.hidden = false;
+  }
+  tick();
+  if (!clock.hidden) interval = setInterval(tick, 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 })();
 </script>
 </body></html>
