@@ -25,8 +25,9 @@ Deno.serve(async req=>{
  if(body.action!=="post"&&!target)return reply({error:"Post required"},400);
  const network=(req.headers.get("x-forwarded-for")||"unknown").split(",").pop()?.trim()||"unknown";
  const guest=await hash("guest:"+body.guest),net=await hash("network:"+network);
- const r=await rpc("ug_guest_write",{action:body.action,guest,net,message_body:body.action==="post"?body.message:null,channel:body.action==="post"?body.channel:null,target});
- if(!r.ok){const m=String(r.result?.message||"");return reply({error:m.includes("Rate limit")?"Too many requests. Please wait.":m.includes("Duplicate")?"Duplicate message.":m.includes("Invalid message")?"Remove links or personal contact details.":"Message or reaction could not be accepted."},m.includes("Rate limit")?429:400);}
+ if(body.nickname!=null&&(typeof body.nickname!=="string"||body.nickname.length>24))return reply({error:"Invalid display name"},400);
+ const r=await rpc("ug_named_write",{action:body.action,guest,net,message_body:body.action==="post"?body.message:null,channel:body.action==="post"?body.channel:null,target,nickname:body.action==="post"?(body.nickname||null):null});
+ if(!r.ok){const m=String(r.result?.message||"");return reply({error:m.includes("Rate limit")?"Too many requests. Please wait.":m.includes("Invalid display name")?"Choose a nickname of 2–24 letters, numbers, spaces, underscores or hyphens. Official names are reserved.":m.includes("Duplicate")?"Duplicate message.":m.includes("Invalid message")?"Remove links or personal contact details.":"Message or reaction could not be accepted."},m.includes("Rate limit")?429:400);}
  return reply(r.result);
  }catch{return reply({error:"Channel temporarily unavailable"},503);}
 });
