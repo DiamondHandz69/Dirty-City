@@ -54,20 +54,13 @@ gtag('config', 'G-XHR3QWX11D');
 .home-shortcuts a:hover { text-decoration: underline; }
 .home-shortcuts a:focus-visible { outline: 2px solid #efc888; outline-offset: 2px; }
 
-/* Compact launch announcement, independent of movie playback. */
-.launch-countdown { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 24px; padding:12px var(--edge,16px); background:#101012; border-bottom:1px solid #78303b; color:#f5f0eb; text-align:center; }
-.launch-countdown .launch-label { margin:0; font-size:12px; font-weight:800; letter-spacing:.13em; color:#efc888; text-transform:uppercase; }
-.launch-countdown .launch-date { margin:3px 0 0; font-size:11px; color:#d3ceca; }
-.launch-clock { display:flex; align-items:center; justify-content:center; gap:8px; font-variant-numeric:tabular-nums; }
-.launch-clock span { min-width:44px; display:grid; gap:2px; }
-.launch-clock strong { font-size:clamp(23px,5vw,32px); line-height:1; color:#fff; }
-.launch-clock small { font-size:9px; letter-spacing:.08em; color:#d3ceca; }
-.launch-clock b { color:#efc888; font-size:20px; align-self:start; }
-.launch-countdown [hidden] { display:none !important; }
-.launch-status { margin:0; font-size:14px; font-weight:700; }
-.launch-countdown a { color:#efc888; font-size:12px; text-decoration:underline; text-underline-offset:3px; }
-.launch-countdown a:focus-visible { outline:2px solid #efc888; outline-offset:3px; }
-@media(max-width:480px){.launch-countdown {gap:8px 16px;padding:10px 12px;}.launch-countdown .launch-details { flex-basis:100%; }}
+/* Post-launch token controls */
+.live-token{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px 14px;padding:12px var(--edge,16px);background:#101012;border-bottom:1px solid #78303b;color:#f5f0eb;text-align:center}
+.live-token strong{color:#efc888;letter-spacing:.08em}.mint-value{font:12px/1.5 monospace;overflow-wrap:anywhere;user-select:all;color:#f5f0eb;max-width:100%}
+.live-token .token-action,.token-panel .token-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border:1px solid #61544a;border-radius:5px;background:#242024;color:#fff;font:700 13px/1.3 inherit;font-family:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.live-token .buy-token,.token-panel .buy-token{background:#b91c2b;border-color:#b91c2b;color:white}.token-action:focus-visible{outline:2px solid #efc888;outline-offset:3px}
+.copy-status{font-size:12px;color:#efc888;min-width:0}.chart-shell{margin:18px 0}.chart-shell iframe{display:block;width:100%;height:480px;border:1px solid #343038;border-radius:8px;background:#101012}.chart-shell [hidden]{display:none!important}.chart-shell a{color:#efc888}.chart-shell p{overflow-wrap:anywhere}
+@media(max-width:520px){.live-token .mint-value{flex-basis:100%}.chart-shell iframe{height:420px}}
 </style>
 <script defer src="site-language.js?v=1"></script>
 <link rel="icon" href="/favicon.ico" sizes="32x32" type="image/x-icon">
@@ -97,18 +90,13 @@ gtag('config', 'G-XHR3QWX11D');
 <li><a href="token.html">$DIRTY</a></li>
 </ul>
 </section>
-<section class="launch-countdown" id="launch-countdown" aria-label="Scheduled Pump.fun launch">
-  <div class="launch-details">
-    <p class="launch-label">DIRTY CITY · PUMP.FUN LAUNCH</p>
-    <p class="launch-date"><time datetime="2026-12-25T23:00:00-08:00">Dec 25 · 11:00 PM Pacific (PST)</time></p>
-  </div>
-  <div class="launch-clock" id="launch-clock" role="timer" aria-label="Time until scheduled launch" aria-live="off" hidden>
-    <span><strong id="launch-hours">00</strong><small>HOURS</small></span><b aria-hidden="true">:</b>
-    <span><strong id="launch-minutes">00</strong><small>MIN</small></span><b aria-hidden="true">:</b>
-    <span><strong id="launch-seconds">00</strong><small>SEC</small></span>
-  </div>
-  <p class="launch-status" id="launch-status" role="status" hidden>Scheduled launch time reached. Check official updates.</p>
-  <a href="token.html">Launch details ↗</a>
+<section class="live-token" aria-label="$DIRTY token links">
+<strong>$DIRTY · SOLANA</strong>
+<code class="mint-value">6rY4ZDQHqTMWNP8Q3U3fRAtuNVaZDFVCdjaG24Yypump</code>
+<button type="button" class="token-action" data-copy-mint="copy-status">Copy CA</button>
+<a class="token-action buy-token" href="https://pump.fun/coin/6rY4ZDQHqTMWNP8Q3U3fRAtuNVaZDFVCdjaG24Yypump" target="_blank" rel="noopener noreferrer">Buy $DIRTY</a>
+<a class="token-action" href="token.html#live-chart">Live chart</a>
+<span id="copy-status" class="copy-status" role="status"></span>
 </section>
 <section class="stage ready premiere">
 <video playsinline controls preload="none" poster="assets/heist.webp" data-film="assets/movie/dirty-city-full.mp4" aria-label="The Christmas Heist"></video>
@@ -174,32 +162,6 @@ gtag('config', 'G-XHR3QWX11D');
 })();
 </script>
 <script>
-(() => {
-  const deadline = Date.parse('2026-12-25T23:00:00-08:00');
-  const clock = document.getElementById('launch-clock');
-  const status = document.getElementById('launch-status');
-  const hours = document.getElementById('launch-hours');
-  const minutes = document.getElementById('launch-minutes');
-  const seconds = document.getElementById('launch-seconds');
-  if (!clock || !status || !hours || !minutes || !seconds) return;
-  let interval;
-  const pad = n => String(n).padStart(2, '0');
-  function tick() {
-    const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-    if (left === 0) {
-      clock.hidden = true;
-      status.hidden = false;
-      if (interval !== undefined) clearInterval(interval);
-      return;
-    }
-    hours.textContent = pad(Math.floor(left / 3600));
-    minutes.textContent = pad(Math.floor(left / 60) % 60);
-    seconds.textContent = pad(left % 60);
-    clock.hidden = false;
-  }
-  tick();
-  if (!clock.hidden) interval = setInterval(tick, 1000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
-})();
+(()=>{const mint="6rY4ZDQHqTMWNP8Q3U3fRAtuNVaZDFVCdjaG24Yypump";for(const button of document.querySelectorAll('[data-copy-mint]'))button.addEventListener('click',async()=>{const status=document.getElementById(button.dataset.copyMint);try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(mint);}else{const input=document.createElement('textarea');input.value=mint;document.body.append(input);input.select();const ok=document.execCommand('copy');input.remove();if(!ok)throw Error('copy');}status.textContent='Address copied';}catch{status.textContent='Select and copy the address manually.';}});})();
 </script>
 </body></html>
