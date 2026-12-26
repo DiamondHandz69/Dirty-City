@@ -102,12 +102,13 @@ if (stage) {
     video.controls = false;
     stage.classList.add('ready');
   }
+  const playbackSource = video.dataset.film || video.getAttribute('src');
   function showPlaybackOptions() {
-    if (video.dataset.film) {
+    if (playbackSource) {
       const link = get('.error a');
       const position = video.currentTime;
       const resume = !video.ended && Number.isFinite(position) && position > 0.25;
-      link.href = video.dataset.film + (resume ? '#t=' + position.toFixed(3) : '');
+      link.href = playbackSource + (resume ? '#t=' + position.toFixed(3) : '');
       link.textContent = resume ? 'Resume in MP4 ↗' : 'Open MP4 ↗';
     }
     error.hidden = false;
@@ -124,7 +125,7 @@ if (stage) {
     error.firstChild.textContent = 'Playback interrupted. ';
   }
 
-  if (video.dataset.film) {
+  if (playbackSource) {
     error.setAttribute('role', 'status');
     function scheduleBufferHelp() {
       if (waitingTimer !== undefined || showingBufferHelp || video.paused || video.ended || video.error) return;
