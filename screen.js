@@ -134,9 +134,15 @@ if (stage) {
     if (restoreFocus) button.focus({preventScroll:true});
   }
 
+  const synopsis = video.dataset.film && get('.cover p:not(#runtime)');
+  let chapterPrompt;
   let stagePlayAttempt;
   cover();
   button.onclick = () => {
+    if (chapterPrompt) {
+      chapterPrompt.replaceWith(synopsis);
+      chapterPrompt = null;
+    }
     if (video.error) {
       const position = video.ended ? 0 : video.currentTime;
       video.load();
@@ -155,6 +161,15 @@ if (stage) {
   video.onended = () => {
     const restoreFocus = document.activeElement === video;
     video.load();
+    if (synopsis && !chapterPrompt) {
+      const link = document.createElement('a');
+      link.className = 'browse';
+      link.href = 'library.html#next-chapter';
+      link.textContent = 'Preview Chapter Two · The Missing Cargo →';
+      chapterPrompt = document.createElement('p');
+      chapterPrompt.append(link);
+      synopsis.replaceWith(chapterPrompt);
+    }
     cover();
     if (restoreFocus) button.focus({preventScroll:true});
   };
