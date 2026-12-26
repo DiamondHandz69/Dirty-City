@@ -208,6 +208,36 @@ if (typeof dialog?.showModal === 'function') {
   }
 
   const continuations = new Map([
+    ['the-boss-final.mp4', {
+      message: 'The Boss finished.',
+      anchor: 'the-convoy-final',
+      label: 'Watch The Convoy',
+    }],
+    ['the-convoy-final.mp4', {
+      message: 'The Convoy finished.',
+      anchor: 'the-escape-final',
+      label: 'Watch The Escape',
+    }],
+    ['the-escape-final.mp4', {
+      message: 'The Escape finished.',
+      anchor: 'episode-radio-cue',
+      label: 'Jump to Dirty and La Jefa’s radio exchange',
+    }],
+    ['dirty-city-homepage-teaser.mp4', {
+      message: 'Teaser finished.',
+      anchor: 'opening',
+      label: 'Watch the launch trailer',
+    }],
+    ['dirty-city-episode-1-opener.mp4', {
+      message: 'Original opener finished.',
+      anchor: 'dc-film-feature',
+      label: 'Watch the Episode 1 radio cut',
+    }],
+    ['dirty-city-continuous-cut.mp4', {
+      message: 'Continuous cut finished.',
+      anchor: 'episode-radio-cue',
+      label: 'Jump to Dirty and La Jefa’s radio exchange',
+    }],
     ['dirty-city-cast-reel.mp4', {
       message: 'Cast reel finished.',
       anchor: 'crew',
