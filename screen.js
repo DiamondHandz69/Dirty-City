@@ -27,8 +27,12 @@ function showRadioFailure() {
 let radioRequest = 0;
 if (sound && radio) sound.onclick = async () => {
   const request = ++radioRequest;
-  if (!radio.paused) return radio.pause();
-  if (radio.error) radio.load();
+  // A failed stream can still report paused=false. Retry it on the first tap.
+  if (radio.error) {
+    radio.load();
+  } else if (!radio.paused) {
+    return radio.pause();
+  }
   try {
     await radio.play();
   } catch (error) {
@@ -36,7 +40,7 @@ if (sound && radio) sound.onclick = async () => {
   }
 };
 radio?.addEventListener('playing', () => {
-  if (radio.paused) return;
+  if (radio.paused || radio.error) return;
   video?.pause();
   sound.setAttribute('aria-pressed', 'true');
   sound.setAttribute('aria-label', 'Radio');
