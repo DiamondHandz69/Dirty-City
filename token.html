@@ -23,6 +23,20 @@ gtag('config', 'G-XHR3QWX11D');
 .hq-metrics div{padding:12px;background:#09090b;border:1px solid #333;border-radius:6px}.hq-metrics dt{font-size:12px;color:#c9c5c3}.hq-metrics dd{margin:4px 0 0;font-size:20px;color:#faf6ee}
 .hq-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hq-choices button{font:inherit;color:#faf6ee;background:#26232a;border:1px solid #555;border-radius:5px;padding:12px 6px;min-height:48px;cursor:pointer}.hq-choices button:disabled{opacity:.65;cursor:default}.hq-choices button[aria-pressed=true]{border-color:#efc888;color:#efc888}.hq-choices button:focus-visible{outline:2px solid #efc888;outline-offset:2px}.hq-choices small{display:block;margin-top:4px;font-size:12px;color:#d1cdca}
 .dirty-hq a{color:#efc888}.hq-status{min-height:2em}
+/* Compact launch announcement, independent of movie playback. */
+.launch-countdown { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 24px; padding:12px var(--edge,16px); background:#101012; border-bottom:1px solid #78303b; color:#f5f0eb; text-align:center; }
+.launch-countdown .launch-label { margin:0; font-size:12px; font-weight:800; letter-spacing:.13em; color:#efc888; text-transform:uppercase; }
+.launch-countdown .launch-date { margin:3px 0 0; font-size:11px; color:#d3ceca; }
+.launch-clock { display:flex; align-items:center; justify-content:center; gap:8px; font-variant-numeric:tabular-nums; }
+.launch-clock span { min-width:44px; display:grid; gap:2px; }
+.launch-clock strong { font-size:clamp(23px,5vw,32px); line-height:1; color:#fff; }
+.launch-clock small { font-size:9px; letter-spacing:.08em; color:#d3ceca; }
+.launch-clock b { color:#efc888; font-size:20px; align-self:start; }
+.launch-countdown [hidden] { display:none !important; }
+.launch-status { margin:0; font-size:14px; font-weight:700; }
+.launch-countdown a { color:#efc888; font-size:12px; text-decoration:underline; text-underline-offset:3px; }
+.launch-countdown a:focus-visible { outline:2px solid #efc888; outline-offset:3px; }
+@media(max-width:480px){.launch-countdown {gap:8px 16px;padding:10px 12px;}.launch-countdown .launch-details { flex-basis:100%; }}
 </style>
 <script defer src="site-language.js?v=1"></script>
 </head>
@@ -40,6 +54,19 @@ gtag('config', 'G-XHR3QWX11D');
 <audio id="radio" loop preload="none" src="assets/audio/last-ferry-out-dockside.mp3"></audio>
 </header>
 <main>
+<section class="launch-countdown" id="launch-countdown" aria-label="Scheduled Pump.fun launch">
+  <div class="launch-details">
+    <p class="launch-label">$DIRTY · PUMP.FUN LAUNCH</p>
+    <p class="launch-date"><time datetime="2026-12-25T23:00:00-08:00">Dec 25 · 11:00 PM Pacific (PST)</time></p>
+  </div>
+  <div class="launch-clock" id="launch-clock" role="timer" aria-label="Time until scheduled launch" aria-live="off" hidden>
+    <span><strong id="launch-hours">00</strong><small>HOURS</small></span><b aria-hidden="true">:</b>
+    <span><strong id="launch-minutes">00</strong><small>MIN</small></span><b aria-hidden="true">:</b>
+    <span><strong id="launch-seconds">00</strong><small>SEC</small></span>
+  </div>
+  <p class="launch-status" id="launch-status" role="status" hidden>Scheduled launch time reached. Check official updates.</p>
+  <a href="#official-listing">Official listing status ↗</a>
+</section>
 <div class="wrap"><section class="wrap section" id="launch" aria-labelledby="launch-title">
 <div class="token-panel">
 <div class="launch-heading"><h1 id="launch-title">$DIRTY token</h1><p class="launch-status">Not launched</p></div>
@@ -47,16 +74,16 @@ gtag('config', 'G-XHR3QWX11D');
 <div class="token-emblems"><span class="token-emblem"><svg aria-hidden="true" width="19" height="16" viewBox="0 0 24 20"><path fill="#80f8c6" d="M5 0h19l-5 5H0z"/><path fill="#b68aff" d="M0 7.5h19l5 5H5z"/><path fill="#80f8c6" d="M5 15h19l-5 5H0z"/></svg>Solana</span>
 <span class="token-emblem"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="2" y="6" width="20" height="12" rx="6" fill="#e9fff3"/><path d="M8 6h4v12H8a6 6 0 0 1 0-12" fill="#79e9ab"/><rect x="2" y="6" width="20" height="12" rx="6" fill="none" stroke="#79e9ab" stroke-width="1.5"/></g></svg>Pump.fun</span></div>
 <dl class="token-facts">
-<div><dt>Launch date</dt><dd>To be announced</dd></div>
-<div><dt>Solana token address</dt><dd>Not released</dd></div>
-<div><dt>Official Pump.fun listing</dt><dd>Not live</dd></div>
+<div><dt>Scheduled launch</dt><dd><time datetime="2026-12-25T23:00:00-08:00">December 25, 2026 · 11:00 PM PST</time></dd></div>
+<div><dt>Official Solana mint address</dt><dd>Pending verified launch</dd></div>
+<div id="official-listing"><dt>Official Pump.fun listing</dt><dd>Pending verified launch</dd></div>
 </dl>
 <div class="launch-actions">
 <button type="button" class="launch-share" data-share-url="#launch" data-share-status="launch-share-status">Share $DIRTY launch page</button>
 <a href="cinema.html">Trailers</a>
 </div>
 <p id="launch-share-status" role="status"></p>
-<details><summary>Can I buy $DIRTY today?</summary><p>No. Any $DIRTY listing you see before the official launch is unrelated to this project. Never send SOL to someone promising early access.</p></details>
+<details><summary>Has $DIRTY launched?</summary><p>The launch is scheduled for December 25 at 11:00 PM PST. The countdown reaching zero does not confirm that the token is live. Wait for the official mint address and verified listing here. Never send SOL to someone promising early access.</p></details>
 <details><summary>How do I verify the real token?</summary><p>After launch, compare the full Solana mint address here with the address on pump.fun. Anyone can copy a name, ticker or logo.</p></details>
 <details><summary>What are the risks?</summary><p>Meme tokens can lose their entire value. Never share your wallet recovery phrase or private keys.</p></details>
 </div>
@@ -94,4 +121,33 @@ load();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!b
 </ul></details></div>
 </main>
 <footer><a href="library.html#soundtrack">♫ Last Ferry Out</a><a href="https://x.com/intent/post?url=https%3A%2F%2Fdirtycity.xyz">Share on X</a><a href="https://solana.com/">Solana</a><a href="https://pump.fun/">Pump.fun</a></footer>
+<script>
+(() => {
+  const deadline = Date.parse('2026-12-25T23:00:00-08:00');
+  const clock = document.getElementById('launch-clock');
+  const status = document.getElementById('launch-status');
+  const hours = document.getElementById('launch-hours');
+  const minutes = document.getElementById('launch-minutes');
+  const seconds = document.getElementById('launch-seconds');
+  if (!clock || !status || !hours || !minutes || !seconds) return;
+  let interval;
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    if (left === 0) {
+      clock.hidden = true;
+      status.hidden = false;
+      if (interval !== undefined) clearInterval(interval);
+      return;
+    }
+    hours.textContent = pad(Math.floor(left / 3600));
+    minutes.textContent = pad(Math.floor(left / 60) % 60);
+    seconds.textContent = pad(left % 60);
+    clock.hidden = false;
+  }
+  tick();
+  if (!clock.hidden) interval = setInterval(tick, 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+})();
+</script>
 </body></html>
