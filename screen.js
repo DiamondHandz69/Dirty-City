@@ -85,6 +85,13 @@ if (stage) {
     stage.classList.add('ready');
   }
   function showStageError() {
+    if (video.dataset.film) {
+      const link = get('.error a');
+      const position = video.currentTime;
+      const resume = !video.ended && Number.isFinite(position) && position > 0.25;
+      link.href = video.dataset.film + (resume ? '#t=' + position.toFixed(3) : '');
+      link.textContent = resume ? 'Resume in MP4 ↗' : 'Open MP4 ↗';
+    }
     error.hidden = false;
     if (!video.controls) return;
     const restoreFocus = document.activeElement === video;
@@ -120,8 +127,8 @@ if (stage) {
     if (video.dataset.film && stage.classList.contains('ready')) {
       button.disabled = false;
       get('#runtime').textContent = 'Playback not confirmed — tap Watch Movie to retry or open the MP4 directly.';
-      error.hidden = false;
-    } else showStageError();
+    }
+    showStageError();
   };
   if (video.dataset.film) {
     const film = video.dataset.film;
@@ -129,7 +136,6 @@ if (stage) {
       const seconds = Math.round(video.duration);
       if (!Number.isFinite(seconds) || seconds <= 0) return;
       get('#runtime').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
-      get('.error a').href = film;
       button.disabled = false;
     };
     video.preload = 'metadata';
