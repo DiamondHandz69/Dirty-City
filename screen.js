@@ -103,6 +103,7 @@ if (stage) {
   let showingBufferHelp = false;
   function clearBufferHelp() {
     clearTimeout(waitingTimer);
+    waitingTimer = undefined;
     if (!showingBufferHelp) return;
     showingBufferHelp = false;
     error.hidden = true;
@@ -111,16 +112,19 @@ if (stage) {
 
   if (video.dataset.film) {
     error.setAttribute('role', 'status');
-    video.addEventListener('waiting', () => {
-      clearTimeout(waitingTimer);
+    function scheduleBufferHelp() {
+      if (waitingTimer !== undefined || showingBufferHelp || video.paused || video.ended || video.error) return;
+      if (video.readyState >= 3) return;
       waitingTimer = setTimeout(() => {
+        waitingTimer = undefined;
         if (video.paused || video.ended || video.error || !video.controls || video.readyState >= 3) return;
         showingBufferHelp = true;
         error.firstChild.textContent = 'Still buffering. ';
         showPlaybackOptions();
       }, 8000);
-    });
-    for (const event of ['playing', 'pause', 'ended', 'emptied']) {
+    }
+    for (const event of ['waiting', 'stalled']) video.addEventListener(event, scheduleBufferHelp);
+    for (const event of ['playing', 'canplay', 'pause', 'ended', 'emptied']) {
       video.addEventListener(event, clearBufferHelp);
     }
   }
