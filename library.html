@@ -291,7 +291,7 @@ button.intro-link[data-share-url]{min-height:44px}
 <a href="#chapter-two-cold-open"><small>CHAPTER TWO</small><strong>Two Cases</strong></a>
 <a href="#soundtrack"><small>SOUNDTRACK</small><strong>Last Ferry Out</strong></a>
 </nav>
-<article class="feature" id="dc-film-feature" tabindex="-1" aria-labelledby="episode-one-title"><video id="episode-one-video" aria-describedby="episode-one-video-description" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist Episode 1 radio cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt?v=radio-reply" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3 id="episode-one-title">The radio cut</h3><p id="episode-one-video-description">The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature" aria-controls="episode-one-video">▶ Play Episode 1 preview</button><span id="episode-buffer-status" class="watch-note" role="status"></span><p id="episode-current-scene" class="watch-note" role="status"></p><p class="watch-note">42-second preview · Full episode in production</p>
+<article class="feature" id="dc-film-feature" tabindex="-1" aria-labelledby="episode-one-title"><video id="episode-one-video" aria-describedby="episode-one-video-description" controls playsinline preload="none" src="assets/movie/dirty-city-episode-1-radio-cut.mp4" poster="assets/movie/episode-one-poster.webp" aria-label="The Christmas Heist Episode 1 radio cut"><track kind="chapters" label="Episode 1 scenes" srclang="en" src="assets/movie/episode-one-chapters.vtt?v=radio-reply" default></video><div class="feature-copy"><p class="eyebrow">Episode 1 preview</p><h3 id="episode-one-title">The radio cut</h3><p id="episode-one-video-description">The convoy, the escape, and a radio call that changes the crew’s next move.</p><button type="button" class="primary cinema-play" data-cinema-play="dc-film-feature" aria-controls="episode-one-video">▶ Play Episode 1 preview</button><span id="episode-buffer-status" class="watch-note" role="status"></span><label class="watch-note"><input type="checkbox" id="episode-descriptions" aria-controls="episode-current-scene"> Include visual descriptions with scene names</label><p id="episode-current-scene" class="watch-note" role="status"></p><p class="watch-note">42-second preview · Full episode in production</p>
 <div class="episode-actions">
 <a class="intro-link" id="episode-radio-cue" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=24.8" data-episode-start="24.8" aria-controls="episode-one-video">Play the radio exchange</a>
 <a class="intro-link" href="assets/movie/dirty-city-episode-1-radio-cut.mp4#t=32.938" data-episode-start="32.938" aria-controls="episode-one-video">Play La Jefa’s reply</a>
@@ -753,12 +753,19 @@ function watchCurrentScene(player, scenes, onSceneChange) {
 }
 
 const episodeCurrentScene = document.getElementById('episode-current-scene');
+const episodeDescriptions = document.getElementById('episode-descriptions');
+function describeEpisodeScene(scene) {
+  const description = episodeDescriptions.checked && scene?.closest('li')?.querySelector('p');
+  episodeCurrentScene.textContent = scene ? 'Current scene: ' + scene.textContent +
+    (description ? '. ' + description.textContent : '') : '';
+}
+episodeDescriptions.addEventListener('change', () => {
+  describeEpisodeScene(document.querySelector('.episode-scenes a[aria-current="true"]'));
+});
 watchCurrentScene(episodePlayer, Array.from(document.querySelectorAll('.episode-scenes [data-episode-start]'), link => ({
   link,
   start: Number(link.dataset.episodeStart)
-})), scene => {
-  episodeCurrentScene.textContent = scene ? 'Current scene: ' + scene.textContent : '';
-});
+})), describeEpisodeScene);
 
 function showEpisodeContinuation(message) {
   const continuation = document.createElement('a');
