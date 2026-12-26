@@ -7,11 +7,11 @@ const stage = get('.stage');
 const dialog = get('dialog');
 
 function closeMenu() {
-  menu.setAttribute('aria-expanded', 'false');
+  menu?.setAttribute('aria-expanded', 'false');
 }
-menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
+if (menu) menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+  if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
     closeMenu();
     menu.focus();
   }
@@ -25,7 +25,7 @@ function showRadioFailure() {
 }
 
 let radioRequest = 0;
-sound.onclick = async () => {
+if (sound && radio) sound.onclick = async () => {
   const request = ++radioRequest;
   if (!radio.paused) return radio.pause();
   if (radio.error) radio.load();
@@ -35,19 +35,19 @@ sound.onclick = async () => {
     if (request === radioRequest && error.name !== 'AbortError' && radio.paused) showRadioFailure();
   }
 };
-radio.addEventListener('playing', () => {
+radio?.addEventListener('playing', () => {
   if (radio.paused) return;
   video?.pause();
   sound.setAttribute('aria-pressed', 'true');
   sound.setAttribute('aria-label', 'Radio');
 });
-radio.addEventListener('pause', () => {
+radio?.addEventListener('pause', () => {
   if (radio.paused) sound.setAttribute('aria-pressed', 'false');
 });
-radio.addEventListener('error', showRadioFailure);
+radio?.addEventListener('error', showRadioFailure);
 video?.addEventListener('play', () => {
   radioRequest++;
-  radio.pause();
+  radio?.pause();
 });
 
 const shareRequests = new WeakMap();
@@ -86,7 +86,7 @@ if (stage) {
   }
   function showStageError() {
     error.hidden = false;
-    if (video.dataset.film || !video.controls) return;
+    if (!video.controls) return;
     const restoreFocus = document.activeElement === video;
     cover();
     if (restoreFocus) button.focus({preventScroll:true});
@@ -95,7 +95,7 @@ if (stage) {
   let stagePlayAttempt;
   cover();
   button.onclick = () => {
-    if (!video.dataset.film && video.error) {
+    if (video.error) {
       const position = video.ended ? 0 : video.currentTime;
       video.load();
       if (Number.isFinite(position) && position > 0) video.currentTime = position;
@@ -118,8 +118,9 @@ if (stage) {
   };
   video.onerror = () => {
     if (video.dataset.film && stage.classList.contains('ready')) {
-      button.disabled = true;
-      get('#runtime').textContent = 'Full movie unavailable';
+      button.disabled = false;
+      get('#runtime').textContent = 'Playback not confirmed — tap Watch Movie to retry or open the MP4 directly.';
+      error.hidden = false;
     } else showStageError();
   };
   if (video.dataset.film) {
@@ -132,7 +133,7 @@ if (stage) {
       button.disabled = false;
     };
     video.preload = 'metadata';
-    video.src = film;
+    if (!video.getAttribute('src')) video.src = film;
   }
 }
 

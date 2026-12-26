@@ -13,10 +13,23 @@ gtag('config', 'G-XHR3QWX11D');
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09090b">
 <title>The Christmas Heist | Dirty City</title>
+<meta name="description" content="Watch The Christmas Heist, an original Dirty City crime drama: nine outlaws, one missing shipment and a hunt for the traitor.">
+<link rel="canonical" href="https://dirtycity.xyz/">
+<meta property="og:title" content="The Christmas Heist | Dirty City">
+<meta property="og:description" content="Watch The Christmas Heist, an original Dirty City crime drama: nine outlaws, one missing shipment and a hunt for the traitor.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dirtycity.xyz/">
 <meta property="og:image" content="https://dirtycity.xyz/assets/heist.webp">
+<meta property="og:image:alt" content="Dirty City cinematic artwork">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Christmas Heist | Dirty City">
+<meta name="twitter:description" content="Watch The Christmas Heist, an original Dirty City crime drama: nine outlaws, one missing shipment and a hunt for the traitor.">
+<meta name="twitter:image" content="https://dirtycity.xyz/assets/heist.webp">
+
+
 <link rel="preload" as="image" href="assets/heist.webp" fetchpriority="high">
 <link rel="stylesheet" href="screen.css">
-<script defer src="screen.js"></script>
+<script defer src="screen.js?v=launch-fixes"></script>
 <style>
 .premiere .cover button:disabled { display: none; }
 .premiere .cover button:disabled ~ .browse {
@@ -57,6 +70,7 @@ gtag('config', 'G-XHR3QWX11D');
 @media(max-width:480px){.launch-countdown {gap:8px 16px;padding:10px 12px;}.launch-countdown .launch-details { flex-basis:100%; }}
 </style>
 <script defer src="site-language.js?v=1"></script>
+<link rel="icon" href="/favicon.ico" sizes="32x32" type="image/x-icon">
 </head>
 <body>
 <header>
@@ -97,19 +111,20 @@ gtag('config', 'G-XHR3QWX11D');
   <a href="token.html">Launch details ↗</a>
 </section>
 <section class="stage ready premiere">
-<video playsinline controls preload="none" poster="assets/heist.webp" data-film="assets/movie/dirty-city-full.mp4" aria-label="The Christmas Heist"></video>
+<video playsinline controls preload="none" poster="assets/heist.webp" data-film="assets/movie/dirty-city-full.mp4" src="assets/movie/dirty-city-full.mp4" aria-label="The Christmas Heist"></video>
 <div class="cover">
 <small>Dirty City &nbsp; / &nbsp; Crime drama</small>
 <h1>The Christmas<br>Heist</h1>
 <p>Nine outlaws. One missing shipment. A Christmas getaway turns into a hunt for the traitor.</p>
-<button disabled aria-describedby="runtime">WATCH MOVIE</button>
+<button type="button" aria-describedby="runtime">WATCH MOVIE</button>
 <a class="browse" href="library.html#dc-film-feature">Watch the Episode 1 preview →</a>
-<p id="runtime" role="status">Full movie unavailable</p>
+<a class="browse" href="assets/movie/dirty-city-full.mp4">Open full MP4 directly ↗</a>
+<p id="runtime" role="status">Full movie · Ready to watch</p>
 </div>
-<p class="error" hidden>Playback interrupted. <a>Open MP4 ↗</a> · <a href="library.html#dc-film-feature">Watch the Episode 1 preview</a></p>
+<p class="error" hidden>Playback interrupted. <a href="assets/movie/dirty-city-full.mp4">Open MP4 ↗</a> · <a href="library.html#dc-film-feature">Watch the Episode 1 preview</a></p>
 </section>
 </main>
-<footer><a href="library.html#soundtrack">♫ Last Ferry Out</a><a href="https://x.com/intent/post?url=https%3A%2F%2Fdirtycity.xyz">Share on X</a><a href="https://solana.com/">Solana</a><a href="https://pump.fun/">Pump.fun</a><a href="https://t.me/THEDIRTYCIYY" target="_blank" rel="noopener noreferrer">Join Telegram ↗</a><a href="https://x.com/dirtycityxyz?s=11" target="_blank" rel="noopener noreferrer">Follow on X ↗</a></footer>
+<footer><a href="library.html#soundtrack">♫ Last Ferry Out</a><a href="https://x.com/intent/post?url=https%3A%2F%2Fdirtycity.xyz">Share on X</a><a href="token.html#official-listing">Official $DIRTY listing ↗</a><a href="https://t.me/THEDIRTYCIYY" target="_blank" rel="noopener noreferrer">Join Telegram ↗</a><a href="https://x.com/dirtycityxyz?s=11" target="_blank" rel="noopener noreferrer">Follow on X ↗</a></footer>
 <script>
 /* Premiere analytics: native video events, no personal identifiers. */
 (() => {
