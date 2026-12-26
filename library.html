@@ -250,6 +250,7 @@ button.intro-link[data-share-url]{min-height:44px}
 <div class="hero-copy"><p class="eyebrow">DIRTY CITY · SEASON ONE</p><h2 id="hero-title"><span class="heist-christmas">THE CHRISTMAS</span> <em class="heist-ember-title">HEIST</em></h2><p class="hero-lede">An original cinematic crime series. A holiday shipment vanishes, and nine crew members have one night to take it back.</p><div class="hero-actions"><a class="primary" href="#dc-film-feature">Watch Episode 1 preview</a><a href="#cast-reel">Meet the nine</a></div>
 </div>
 <figure class="opening"><video controls playsinline preload="none" src="assets/movie/dirty-city-launch-trailer.mp4" poster="assets/movie/launch-poster.webp" aria-label="The Christmas Heist launch trailer" id="opening" muted></video><figcaption>The Christmas Heist launch trailer</figcaption><div class="trailer-actions"><button type="button" id="teaser-sound" aria-controls="opening">Play trailer with sound</button></div>
+<p id="trailer-current-scene" class="watch-note" role="status"></p>
 <p id="teaser-sound-status" class="watch-note" role="status"></p>
 <details>
 <summary>Open, download, or share the trailer</summary>
@@ -259,10 +260,10 @@ button.intro-link[data-share-url]{min-height:44px}
 <details>
 <summary>Read the trailer’s visual description</summary>
 <ul>
-<li><a href="assets/movie/dirty-city-launch-trailer.mp4#t=0" data-trailer-start="0" aria-controls="opening" aria-label="Play trailer at 0:00, the harbor opening"><time datetime="PT0S">0:00</time></a> — Dark SUVs cross wet roads near the harbor. Dirty steps out of an SUV in a fur-trimmed coat.</li>
-<li><a href="assets/movie/dirty-city-launch-trailer.mp4#t=19" data-trailer-start="19" aria-controls="opening" aria-label="Play trailer at 0:19, Dirty and La Jefa"><time datetime="PT19S">0:19</time></a> — Dirty walks toward the camera in front of concrete steps. The trailer cuts to La Jefa at the wheel behind a rain-streaked window.</li>
-<li><a href="assets/movie/dirty-city-launch-trailer.mp4#t=35" data-trailer-start="35" aria-controls="opening" aria-label="Play trailer at 0:35, the crew montage"><time datetime="PT35S">0:35</time></a> — A rapid montage labels the nine crew members. It shows Dread in a narrow passage, Nadya in a fur coat, Sheikh at an oil field, Connect reading, Tank outside a garage, The Jobber at a table with a case, and Outlaw on a neon street.</li>
-<li><a href="assets/movie/dirty-city-launch-trailer.mp4#t=53" data-trailer-start="53" aria-controls="opening" aria-label="Play trailer at 0:53, the closing title"><time datetime="PT53S">0:53</time></a> — The closing title reads “Dirty City: The Christmas Heist” and “Watch Episode 1.”</li>
+<li><a href="assets/movie/dirty-city-launch-trailer.mp4#t=0" data-trailer-start="0" data-scene-title="Harbor opening" aria-controls="opening" aria-label="Play trailer at 0:00, the harbor opening"><time datetime="PT0S">0:00</time></a> — Dark SUVs cross wet roads near the harbor. Dirty steps out of an SUV in a fur-trimmed coat.</li>
+<li><a href="assets/movie/dirty-city-launch-trailer.mp4#t=19" data-trailer-start="19" data-scene-title="Dirty and La Jefa" aria-controls="opening" aria-label="Play trailer at 0:19, Dirty and La Jefa"><time datetime="PT19S">0:19</time></a> — Dirty walks toward the camera in front of concrete steps. The trailer cuts to La Jefa at the wheel behind a rain-streaked window.</li>
+<li><a href="assets/movie/dirty-city-launch-trailer.mp4#t=35" data-trailer-start="35" data-scene-title="Crew montage" aria-controls="opening" aria-label="Play trailer at 0:35, the crew montage"><time datetime="PT35S">0:35</time></a> — A rapid montage labels the nine crew members. It shows Dread in a narrow passage, Nadya in a fur coat, Sheikh at an oil field, Connect reading, Tank outside a garage, The Jobber at a table with a case, and Outlaw on a neon street.</li>
+<li><a href="assets/movie/dirty-city-launch-trailer.mp4#t=53" data-trailer-start="53" data-scene-title="Closing title" aria-controls="opening" aria-label="Play trailer at 0:53, the closing title"><time datetime="PT53S">0:53</time></a> — The closing title reads “Dirty City: The Christmas Heist” and “Watch Episode 1.”</li>
 </ul>
 </details>
 </figure>
@@ -609,7 +610,10 @@ trailerPlayer.addEventListener('ended', () => {
   trailerStatus.replaceChildren('Trailer finished. ', next);
 });
 const trailerCues = Array.from(document.querySelectorAll('[data-trailer-start]'));
-watchCurrentScene(trailerPlayer, trailerCues.map(link => ({link, start: Number(link.dataset.trailerStart)})));
+const trailerScene = document.getElementById('trailer-current-scene');
+watchCurrentScene(trailerPlayer, trailerCues.map(link => ({link, start: Number(link.dataset.trailerStart)})), scene => {
+  trailerScene.textContent = scene ? 'Current scene: ' + scene.dataset.sceneTitle : '';
+});
 for (const cue of trailerCues) {
   cue.addEventListener('click', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
