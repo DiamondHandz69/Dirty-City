@@ -206,21 +206,32 @@ if (typeof dialog?.showModal === 'function') {
   let playAttempt;
   let clipTrigger;
   let bufferingTimer;
+  let recoveryTimer;
+  let recoveryLink;
   const bufferingMessage = 'Buffering clip…';
 
   function clearBuffering() {
     clearTimeout(bufferingTimer);
+    clearTimeout(recoveryTimer);
+    recoveryTimer = undefined;
+    if (recoveryLink && status.contains(recoveryLink)) status.textContent = '';
+    recoveryLink = undefined;
     bufferingTimer = undefined;
     if (status.textContent === bufferingMessage) status.textContent = '';
   }
 
   function showSustainedBuffering() {
-    if (!dialog.open || video.paused || video.error || bufferingTimer !== undefined) return;
+    if (recoveryTimer !== undefined || !dialog.open || video.paused || video.error || bufferingTimer !== undefined) return;
     bufferingTimer = setTimeout(() => {
       bufferingTimer = undefined;
       if (dialog.open && !video.paused && !video.error &&
           video.readyState < video.HAVE_FUTURE_DATA && !status.textContent) {
         status.textContent = bufferingMessage;
+        recoveryTimer = setTimeout(() => {
+          if (!dialog.open || video.paused || video.error || video.ended || !video.src ||
+              video.readyState >= video.HAVE_FUTURE_DATA || status.textContent !== bufferingMessage) return;
+          recoveryLink = showClipOptions('Still buffering. ');
+        }, 7500);
       }
     }, 500);
   }
@@ -298,6 +309,10 @@ if (typeof dialog?.showModal === 'function') {
   video.addEventListener('playing', () => { status.textContent = ''; });
   video.addEventListener('error', () => {
     if (!dialog.open || !video.error || !video.src) return;
+    showClipOptions('This clip could not play. ');
+  });
+
+  function showClipOptions(message) {
     const fallback = document.createElement('a');
     const directUrl = new URL(video.src);
     const position = video.currentTime;
@@ -306,10 +321,11 @@ if (typeof dialog?.showModal === 'function') {
     fallback.href = directUrl.href;
     fallback.textContent = canResume ? 'Resume in the MP4' : 'Open the MP4 directly';
     const continuation = continuations.get(directUrl.pathname.split('/').pop());
-    const actions = ['This clip could not play. ', fallback];
+    const actions = [message, fallback];
     if (continuation) actions.push(' · ', createContinuationLink(continuation));
     status.replaceChildren(...actions);
-  });
+    return fallback;
+  }
 
   for (const link of document.querySelectorAll('.shelf a[data-guide]')) {
     link.setAttribute('aria-haspopup', 'dialog');
