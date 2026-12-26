@@ -352,12 +352,41 @@ function getTitle(link) {
   return link.querySelector('span').textContent;
 }
 
+const crewProfiles = [
+  ['dirty', 'Dirty'],
+  ['la-jefa', 'La Jefa'],
+  ['dread', 'Dread'],
+  ['nadya', 'Nadya'],
+  ['sheikh', 'Sheikh'],
+  ['connect', 'Connect'],
+  ['tank', 'Tank'],
+  ['the-jobber', 'The Jobber'],
+  ['outlaw', 'Outlaw'],
+];
+
+function addNextIntro() {
+  const back = get('article > a[href="crew.html"]');
+  if (!back) return;
+  const page = location.pathname.split('/').pop().replace(/\.html$/, '');
+  const index = crewProfiles.findIndex(([slug]) => slug === page);
+  if (index < 0) return;
+
+  const next = crewProfiles[index + 1];
+  const link = document.createElement('a');
+  link.href = next ? next[0] + '.html' : 'library.html#cast-reel';
+  link.textContent = next ? 'Next intro · ' + next[1] + ' →' : 'Watch all nine intros →';
+  const row = document.createElement('p');
+  row.append(link);
+  back.before(row);
+}
+addNextIntro();
+
 function bookmark() {
   if (!get('.premiere')) return;
   const id = location.hash.slice(1);
   if (!id || id === 'home') return;
   const routes = new Map([['launch','token'],['memes','memes'],['watch','cinema'],['crew','crew'],['cinema','cinema']]);
-  for (const slug of ['dirty','la-jefa','nadya','dread','outlaw','sheikh','the-jobber','tank','connect']) routes.set(slug,slug);
+  for (const [slug] of crewProfiles) routes.set(slug,slug);
   location.replace(routes.has(id) ? routes.get(id) + '.html' : 'library.html' + location.hash);
 }
 bookmark();
