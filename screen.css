@@ -135,3 +135,10 @@ input{display:block;width:100%;padding:14px;border:none;border-radius:4px;backgr
  .premiere .cover{background:linear-gradient(transparent 23%,#09090bcb 43%,#09090b 62%)}
  .premiere.ready{min-height:510px}
 }
+
+/* Keep adjacent crew links easy to tap and keyboard focus visible. */
+article [role="navigation"]{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+article [role="navigation"] br{display:none}
+article [role="navigation"] a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #51474a;border-radius:6px;color:#faf6ee;background:#171416;overflow-wrap:anywhere}
+article [role="navigation"] a:hover{border-color:var(--red)}
+article a:focus-visible,article summary:focus-visible{outline:2px solid #efc888;outline-offset:3px}
