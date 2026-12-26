@@ -201,9 +201,46 @@ if (stage) {
   };
   if (video.dataset.film) {
     const film = video.dataset.film;
+    const progressKey = 'dirty-city:position:' + film;
+    let resumeButton;
+    function savePosition() {
+      const time = video.currentTime;
+      if (!video.readyState || video.error || !Number.isFinite(time)) return;
+      try {
+        if (video.ended || time < 5 || time >= video.duration - 5) {
+          sessionStorage.removeItem(progressKey);
+        } else {
+          sessionStorage.setItem(progressKey, String(time));
+        }
+      } catch { /* Playback also works with storage disabled. */ }
+    }
+    video.addEventListener('pause', savePosition);
+    window.addEventListener('pagehide', () => {
+      if (video.controls) savePosition();
+    });
+    video.addEventListener('ended', () => {
+      try { sessionStorage.removeItem(progressKey); } catch {}
+    });
+    button.addEventListener('click', () => resumeButton?.remove());
+    function offerResume(duration) {
+      if (video.controls || resumeButton || chapterPrompt) return;
+      let time;
+      try { time = Number(sessionStorage.getItem(progressKey)); } catch { return; }
+      if (!Number.isFinite(time) || time < 5 || time >= duration - 5) return;
+      resumeButton = document.createElement('button');
+      resumeButton.type = 'button';
+      resumeButton.style.cssText = 'margin-top:8px;background:#28171d;color:#efc888;min-height:44px;padding:10px 16px';
+      resumeButton.textContent = 'Resume at ' + Math.floor(time / 60) + ':' + String(Math.floor(time % 60)).padStart(2, '0');
+      resumeButton.onclick = () => {
+        video.currentTime = time;
+        button.click();
+      };
+      button.after(resumeButton);
+    }
     video.onloadedmetadata = () => {
       const seconds = Math.round(video.duration);
       if (!Number.isFinite(seconds) || seconds <= 0) return;
+      offerResume(video.duration);
       get('#runtime').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
       button.disabled = false;
     };
