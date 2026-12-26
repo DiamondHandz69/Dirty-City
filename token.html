@@ -13,17 +13,17 @@ gtag('config', 'G-XHR3QWX11D');
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09090b">
 <title>$DIRTY | Dirty City</title>
-<meta name="description" content="Official $DIRTY token information, scheduled launch countdown and verified listing status for Dirty City on Solana.">
+<meta name="description" content="Official $DIRTY token information, project-supplied Solana mint address and trading links for Dirty City.">
 <link rel="canonical" href="https://dirtycity.xyz/token.html">
 <meta property="og:title" content="$DIRTY | Dirty City">
-<meta property="og:description" content="Official $DIRTY token information, scheduled launch countdown and verified listing status for Dirty City on Solana.">
+<meta property="og:description" content="Official $DIRTY token information, project-supplied Solana mint address and trading links for Dirty City.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dirtycity.xyz/token.html">
 <meta property="og:image" content="https://dirtycity.xyz/assets/heist.webp">
 <meta property="og:image:alt" content="Dirty City cinematic artwork">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="$DIRTY | Dirty City">
-<meta name="twitter:description" content="Official $DIRTY token information, scheduled launch countdown and verified listing status for Dirty City on Solana.">
+<meta name="twitter:description" content="Official $DIRTY token information, project-supplied Solana mint address and trading links for Dirty City.">
 <meta name="twitter:image" content="https://dirtycity.xyz/assets/heist.webp">
 
 
@@ -36,20 +36,13 @@ gtag('config', 'G-XHR3QWX11D');
 .hq-metrics div{padding:12px;background:#09090b;border:1px solid #333;border-radius:6px}.hq-metrics dt{font-size:12px;color:#c9c5c3}.hq-metrics dd{margin:4px 0 0;font-size:20px;color:#faf6ee}
 .hq-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hq-choices button{font:inherit;color:#faf6ee;background:#26232a;border:1px solid #555;border-radius:5px;padding:12px 6px;min-height:48px;cursor:pointer}.hq-choices button:disabled{opacity:.65;cursor:default}.hq-choices button[aria-pressed=true]{border-color:#efc888;color:#efc888}.hq-choices button:focus-visible{outline:2px solid #efc888;outline-offset:2px}.hq-choices small{display:block;margin-top:4px;font-size:12px;color:#d1cdca}
 .dirty-hq a{color:#efc888}.hq-status{min-height:2em}
-/* Compact launch announcement, independent of movie playback. */
-.launch-countdown { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 24px; padding:12px var(--edge,16px); background:#101012; border-bottom:1px solid #78303b; color:#f5f0eb; text-align:center; }
-.launch-countdown .launch-label { margin:0; font-size:12px; font-weight:800; letter-spacing:.13em; color:#efc888; text-transform:uppercase; }
-.launch-countdown .launch-date { margin:3px 0 0; font-size:11px; color:#d3ceca; }
-.launch-clock { display:flex; align-items:center; justify-content:center; gap:8px; font-variant-numeric:tabular-nums; }
-.launch-clock span { min-width:44px; display:grid; gap:2px; }
-.launch-clock strong { font-size:clamp(23px,5vw,32px); line-height:1; color:#fff; }
-.launch-clock small { font-size:9px; letter-spacing:.08em; color:#d3ceca; }
-.launch-clock b { color:#efc888; font-size:20px; align-self:start; }
-.launch-countdown [hidden] { display:none !important; }
-.launch-status { margin:0; font-size:14px; font-weight:700; }
-.launch-countdown a { color:#efc888; font-size:12px; text-decoration:underline; text-underline-offset:3px; }
-.launch-countdown a:focus-visible { outline:2px solid #efc888; outline-offset:3px; }
-@media(max-width:480px){.launch-countdown {gap:8px 16px;padding:10px 12px;}.launch-countdown .launch-details { flex-basis:100%; }}
+/* Post-launch token controls */
+.live-token{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px 14px;padding:12px var(--edge,16px);background:#101012;border-bottom:1px solid #78303b;color:#f5f0eb;text-align:center}
+.live-token strong{color:#efc888;letter-spacing:.08em}.mint-value{font:12px/1.5 monospace;overflow-wrap:anywhere;user-select:all;color:#f5f0eb;max-width:100%}
+.live-token .token-action,.token-panel .token-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border:1px solid #61544a;border-radius:5px;background:#242024;color:#fff;font:700 13px/1.3 inherit;font-family:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.live-token .buy-token,.token-panel .buy-token{background:#b91c2b;border-color:#b91c2b;color:white}.token-action:focus-visible{outline:2px solid #efc888;outline-offset:3px}
+.copy-status{font-size:12px;color:#efc888;min-width:0}.chart-shell{margin:18px 0}.chart-shell iframe{display:block;width:100%;height:480px;border:1px solid #343038;border-radius:8px;background:#101012}.chart-shell [hidden]{display:none!important}.chart-shell a{color:#efc888}.chart-shell p{overflow-wrap:anywhere}
+@media(max-width:520px){.live-token .mint-value{flex-basis:100%}.chart-shell iframe{height:420px}}
 </style>
 <script defer src="site-language.js?v=1"></script>
 <link rel="icon" href="/favicon.ico" sizes="32x32" type="image/x-icon">
@@ -69,43 +62,39 @@ gtag('config', 'G-XHR3QWX11D');
 <audio id="radio" loop preload="none" src="assets/audio/last-ferry-out-dockside.mp3"></audio>
 </header>
 <main>
-<section class="launch-countdown" id="launch-countdown" aria-label="Scheduled Pump.fun launch">
-  <div class="launch-details">
-    <p class="launch-label">$DIRTY · PUMP.FUN LAUNCH</p>
-    <p class="launch-date"><time datetime="2026-12-25T23:00:00-08:00">Dec 25 · 11:00 PM Pacific (PST)</time></p>
-  </div>
-  <div class="launch-clock" id="launch-clock" role="timer" aria-label="Time until scheduled launch" aria-live="off" hidden>
-    <span><strong id="launch-hours">00</strong><small>HOURS</small></span><b aria-hidden="true">:</b>
-    <span><strong id="launch-minutes">00</strong><small>MIN</small></span><b aria-hidden="true">:</b>
-    <span><strong id="launch-seconds">00</strong><small>SEC</small></span>
-  </div>
-  <p class="launch-status" id="launch-status" role="status" hidden>Scheduled launch time reached. Check official updates.</p>
-  <a href="#official-listing">Official listing status ↗</a>
+<section class="live-token" aria-label="$DIRTY token links">
+<strong>$DIRTY · SOLANA</strong>
+<code class="mint-value">6rY4ZDQHqTMWNP8Q3U3fRAtuNVaZDFVCdjaG24Yypump</code>
+<button type="button" class="token-action" data-copy-mint="copy-status">Copy CA</button>
+<a class="token-action buy-token" href="https://pump.fun/coin/6rY4ZDQHqTMWNP8Q3U3fRAtuNVaZDFVCdjaG24Yypump" target="_blank" rel="noopener noreferrer">Buy $DIRTY</a>
+<a class="token-action" href="#live-chart">Live chart</a>
+<span id="copy-status" class="copy-status" role="status"></span>
 </section>
 <div class="wrap"><section class="wrap section" id="launch" aria-labelledby="launch-title">
 <div class="token-panel">
-<div class="launch-heading"><h1 id="launch-title">$DIRTY token</h1><p class="launch-status">Not launched</p></div>
-<p>$DIRTY is the Solana meme token for Dirty City, home of The Christmas Heist. The crew is getting ready for pump.fun. Check here for the official listing when it goes live.</p>
+<div class="launch-heading"><h1 id="launch-title">$DIRTY token</h1><p class="launch-status">Launch announced</p></div>
+<p>$DIRTY is the Solana meme token for Dirty City, home of The Christmas Heist. The project has announced its launch and supplied the mint address below. Check the address against the trading platform before transacting.</p>
 <div class="token-emblems"><span class="token-emblem"><svg aria-hidden="true" width="19" height="16" viewBox="0 0 24 20"><path fill="#80f8c6" d="M5 0h19l-5 5H0z"/><path fill="#b68aff" d="M0 7.5h19l5 5H5z"/><path fill="#80f8c6" d="M5 15h19l-5 5H0z"/></svg>Solana</span>
 <span class="token-emblem"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="2" y="6" width="20" height="12" rx="6" fill="#e9fff3"/><path d="M8 6h4v12H8a6 6 0 0 1 0-12" fill="#79e9ab"/><rect x="2" y="6" width="20" height="12" rx="6" fill="none" stroke="#79e9ab" stroke-width="1.5"/></g></svg>Pump.fun</span></div>
 <dl class="token-facts">
-<div><dt>Scheduled launch</dt><dd><time datetime="2026-12-25T23:00:00-08:00">December 25, 2026 · 11:00 PM PST</time></dd></div>
-<div><dt>Official Solana mint address</dt><dd>Pending verified launch</dd></div>
-<div id="official-listing"><dt>Official Pump.fun listing</dt><dd>Pending verified launch</dd></div>
+<div><dt>Announced launch date</dt><dd><time datetime="2026-12-25T23:00:00-08:00">December 25, 2026 · 11:00 PM PST</time></dd></div>
+<div><dt>Project-supplied Solana mint address</dt><dd><code class="mint-value">6rY4ZDQHqTMWNP8Q3U3fRAtuNVaZDFVCdjaG24Yypump</code></dd></div>
+<div id="official-listing"><dt>Pump.fun listing</dt><dd><a href="https://pump.fun/coin/6rY4ZDQHqTMWNP8Q3U3fRAtuNVaZDFVCdjaG24Yypump" target="_blank" rel="noopener noreferrer">Open on Pump.fun ↗</a> · <a href="https://solscan.io/token/6rY4ZDQHqTMWNP8Q3U3fRAtuNVaZDFVCdjaG24Yypump" target="_blank" rel="noopener noreferrer">Solscan ↗</a></dd></div>
 </dl>
 <div class="launch-actions">
-<button type="button" class="launch-share" data-share-url="#launch" data-share-status="launch-share-status">Share $DIRTY launch page</button>
+<button type="button" class="launch-share" data-share-url="#launch" data-share-status="launch-share-status">Share $DIRTY token page</button>
 <a href="cinema.html">Trailers</a>
 </div>
 <p id="launch-share-status" role="status"></p>
-<details><summary>Has $DIRTY launched?</summary><p>The launch is scheduled for December 25 at 11:00 PM PST. The countdown reaching zero does not confirm that the token is live. Wait for the official mint address and verified listing here. Never send SOL to someone promising early access.</p></details>
-<details><summary>How do I verify the real token?</summary><p>After launch, compare the full Solana mint address here with the address on pump.fun. Anyone can copy a name, ticker or logo.</p></details>
+<details><summary>Has $DIRTY launched?</summary><p>The project announced its launch on December 25. The mint address was supplied by the project; independent on-chain verification is not yet confirmed. Never send SOL to someone promising early access.</p></details>
+<details><summary>How do I verify the real token?</summary><p>Compare the full Solana mint address here with the address on pump.fun. Anyone can copy a name, ticker or logo.</p></details>
 <details><summary>What are the risks?</summary><p>Meme tokens can lose their entire value. Never share your wallet recovery phrase or private keys.</p></details>
 </div>
 </section>
 <section class="dirty-hq" id="dirty-hq" aria-labelledby="hq-title">
-<h2 id="hq-title">$DIRTY HQ</h2><p>PRE-LAUNCH · Official token statistics will be available after the verified launch.</p>
-<dl class="hq-metrics"><div><dt>Market cap</dt><dd>—</dd></div><div><dt>Token price</dt><dd>—</dd></div><div><dt>Holders</dt><dd>—</dd></div><div><dt>24h volume</dt><dd>—</dd></div></dl>
+<h2 id="hq-title">$DIRTY HQ</h2><p id="metrics-status" role="status">Checking available trading-pair statistics…</p>
+<dl class="hq-metrics"><div><dt>Market cap</dt><dd id="metric-cap">—</dd></div><div><dt>Token price</dt><dd id="metric-price">—</dd></div><div><dt>Holders</dt><dd>—</dd></div><div><dt>24h volume</dt><dd id="metric-volume">—</dd></div></dl>
+<div class="chart-shell" id="live-chart"><h3>Live $DIRTY chart</h3><p id="chart-status" role="status">Checking for a matching DEX Screener trading pair…</p><iframe id="dirty-chart" title="Live $DIRTY trading chart from DEX Screener" loading="lazy" hidden></iframe><p><a id="dex-link" href="https://dexscreener.com/solana/6rY4ZDQHqTMWNP8Q3U3fRAtuNVaZDFVCdjaG24Yypump" target="_blank" rel="noopener noreferrer">Open DEX Screener ↗</a> · <a href="https://pump.fun/coin/6rY4ZDQHqTMWNP8Q3U3fRAtuNVaZDFVCdjaG24Yypump" target="_blank" rel="noopener noreferrer">Open Pump.fun ↗</a></p></div>
 <h3 id="story-poll">Community voting</h3><p>Who should lead the next mission?</p>
 <div class="hq-choices" role="group" aria-labelledby="story-poll">
 <button type="button" data-choice="DIRTY" aria-pressed="false" disabled>DIRTY<small>—</small></button>
@@ -137,32 +126,9 @@ load();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!b
 </main>
 <footer><a href="library.html#soundtrack">♫ Last Ferry Out</a><a href="https://x.com/intent/post?url=https%3A%2F%2Fdirtycity.xyz">Share on X</a><a href="token.html#official-listing">Official $DIRTY listing ↗</a><a href="https://t.me/THEDIRTYCIYY" target="_blank" rel="noopener noreferrer">Join Telegram ↗</a><a href="https://x.com/dirtycityxyz?s=11" target="_blank" rel="noopener noreferrer">Follow on X ↗</a></footer>
 <script>
-(() => {
-  const deadline = Date.parse('2026-12-25T23:00:00-08:00');
-  const clock = document.getElementById('launch-clock');
-  const status = document.getElementById('launch-status');
-  const hours = document.getElementById('launch-hours');
-  const minutes = document.getElementById('launch-minutes');
-  const seconds = document.getElementById('launch-seconds');
-  if (!clock || !status || !hours || !minutes || !seconds) return;
-  let interval;
-  const pad = n => String(n).padStart(2, '0');
-  function tick() {
-    const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-    if (left === 0) {
-      clock.hidden = true;
-      status.hidden = false;
-      if (interval !== undefined) clearInterval(interval);
-      return;
-    }
-    hours.textContent = pad(Math.floor(left / 3600));
-    minutes.textContent = pad(Math.floor(left / 60) % 60);
-    seconds.textContent = pad(left % 60);
-    clock.hidden = false;
-  }
-  tick();
-  if (!clock.hidden) interval = setInterval(tick, 1000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
-})();
+(()=>{const mint="6rY4ZDQHqTMWNP8Q3U3fRAtuNVaZDFVCdjaG24Yypump";for(const button of document.querySelectorAll('[data-copy-mint]'))button.addEventListener('click',async()=>{const status=document.getElementById(button.dataset.copyMint);try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(mint);}else{const input=document.createElement('textarea');input.value=mint;document.body.append(input);input.select();const ok=document.execCommand('copy');input.remove();if(!ok)throw Error('copy');}status.textContent='Address copied';}catch{status.textContent='Select and copy the address manually.';}});})();
+</script>
+<script>
+(async()=>{const mint="6rY4ZDQHqTMWNP8Q3U3fRAtuNVaZDFVCdjaG24Yypump", status=document.getElementById('chart-status'),frame=document.getElementById('dirty-chart');try{const response=await fetch('https://api.dexscreener.com/token-pairs/v1/solana/'+mint,{cache:'no-store'});if(!response.ok)throw Error('unavailable');const pairs=await response.json();if(!Array.isArray(pairs))throw Error('unavailable');const pair=pairs.filter(p=>p.chainId==='solana'&&p.baseToken?.address===mint&&/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(p.pairAddress)).sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0))[0];if(!pair){status.textContent='No matching trading pair is available from DEX Screener yet.';return;}const url='https://dexscreener.com/solana/'+pair.pairAddress;document.getElementById('dex-link').href=url;frame.src=url+'?embed=1&theme=dark&info=0';frame.hidden=false;status.textContent='Chart provided by DEX Screener. Open the chart directly if the embed does not load.';const usd=(v)=>v!=null&&v!==''&&Number.isFinite(Number(v))?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:8}).format(Number(v)):'—';for(const [id,value] of [['metric-cap',pair.marketCap],['metric-price',pair.priceUsd],['metric-volume',pair.volume?.h24]])document.getElementById(id).textContent=usd(value);document.getElementById('metrics-status').textContent='Latest available DEX Screener pair snapshot at page load. Holders are not provided.';}catch{status.textContent='Chart temporarily unavailable. Use the direct chart link below.';}})();
 </script>
 </body></html>
