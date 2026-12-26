@@ -214,6 +214,20 @@ if (stage) {
         }
       } catch { /* Playback also works with storage disabled. */ }
     }
+    // Mobile tabs can be suspended before pause or pagehide fires.
+    let lastCheckpoint = -Infinity;
+    function checkpoint() {
+      if (!video.controls || video.seeking) return;
+      savePosition();
+      lastCheckpoint = performance.now();
+    }
+    video.addEventListener('timeupdate', () => {
+      if (!video.paused && performance.now() - lastCheckpoint >= 10000) checkpoint();
+    });
+    video.addEventListener('seeked', checkpoint);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) checkpoint();
+    });
     video.addEventListener('pause', savePosition);
     window.addEventListener('pagehide', () => {
       if (video.controls) savePosition();
