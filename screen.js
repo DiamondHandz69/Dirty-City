@@ -84,7 +84,7 @@ if (stage) {
     video.controls = false;
     stage.classList.add('ready');
   }
-  function showStageError() {
+  function showPlaybackOptions() {
     if (video.dataset.film) {
       const link = get('.error a');
       const position = video.currentTime;
@@ -93,6 +93,37 @@ if (stage) {
       link.textContent = resume ? 'Resume in MP4 ↗' : 'Open MP4 ↗';
     }
     error.hidden = false;
+  }
+
+  let waitingTimer;
+  let showingBufferHelp = false;
+  function clearBufferHelp() {
+    clearTimeout(waitingTimer);
+    if (!showingBufferHelp) return;
+    showingBufferHelp = false;
+    error.hidden = true;
+    error.firstChild.textContent = 'Playback interrupted. ';
+  }
+
+  if (video.dataset.film) {
+    error.setAttribute('role', 'status');
+    video.addEventListener('waiting', () => {
+      clearTimeout(waitingTimer);
+      waitingTimer = setTimeout(() => {
+        if (video.paused || video.ended || video.error || !video.controls || video.readyState >= 3) return;
+        showingBufferHelp = true;
+        error.firstChild.textContent = 'Still buffering. ';
+        showPlaybackOptions();
+      }, 8000);
+    });
+    for (const event of ['playing', 'pause', 'ended', 'emptied']) {
+      video.addEventListener(event, clearBufferHelp);
+    }
+  }
+
+  function showStageError() {
+    clearBufferHelp();
+    showPlaybackOptions();
     if (!video.controls) return;
     const restoreFocus = document.activeElement === video;
     cover();
