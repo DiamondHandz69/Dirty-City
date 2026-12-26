@@ -414,7 +414,7 @@ const crewProfiles = [
   ['outlaw', 'Outlaw'],
 ];
 
-function addNextIntro() {
+function addIntroNavigation() {
   const back = get('article > a[href="crew.html"]');
   if (!back) return;
   const page = location.pathname.split('/').pop().replace(/\.html$/, '');
@@ -426,10 +426,20 @@ function addNextIntro() {
   link.href = next ? next[0] + '.html' : 'library.html#cast-reel';
   link.textContent = next ? 'Next intro · ' + next[1] + ' →' : 'Watch all nine intros →';
   const row = document.createElement('p');
+  row.setAttribute('role', 'navigation');
+  row.setAttribute('aria-label', 'Crew introductions');
+  row.append('Intro ' + (index + 1) + ' of ' + crewProfiles.length, document.createElement('br'));
+  const previous = crewProfiles[index - 1];
+  if (previous) {
+    const prevLink = document.createElement('a');
+    prevLink.href = previous[0] + '.html';
+    prevLink.textContent = '← Previous intro · ' + previous[1];
+    row.append(prevLink, document.createElement('br'));
+  }
   row.append(link);
   back.before(row);
 }
-addNextIntro();
+addIntroNavigation();
 
 function bookmark() {
   if (!get('.premiere')) return;
