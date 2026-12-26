@@ -570,6 +570,19 @@ function watchBuffering(player, playbackStatus, bufferMessage) {
       bufferTimer = undefined;
       if (!player.paused && player.readyState < player.HAVE_FUTURE_DATA && !playbackStatus.textContent) {
         playbackStatus.textContent = bufferMessage;
+        bufferTimer = setTimeout(() => {
+          bufferTimer = undefined;
+          if (player.paused || player.ended || player.error || player.readyState >= player.HAVE_FUTURE_DATA) return;
+          if (playbackStatus.textContent !== bufferMessage || !player.src) return;
+          const url = new URL(player.src);
+          const position = player.currentTime;
+          const resume = Number.isFinite(position) && position > 0.25;
+          if (resume) url.hash = 't=' + position.toFixed(3);
+          const link = document.createElement('a');
+          link.href = url.href;
+          link.textContent = resume ? 'Resume in MP4' : 'Open MP4';
+          playbackStatus.append(' ', link);
+        }, 7550);
       }
     }, 450);
   }
@@ -579,7 +592,7 @@ function watchBuffering(player, playbackStatus, bufferMessage) {
     player.addEventListener(event, () => {
       clearTimeout(bufferTimer);
       bufferTimer = undefined;
-      if ((event !== 'pause' && event !== 'ended') || playbackStatus.textContent === bufferMessage) {
+      if ((event !== 'pause' && event !== 'ended') || playbackStatus.textContent.startsWith(bufferMessage)) {
         playbackStatus.textContent = '';
       }
     });
