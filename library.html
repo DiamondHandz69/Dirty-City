@@ -393,6 +393,7 @@ button.intro-link[data-share-url]{min-height:44px}
 <summary>Read the scene description</summary>
 <p>Two closed metal cases sit on the tiled floor between empty red diner booths. The camera moves past the scuffed case in the foreground, bringing the second case into focus. Red neon reflects across the floor beneath the windows.</p>
 <p><a class="intro-link" href="#chapter-two-seal">Follow the scuffed case in The Seal draft script</a></p>
+<p><a class="intro-link" href="#chapter-two-second-bell">Read The Second Bell draft script</a></p>
 </details>
 <details>
 <summary>Open, download, or share the cold open</summary>
@@ -466,6 +467,8 @@ button.intro-link[data-share-url]{min-height:44px}
 <p>Connect looks at the empty street in the window. This time the figure in the glass is behind him.</p>
 <p><em>Cut to black.</em></p>
 <a class="intro-link" href="#chapter-two-dread-report">Revisit Dread’s first bell at Berth 9</a>
+<button type="button" class="intro-link" data-share-url="#chapter-two-second-bell" data-share-title="The Second Bell — Dirty City draft script" data-share-status="second-bell-share-status">Share The Second Bell draft</button>
+<p id="second-bell-share-status" class="watch-note" role="status"></p>
 </details>
 <p><a class="intro-link" href="#chapter-two-manifest">Inspect the Berth 9 shipment on Connect’s manifest</a></p>
 <button type="button" class="intro-link" data-share-url="#chapter-two-seal" data-share-title="The Seal — Dirty City draft script" data-share-status="seal-share-status">Share The Seal draft</button>
@@ -880,6 +883,7 @@ const chapterCast = document.getElementById('chapter-cast');
 const chapterSummary = chapterCast.querySelector('summary');
 const revealChapter = document.getElementById('reveal-chapter');
 const chapterScript = document.getElementById('chapter-two-script');
+const secondBell = document.getElementById('chapter-two-second-bell');
 const sealScript = document.getElementById('chapter-two-seal');
 const chapterManifest = document.getElementById('chapter-two-manifest');
 const chapterColdOpen = document.getElementById('chapter-two-cold-open');
@@ -895,7 +899,7 @@ function syncChapterDisclosure() {
 
 function openLinkedChapterSection({restoreFocusOnly = false} = {}) {
   const hash = location.hash;
-  const readingTargets = ['#chapter-two-next-scene', '#chapter-two-manifest', '#chapter-two-seal', '#chapter-two-dread-report'];
+  const readingTargets = ['#chapter-two-next-scene', '#chapter-two-manifest', '#chapter-two-seal', '#chapter-two-second-bell', '#chapter-two-dread-report'];
   if (!restoreFocusOnly && readingTargets.includes(hash) && !chapterColdOpenPlayer.paused) {
     chapterColdOpenPlayer.pause();
   }
@@ -922,17 +926,19 @@ function openLinkedChapterSection({restoreFocusOnly = false} = {}) {
     });
     return;
   }
-  if (hash === '#chapter-two-seal' || hash === '#chapter-two-dread-report') {
+  if (hash === '#chapter-two-seal' || hash === '#chapter-two-dread-report' || hash === '#chapter-two-second-bell') {
+    const section = hash === '#chapter-two-second-bell' ? secondBell : sealScript;
     if (!restoreFocusOnly) {
       chapterScript.open = true;
       sealScript.open = true;
+      section.open = true;
     }
     const report = hash === '#chapter-two-dread-report' ? document.getElementById('chapter-two-dread-report') : null;
-    const target = report ?? sealScript.querySelector('summary');
+    const target = report ?? section.querySelector('summary');
     requestAnimationFrame(() => {
-      if (!canFocus(target) || !chapterScript.open || !sealScript.open) return;
+      if (!canFocus(target) || !chapterScript.open || !sealScript.open || !section.open) return;
       target.focus({preventScroll: true});
-      (report ?? sealScript).scrollIntoView({block: 'start'});
+      (report ?? section).scrollIntoView({block: 'start'});
     });
     return;
   }
@@ -986,7 +992,7 @@ window.addEventListener('hashchange', openLinkedChapterSection);
 
 document.addEventListener('click', event => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
-  const link = event.target.closest?.('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"], a[href="#chapter-two-cold-open"], a[href="#chapter-two-seal"], a[href="#chapter-two-dread-report"], #dc-film-feature a[href="#next-chapter"]');
+  const link = event.target.closest?.('a[href="#chapter-two-next-scene"], a[href="#chapter-two-manifest"], a[href="#chapter-two-cold-open"], a[href="#chapter-two-seal"], a[href="#chapter-two-second-bell"], a[href="#chapter-two-dread-report"], #dc-film-feature a[href="#next-chapter"]');
   if (!link) return;
   if ((episodeNextWatch.contains(link) || link.hash === '#next-chapter') && !episodePlayer.paused) {
     episodePlayer.pause();
