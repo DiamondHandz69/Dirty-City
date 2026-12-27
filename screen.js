@@ -19,7 +19,22 @@ document.addEventListener('keydown', event => {
 document.addEventListener('click', event => {
   if (!event.target.closest('header')) closeMenu();
 });
+// Keep the original speaker icon and button hit area during network changes.
+const speaker = sound?.querySelector('svg');
+const radioIndicator = document.createElement('span');
+radioIndicator.setAttribute('aria-hidden', 'true');
+radioIndicator.hidden = true;
+if (speaker) sound.append(radioIndicator);
+
+function indicateRadio(symbol) {
+  if (!speaker) return;
+  speaker.style.display = symbol ? 'none' : '';
+  radioIndicator.textContent = symbol;
+  radioIndicator.hidden = !symbol;
+}
+
 function setRadioLoading(loading) {
+  indicateRadio(loading ? '…' : '');
   sound.setAttribute('aria-busy', String(loading));
   sound.setAttribute('aria-label', loading ? 'Radio loading. Tap to cancel' : 'Radio');
 }
@@ -27,6 +42,7 @@ function setRadioLoading(loading) {
 function showRadioFailure() {
   setRadioLoading(false);
   sound.setAttribute('aria-pressed', 'false');
+  indicateRadio('↻');
   sound.setAttribute('aria-label', 'Radio unavailable. Retry');
 }
 
@@ -50,6 +66,12 @@ if (sound && radio) sound.onclick = async () => {
     else setRadioLoading(false);
   }
 };
+function onRadioBuffering() {
+  if (!sound || radio.paused || radio.ended || radio.error || radio.readyState >= 3) return;
+  setRadioLoading(true);
+}
+radio?.addEventListener('waiting', onRadioBuffering);
+radio?.addEventListener('stalled', onRadioBuffering);
 radio?.addEventListener('playing', () => {
   if (radio.paused || radio.error) return;
   video?.pause();
