@@ -138,6 +138,12 @@ if (stage) {
         showPlaybackOptions();
       }, 8000);
     }
+    // A seek can change the resume point while the buffering link stays visible.
+    function refreshBufferLink() {
+      if (showingBufferHelp && !error.hidden) showPlaybackOptions();
+    }
+    video.addEventListener('seeking', refreshBufferLink);
+    video.addEventListener('seeked', refreshBufferLink);
     for (const event of ['waiting', 'stalled']) video.addEventListener(event, scheduleBufferHelp);
     for (const event of ['playing', 'canplay', 'pause', 'ended', 'emptied']) {
       video.addEventListener(event, clearBufferHelp);
