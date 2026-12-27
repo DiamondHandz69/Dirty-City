@@ -315,19 +315,22 @@ if (typeof dialog?.showModal === 'function') {
   // Match the scene guide's cast reel offsets, including fractional seconds.
   const introCues = [[0,"Dirty"],[7.48,"La Jefa"],[17.48,"Dread"],[27.48,"Nadya"],[37.48,"Sheikh"],[45.396,"Connect"],[53.313,"Tank"],[63.313,"The Jobber"],[73.313,"Outlaw"]];
   const cuePicker = document.createElement('select');
+  const trailerCues = [[0,"Harbor opening"],[19,"Dirty and La Jefa"],[35,"Crew montage"],[53,"Closing title"]];
   const episodeCues = [[0,"Dirty arrives"],[7.521,"The convoy"],[17.688,"The escape"],[24.8,"Radio exchange"],[32.938,"La Jefa’s reply"]];
   cuePicker.style.cssText = 'max-width:100%;min-height:44px;padding:8px;font:inherit;color:white;background:#17171c;border:1px solid #888;border-radius:6px';
   cuePicker.hidden = true;
   function configureCues(link) {
     const cast = link.dataset.guide === 'cast-reel';
     const episode = link.href.endsWith('/dirty-city-episode-1-radio-cut.mp4');
+    const trailer = link.href.endsWith('/dirty-city-launch-trailer.mp4');
+    const cues = cast ? introCues : episode ? episodeCues : trailer ? trailerCues : null;
     cuePicker.replaceChildren();
-    cuePicker.hidden = !cast && !episode;
+    cuePicker.hidden = !cues;
     if (cuePicker.hidden) return;
-    const label = cast ? 'Jump to a crew intro' : 'Jump to an Episode 1 scene';
+    const label = cast ? 'Jump to a crew intro' : episode ? 'Jump to an Episode 1 scene' : 'Jump to a launch trailer scene';
     cuePicker.setAttribute('aria-label', label);
     cuePicker.add(new Option(label + '…', ''));
-    for (const [seconds, name] of (cast ? introCues : episodeCues)) {
+    for (const [seconds, name] of cues) {
       cuePicker.add(new Option(name, String(seconds)));
     }
   }
