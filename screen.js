@@ -312,6 +312,23 @@ if (stage) {
 if (typeof dialog?.showModal === 'function') {
   const status = get('dialog p');
   const options = get('dialog details');
+  // Match the scene guide's cast reel offsets, including fractional seconds.
+  const introCues = [[0,"Dirty"],[7.48,"La Jefa"],[17.48,"Dread"],[27.48,"Nadya"],[37.48,"Sheikh"],[45.396,"Connect"],[53.313,"Tank"],[63.313,"The Jobber"],[73.313,"Outlaw"]];
+  const introPicker = document.createElement('select');
+  introPicker.setAttribute('aria-label', 'Jump to a crew intro');
+  introPicker.style.cssText = 'max-width:100%;min-height:44px;padding:8px;font:inherit;color:white;background:#17171c;border:1px solid #888;border-radius:6px';
+  introPicker.add(new Option('Jump to a crew intro…', ''));
+  for (const [seconds, name] of introCues) {
+    introPicker.add(new Option(name, String(seconds)));
+  }
+  introPicker.hidden = true;
+  options.before(introPicker);
+  introPicker.onchange = () => {
+    if (introPicker.hidden || !dialog.open || introPicker.value === '') return;
+    const seconds = Number(introPicker.value);
+    introPicker.selectedIndex = 0;
+    video.currentTime = seconds;
+  };
   const shareStatus = document.createElement('div');
   shareStatus.setAttribute('role', 'status');
   options.append(shareStatus);
@@ -462,6 +479,8 @@ if (typeof dialog?.showModal === 'function') {
       shareStatus.textContent = '';
       status.textContent = '';
       options.open = false;
+      introPicker.hidden = link.dataset.guide !== 'cast-reel';
+      introPicker.selectedIndex = 0;
       get('#movie-title').textContent = getTitle(link);
       get('#guide').href = 'library.html#' + link.dataset.guide;
       get('#open').href = get('#save').href = link.href;
