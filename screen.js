@@ -406,14 +406,27 @@ if (typeof dialog?.showModal === 'function') {
     showClipOptions('This clip could not play. ');
   });
 
-  function showClipOptions(message) {
-    const fallback = document.createElement('a');
+  function updateClipLink(fallback) {
     const directUrl = new URL(video.src);
     const position = video.currentTime;
     const canResume = Number.isFinite(position) && position > 0.25;
     if (canResume) directUrl.hash = 't=' + position.toFixed(3);
     fallback.href = directUrl.href;
     fallback.textContent = canResume ? 'Resume in the MP4' : 'Open the MP4 directly';
+    return directUrl;
+  }
+
+  function refreshClipRecovery() {
+    if (dialog.open && video.src && recoveryLink && status.contains(recoveryLink)) {
+      updateClipLink(recoveryLink);
+    }
+  }
+  video.addEventListener('seeking', refreshClipRecovery);
+  video.addEventListener('seeked', refreshClipRecovery);
+
+  function showClipOptions(message) {
+    const fallback = document.createElement('a');
+    const directUrl = updateClipLink(fallback);
     const continuation = continuations.get(directUrl.pathname.split('/').pop());
     const actions = [message, fallback];
     if (continuation) actions.push(' · ', createContinuationLink(continuation));
