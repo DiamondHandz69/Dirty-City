@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Second Bell · Dirty City timing review</title>
+<style>
+body{background:#090c10;color:#faf7ef;font:1rem/1.5 system-ui;margin:5vh auto;padding:0 5%;max-width:38rem}
+a,small,output{color:#75e6df}h1{margin:.25em 0}section{background:#151b22;padding:1rem;border-left:3px solid #75e6df;font-size:1.15rem}
+p{min-height:4.5em;margin:0;white-space:pre-line}#caption{color:#ffd18c}
+input{width:100%;margin:0;height:48px;accent-color:#75e6df}
+button{background:#1e2934;color:white;font:inherit;min-height:46px;border:1px solid #70808e;border-radius:.4rem;padding:0 .8rem;margin:0 .25rem .5rem 0}
+#play{background:#75e6df;color:#090c10} :focus-visible{outline:3px solid orange}
+</style>
+<main>
+<small>DIRTY CITY / CHAPTER TWO</small>
+<h1>The Second Bell</h1>
+Silent draft · 30 seconds · 24 fps
+<section>
+<div id="clock"></div>
+<p id="picture"></p>
+<p id="caption"></p>
+</section>
+<input id="seek" aria-label="Review frame" type="range" min="0" max="719" value="0">
+<button id="play">Play</button>
+<button data-frame="288">Radio bell</button>
+<button data-frame="360">Diner bell</button>
+<button data-frame="648">Reveal</button>
+<footer><a href="../library.html#chapter-two-second-bell">Read script</a> · <a href="chapter-two-second-bell.en.vtt">Draft captions</a></footer>
+</main>
+<script>
+// Snapshot of the adjacent shot list and draft WebVTT, in frames.
+const cues=[[0,48,"[Rain, soft thud]"],[132,186,"Connect (radio)\nDread, let me hear the water."],[192,276,"[Waves slap the pilings over the radio]"],[288,348,"[Ferry bell over radio]"],[360,426,"[Same bell inside the diner]"],[432,486,"[Teaspoon rattles]"],[510,566,"Dirty (phone)\nHow many did you hear?"],[576,636,"[Only rain]"]];
+const shots=[
+ [0,"The scuffed case settles between Connect’s boots. The seal is intact."],
+ [48,"Dirty is on speaker. Connect studies two signatures, then swipes left."],
+ [120,"Ticket photo — Berth 9 · 12:05 a.m."],
+ [192,"Connect listens. Outside, the street is empty. Dread is at the dark harbor."],
+ [288,"Connect looks toward the radio. The spoon stays still."],
+ [360,"Connect reaches for the volume dial."],
+ [384,"The radio fades. The bell keeps ringing in the room."],
+ [432,"Beside the smooth case, the teaspoon shakes against its saucer."],
+ [504,"Focus shifts from the phone to the empty street."],
+ [576,"Connect’s reflection comes into focus."],
+ [648,"A figure stands behind him in the reflection. No face."],
+ [696,"Cut to black. Silence."]
+];
+const get=id=>document.getElementById(id);
+const seek=get('seek'), play=get('play');
+let frame=0, start, timer;
+function show(f){
+ frame=f;
+ seek.value=f;
+ get('clock').textContent=(f/24).toFixed(2)+' s · Frame '+f;
+ get('picture').textContent=shots.filter(([at])=>at<=f).pop()[1];
+ get('caption').textContent=cues.find(([a,b])=>a<=f && f<b)?.[2] || '';
+}
+function stop(){
+ cancelAnimationFrame(timer);
+ timer=null;
+ play.textContent='Play';
+}
+function tick(now){
+ const f=Math.max(0,Math.floor((now-start)*24/1000));
+ show(Math.min(f,719));
+ if(f>=720) stop();
+ else timer=requestAnimationFrame(tick);
+}
+play.onclick=()=>{
+ if(timer!=null) return stop();
+ if(frame===719) show(0);
+ start=performance.now()-frame*1000/24;
+ play.textContent='Pause';
+ timer=requestAnimationFrame(tick);
+};
+seek.oninput=()=>{stop();show(+seek.value)};
+document.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>{stop();show(+b.dataset.frame)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden) stop()});
+show(0);
+</script></html>
