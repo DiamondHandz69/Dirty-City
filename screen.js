@@ -314,19 +314,28 @@ if (typeof dialog?.showModal === 'function') {
   const options = get('dialog details');
   // Match the scene guide's cast reel offsets, including fractional seconds.
   const introCues = [[0,"Dirty"],[7.48,"La Jefa"],[17.48,"Dread"],[27.48,"Nadya"],[37.48,"Sheikh"],[45.396,"Connect"],[53.313,"Tank"],[63.313,"The Jobber"],[73.313,"Outlaw"]];
-  const introPicker = document.createElement('select');
-  introPicker.setAttribute('aria-label', 'Jump to a crew intro');
-  introPicker.style.cssText = 'max-width:100%;min-height:44px;padding:8px;font:inherit;color:white;background:#17171c;border:1px solid #888;border-radius:6px';
-  introPicker.add(new Option('Jump to a crew intro…', ''));
-  for (const [seconds, name] of introCues) {
-    introPicker.add(new Option(name, String(seconds)));
+  const cuePicker = document.createElement('select');
+  const episodeCues = [[0,"Dirty arrives"],[7.521,"The convoy"],[17.688,"The escape"],[24.8,"Radio exchange"],[32.938,"La Jefa’s reply"]];
+  cuePicker.style.cssText = 'max-width:100%;min-height:44px;padding:8px;font:inherit;color:white;background:#17171c;border:1px solid #888;border-radius:6px';
+  cuePicker.hidden = true;
+  function configureCues(link) {
+    const cast = link.dataset.guide === 'cast-reel';
+    const episode = link.href.endsWith('/dirty-city-episode-1-radio-cut.mp4');
+    cuePicker.replaceChildren();
+    cuePicker.hidden = !cast && !episode;
+    if (cuePicker.hidden) return;
+    const label = cast ? 'Jump to a crew intro' : 'Jump to an Episode 1 scene';
+    cuePicker.setAttribute('aria-label', label);
+    cuePicker.add(new Option(label + '…', ''));
+    for (const [seconds, name] of (cast ? introCues : episodeCues)) {
+      cuePicker.add(new Option(name, String(seconds)));
+    }
   }
-  introPicker.hidden = true;
-  options.before(introPicker);
-  introPicker.onchange = () => {
-    if (introPicker.hidden || !dialog.open || introPicker.value === '') return;
-    const seconds = Number(introPicker.value);
-    introPicker.selectedIndex = 0;
+  options.before(cuePicker);
+  cuePicker.onchange = () => {
+    if (cuePicker.hidden || !dialog.open || cuePicker.value === '') return;
+    const seconds = Number(cuePicker.value);
+    cuePicker.selectedIndex = 0;
     video.currentTime = seconds;
   };
   const shareStatus = document.createElement('div');
@@ -479,8 +488,7 @@ if (typeof dialog?.showModal === 'function') {
       shareStatus.textContent = '';
       status.textContent = '';
       options.open = false;
-      introPicker.hidden = link.dataset.guide !== 'cast-reel';
-      introPicker.selectedIndex = 0;
+      configureCues(link);
       get('#movie-title').textContent = getTitle(link);
       get('#guide').href = 'library.html#' + link.dataset.guide;
       get('#open').href = get('#save').href = link.href;
