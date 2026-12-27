@@ -13,7 +13,7 @@ button{background:#1e2934;color:white;font:inherit;min-height:46px;border:1px so
 <main>
 <small>DIRTY CITY / CHAPTER TWO</small>
 <h1>The Second Bell</h1>
-Silent draft · 30 seconds · 24 fps
+Silent draft · <span id="duration">30 seconds</span> · 24 fps
 <section>
 <div id="clock"></div>
 <p id="picture"></p>
@@ -24,11 +24,19 @@ Silent draft · 30 seconds · 24 fps
 <button data-frame="288">Radio bell</button>
 <button data-frame="360">Diner bell</button>
 <button data-frame="648">Reveal</button>
-<footer><a href="../library.html#chapter-two-second-bell">Read script</a> · <a href="chapter-two-second-bell.en.vtt">Draft captions</a></footer>
+<div><button id="both" aria-pressed="false">Include The Stub (+32 s)</button></div>
+<div id="extra" hidden>
+<button data-frame="720">The Stub</button>
+<button data-frame="1080">Stamp</button>
+<button data-frame="1176">Entry B</button>
+<button data-frame="1440">Last click</button>
+<div><a href="../library.html#chapter-two-stub">The Stub script</a> · <a href="chapter-two-stub.en.vtt">Stub captions</a></div>
+</div>
+<footer><a href="../library.html#chapter-two-second-bell">The Second Bell script</a> · <a href="chapter-two-second-bell.en.vtt">Draft captions</a></footer>
 </main>
 <script>
 // Snapshot of the adjacent shot list and draft WebVTT, in frames.
-const cues=[[0,48,"[Rain, soft thud]"],[132,186,"Connect (radio)\nDread, let me hear the water."],[192,276,"[Waves slap the pilings over the radio]"],[288,348,"[Ferry bell over radio]"],[360,426,"[Same bell inside the diner]"],[432,486,"[Teaspoon rattles]"],[510,566,"Dirty (phone)\nHow many did you hear?"],[576,636,"[Only rain]"]];
+const cues=[[0,48,"[Rain, soft thud]"],[132,186,"Connect (radio)\nDread, let me hear the water."],[192,276,"[Waves slap the pilings over the radio]"],[288,348,"[Ferry bell over radio]"],[360,426,"[Same bell inside the diner]"],[432,486,"[Teaspoon rattles]"],[510,566,"Dirty (phone)\nHow many did you hear?"],[576,636,"[Only rain]"],[726,738,"[Pen clicks]"],[738,786,"Connect (quietly)\nTwo. One was in here."],[792,840,"[Rain resumes]"],[864,924,"[Paper brushes the saucer]"],[984,1032,"[Phone taps the table]"],[1152,1176,"[Paper rustles]"],[1254,1310,"Connect\nYou already signed for me."],[1320,1374,"[Soft scrape]"],[1440,1488,"[Pen clicks again]"]];
 const shots=[
  [0,"The scuffed case settles between Connect’s boots. The seal is intact."],
  [48,"Dirty is on speaker. Connect studies two signatures, then swipes left."],
@@ -41,14 +49,39 @@ const shots=[
  [504,"Focus shifts from the phone to the empty street."],
  [576,"Connect’s reflection comes into focus."],
  [648,"A figure stands behind him in the reflection. No face."],
- [696,"Cut to black. Silence."]
+ [696,"Cut to black. Silence."],
+ [720,"Black screen. Connect answers Dirty on speaker."],
+ [792,"Red neon in yellow glasses. A figure leans over Connect’s shoulder."],
+ [864,"A hand slides a torn stub under the saucer. The scuffed case stays between Connect’s boots."],
+ [936,"Connect puts his phone beside the stub. La Jefa’s ticket fills the screen."],
+ [1032,"He zooms in until the torn edges line up."],
+ [1080,"The two halves of the blue stamp meet. BERTH 9 · 12:05 A.M."],
+ [1152,"Connect turns the stub over."],
+ [1176,"Wet ink on the back — B09-118 / B."],
+ [1248,"The stranger offers a pen. Connect leaves his palm open."],
+ [1320,"The stranger slips the pen under the smooth case handle and lets go."],
+ [1392,"Both hands lie flat on the table. The pen stays in view."]
 ];
 const get=id=>document.getElementById(id);
 const seek=get('seek'), play=get('play');
+let lengthFrames=720;
+const both=get('both');
+both.onclick=()=>{
+ stop();
+ const include=lengthFrames===720;
+ lengthFrames=include?1488:720;
+ seek.max=lengthFrames-1;
+ both.setAttribute('aria-pressed',String(include));
+ get('extra').hidden=!include;
+ get('duration').textContent=(lengthFrames/24)+' seconds';
+ show(frame>=lengthFrames?0:frame);
+};
 let frame=0, start, timer;
 function show(f){
  frame=f;
  seek.value=f;
+ const title=document.querySelector('h1'), scene=f>=720?'The Stub':'The Second Bell';
+ if(title.textContent!==scene) title.textContent=scene;
  get('clock').textContent=(f/24).toFixed(2)+' s · Frame '+f;
  get('picture').textContent=shots.filter(([at])=>at<=f).pop()[1];
  get('caption').textContent=cues.find(([a,b])=>a<=f && f<b)?.[2] || '';
@@ -60,13 +93,13 @@ function stop(){
 }
 function tick(now){
  const f=Math.max(0,Math.floor((now-start)*24/1000));
- show(Math.min(f,719));
- if(f>=720) stop();
+ show(Math.min(f,lengthFrames-1));
+ if(f>=lengthFrames) stop();
  else timer=requestAnimationFrame(tick);
 }
 play.onclick=()=>{
  if(timer!=null) return stop();
- if(frame===719) show(0);
+ if(frame===lengthFrames-1) show(0);
  start=performance.now()-frame*1000/24;
  play.textContent='Pause';
  timer=requestAnimationFrame(tick);
