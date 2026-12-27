@@ -9,6 +9,7 @@ p{min-height:4.5em;margin:0;white-space:pre-line}#caption{color:#ffd18c}
 input{width:100%;margin:0;height:48px;accent-color:#75e6df}
 button{background:#1e2934;color:white;font:inherit;min-height:46px;border:1px solid #70808e;border-radius:.4rem;padding:0 .8rem;margin:0 .25rem .5rem 0}
 #play{background:#75e6df;color:#090c10} :focus-visible{outline:3px solid orange}
+button[aria-disabled="true"]{opacity:.65;cursor:default}
 </style>
 <main>
 <small>DIRTY CITY / CHAPTER TWO</small>
@@ -20,7 +21,10 @@ Silent draft · <span id="duration">30 seconds</span> · 24 fps
 <p id="caption"></p>
 </section>
 <input id="seek" aria-label="Review frame" type="range" min="0" max="719" value="0">
+<div><button id="previous">Previous cue</button>
 <button id="play">Play</button>
+<button id="next">Next cue</button></div>
+<div id="announcement" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 <button data-frame="288">Radio bell</button>
 <button data-frame="360">Diner bell</button>
 <button data-frame="648">Reveal</button>
@@ -65,6 +69,17 @@ const shots=[
 const get=id=>document.getElementById(id);
 const seek=get('seek'), play=get('play');
 let lengthFrames=720;
+const stops=[...new Set([...shots,...cues].map(([at])=>at))].sort((a,b)=>a-b);
+function step(direction){
+ stop();
+ const candidates=stops.filter(at=>at<lengthFrames && (at-frame)*direction>0);
+ const target=direction>0?candidates[0]:candidates.pop();
+ if(target===undefined) return;
+ show(target);
+ get('announcement').textContent=[get('clock'),get('picture'),get('caption')].map(el=>el.textContent).join(' ');
+}
+get('previous').onclick=()=>step(-1);
+get('next').onclick=()=>step(1);
 const both=get('both');
 both.onclick=()=>{
  stop();
@@ -80,6 +95,8 @@ let frame=0, start, timer;
 function show(f){
  frame=f;
  seek.value=f;
+ get('previous').setAttribute('aria-disabled',String(f===0));
+ get('next').setAttribute('aria-disabled',String(!stops.some(at=>at>f && at<lengthFrames)));
  const title=document.querySelector('h1'), scene=f>=720?'The Stub':'The Second Bell';
  if(title.textContent!==scene) title.textContent=scene;
  get('clock').textContent=(f/24).toFixed(2)+' s · Frame '+f;
