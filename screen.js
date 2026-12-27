@@ -232,7 +232,11 @@ if (stage) {
       }
     }
     cover();
-    if (restoreFocus) button.focus({preventScroll:true});
+    // Start at the first end-screen action so Tab reaches replay and the recap.
+    if (restoreFocus) {
+      const firstAction = chapterPrompt?.querySelector('a') ?? button;
+      firstAction.focus({preventScroll:true});
+    }
   };
   video.onerror = () => {
     if (video.dataset.film && stage.classList.contains('ready')) {
