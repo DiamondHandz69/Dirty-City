@@ -335,11 +335,23 @@ if (typeof dialog?.showModal === 'function') {
     }
   }
   options.before(cuePicker);
+  function playClip() {
+    const attempt = video.play();
+    playAttempt = attempt;
+    attempt.catch(error => {
+      if (playAttempt !== attempt || !dialog.open || !video.paused || video.error || error.name === 'AbortError') return;
+      const fallback = document.createElement('a');
+      updateClipLink(fallback);
+      status.replaceChildren('Tap play to start, or ', fallback, '.');
+    });
+  }
   cuePicker.onchange = () => {
     if (cuePicker.hidden || !dialog.open || cuePicker.value === '') return;
     const seconds = Number(cuePicker.value);
+    const replay = video.ended;
     cuePicker.selectedIndex = 0;
     video.currentTime = seconds;
+    if (replay) playClip();
   };
   const shareStatus = document.createElement('div');
   shareStatus.setAttribute('role', 'status');
@@ -512,15 +524,7 @@ if (typeof dialog?.showModal === 'function') {
       clipTrigger = link;
       dialog.showModal();
       dialog.scrollTop = 0;
-      const attempt = video.play();
-      playAttempt = attempt;
-      attempt.catch(error => {
-        if (playAttempt !== attempt || !dialog.open || !video.paused || video.error || error.name === 'AbortError') return;
-        const fallback = document.createElement('a');
-        fallback.href = link.href;
-        fallback.textContent = 'Open the MP4 directly';
-        status.replaceChildren('Tap play to start, or ', fallback, '.');
-      });
+      playClip();
     };
   }
   dialog.onclose = () => {
