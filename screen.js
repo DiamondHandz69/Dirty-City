@@ -182,12 +182,18 @@ if (stage) {
   }
 
   const synopsis = video.dataset.film && get('.cover p:not(#runtime)');
+  const previewLink = synopsis && get('.cover a[href="library.html#dc-film-feature"]');
+  let recapLink;
   let chapterPrompt;
   let stagePlayAttempt;
   cover();
   button.onclick = () => {
     if (chapterPrompt) {
       chapterPrompt.replaceWith(synopsis);
+      if (recapLink) {
+        recapLink.replaceWith(previewLink);
+        recapLink = null;
+      }
       chapterPrompt = null;
     }
     if (video.error) {
@@ -216,6 +222,14 @@ if (stage) {
       chapterPrompt = document.createElement('p');
       chapterPrompt.append(link);
       synopsis.replaceWith(chapterPrompt);
+      // Reuse the preview slot so the end screen stays compact on phones.
+      if (previewLink) {
+        recapLink = document.createElement('a');
+        recapLink.className = 'browse';
+        recapLink.href = 'library.html#episode-next-watch';
+        recapLink.textContent = 'Follow the Berth 9 clues →';
+        previewLink.replaceWith(recapLink);
+      }
     }
     cover();
     if (restoreFocus) button.focus({preventScroll:true});
