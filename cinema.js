@@ -227,7 +227,10 @@ for (const video of videos) {
     if (position > 0.25) directUrl.hash = 't=' + position.toFixed(3);
     link.href = directUrl.href;
     link.textContent = 'Open the MP4 directly';
-    const label = video.getAttribute('aria-label');
+    const label = (video.getAttribute('aria-labelledby') || '').split(/\s+/)
+      .filter(Boolean)
+      .map(id => document.getElementById(id)?.textContent.trim())
+      .filter(Boolean).join(' ') || video.getAttribute('aria-label');
     if (label) {
       retry.setAttribute('aria-label', 'Retry playback: ' + label);
       link.setAttribute('aria-label', 'Open the MP4 directly: ' + label);
