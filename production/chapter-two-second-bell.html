@@ -83,6 +83,7 @@ get('next').onclick=()=>step(1);
 const both=get('both');
 both.onclick=()=>{
  stop();
+ replayStart=0;
  const include=lengthFrames===720;
  lengthFrames=include?1488:720;
  seek.max=lengthFrames-1;
@@ -91,8 +92,12 @@ both.onclick=()=>{
  get('duration').textContent=(lengthFrames/24)+' seconds';
  show(frame>=lengthFrames?0:frame);
 };
+// A direct Stub preview replays from its own opening until the viewer
+// returns to The Second Bell or changes the timeline length.
+let replayStart=0;
 let frame=0, start, timer;
 function show(f){
+ if(f<replayStart) replayStart=0;
  frame=f;
  seek.value=f;
  get('previous').setAttribute('aria-disabled',String(f===0));
@@ -116,7 +121,7 @@ function tick(now){
 }
 play.onclick=()=>{
  if(timer!=null) return stop();
- if(frame===lengthFrames-1) show(0);
+ if(frame===lengthFrames-1) show(replayStart);
  start=performance.now()-frame*1000/24;
  play.textContent='Pause';
  timer=requestAnimationFrame(tick);
@@ -126,7 +131,8 @@ document.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>{stop();show(
 document.addEventListener('visibilitychange',()=>{if(document.hidden) stop()});
 if (new URLSearchParams(location.search).get('scene') === 'stub') {
  both.click();
- show(720);
+ replayStart=720;
+ show(replayStart);
 } else {
  show(0);
 }
