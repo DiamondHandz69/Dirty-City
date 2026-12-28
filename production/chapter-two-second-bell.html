@@ -35,6 +35,14 @@ Silent draft · <span id="duration">30 seconds</span> · 24 fps
 <button data-frame="1176">Entry B</button>
 <button data-frame="1440">Last click</button>
 <div><a href="../library.html#chapter-two-stub">The Stub script</a> · <a href="chapter-two-stub.en.vtt">Stub captions</a></div>
+<button id="punch" aria-pressed="false">Include The Punch (+28 s)</button>
+<div id="gate" hidden>
+<button data-frame="1488">The Punch</button>
+<button data-frame="1752">Boarding gate</button>
+<button data-frame="1872">Dread’s clue</button>
+<button data-frame="2064">Both cases</button>
+<div><a href="chapter-two-the-punch.en.vtt">Punch captions</a></div>
+</div>
 </div>
 <footer><a href="../library.html#chapter-two-second-bell">The Second Bell script</a> · <a href="chapter-two-second-bell.en.vtt">Draft captions</a></footer>
 </main>
@@ -66,6 +74,9 @@ const shots=[
  [1320,"The stranger slips the pen under the smooth case handle and lets go."],
  [1392,"Both hands lie flat on the table. The pen stays in view."]
 ];
+// The Punch starts at 62 seconds. Keep its draft captions aligned with the scene-local VTT.
+cues.push(...[[1488,1524,"[Click fades]"],[1584,1674,"Connect (phone)\nDirty. Was that close to you or me?"],[1680,1746,"Dirty (phone)\nI heard it before you picked up."],[1794,1860,"[The same click, then a metal twang]"],[1890,1962,"Dread (radio)\nSomebody just boarded."],[1968,2016,"[Rain taps the diner window]"],[2076,2148,"Connect (radio)\nThen what did they take?"]]);
+shots.push(...[[1488,"Hold on both palms. The pen stays wedged under the smooth case handle. Connect lifts his phone off the table."],[1584,"His yellow lenses catch the blue stamp as he looks down at the stub. The scuffed case stays between his boots."],[1680,"Stay on Connect. His eyes shift toward the radio."],[1752,"In the blackout, a narrow beam finds a metal ticket punch bolted to the boarding gate. The lever drops. Nobody is in reach."],[1872,"A crescent of blue paper lands on Dread’s wet palm. His thumb turns it toward the light. Half a printed nine."],[1968,"Connect turns the stub stamp-side up. A crescent is missing from the nine. He tips it over. Hold on B09-118 / B."],[2064,"Both cases are still here. One on the table. One between his boots. Neither seal has moved. Cut to black."]]);
 const get=id=>document.getElementById(id);
 const seek=get('seek'), play=get('play');
 let lengthFrames=720;
@@ -81,18 +92,23 @@ function step(direction){
 get('previous').onclick=()=>step(-1);
 get('next').onclick=()=>step(1);
 const both=get('both');
-both.onclick=()=>{
+const punch=get('punch');
+both.onclick=()=>setLength(lengthFrames===720?1488:720);
+punch.onclick=()=>setLength(lengthFrames===2160?1488:2160);
+function setLength(length){
  stop();
  replayStart=0;
- const include=lengthFrames===720;
- lengthFrames=include?1488:720;
+ const include=length>720;
+ lengthFrames=length;
+ punch.setAttribute('aria-pressed',String(length===2160));
+ get('gate').hidden=length!==2160;
  seek.max=lengthFrames-1;
  both.setAttribute('aria-pressed',String(include));
  get('extra').hidden=!include;
  get('duration').textContent=(lengthFrames/24)+' seconds';
  show(frame>=lengthFrames?0:frame);
 };
-// A direct Stub preview replays from its own opening until the viewer
+// A direct scene preview replays from its own opening until the viewer
 // returns to The Second Bell or changes the timeline length.
 let replayStart=0;
 let frame=0, start, timer;
@@ -102,7 +118,7 @@ function show(f){
  seek.value=f;
  get('previous').setAttribute('aria-disabled',String(f===0));
  get('next').setAttribute('aria-disabled',String(!stops.some(at=>at>f && at<lengthFrames)));
- const title=document.querySelector('h1'), scene=f>=720?'The Stub':'The Second Bell';
+ const title=document.querySelector('h1'), scene=f>=1488?'The Punch':f>=720?'The Stub':'The Second Bell';
  if(title.textContent!==scene) title.textContent=scene;
  get('clock').textContent=(f/24).toFixed(2)+' s · Frame '+f;
  get('picture').textContent=shots.filter(([at])=>at<=f).pop()[1];
@@ -129,9 +145,10 @@ play.onclick=()=>{
 seek.oninput=()=>{stop();show(+seek.value)};
 document.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>{stop();show(+b.dataset.frame)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden) stop()});
-if (new URLSearchParams(location.search).get('scene') === 'stub') {
- both.click();
- replayStart=720;
+const directScene=new URLSearchParams(location.search).get('scene');
+if (directScene==='stub' || directScene==='punch') {
+ setLength(directScene==='stub'?1488:2160);
+ replayStart=directScene==='stub'?720:1488;
  show(replayStart);
 } else {
  show(0);
