@@ -241,6 +241,24 @@ for (const video of videos) {
   });
 }
 
+function setIntroLink(position) {
+  const resume = Number.isFinite(position) && position > 0.25;
+  const label = resume ? 'Resume in MP4' : 'Open MP4';
+  introOpen.href = introVideo.src + (resume ? '#t=' + position.toFixed(3) : '');
+  if (introOpen.textContent !== label) introOpen.textContent = label;
+  introOpen.setAttribute('aria-label', label + ': ' + introVideo.getAttribute('aria-label'));
+}
+
+function refreshIntroLink() {
+  if (!introDialog.open || !introVideo.getAttribute('src')) return;
+  setIntroLink(introVideo.ended ? 0 : introVideo.currentTime);
+}
+
+for (const event of ['pause', 'seeked', 'ended', 'error', 'waiting']) {
+  introVideo.addEventListener(event, refreshIntroLink);
+}
+introOpen.addEventListener('click', refreshIntroLink);
+
 function adjacentIntro(step) {
   return crewIntros[(introIndex + step + crewIntros.length) % crewIntros.length];
 }
@@ -265,8 +283,7 @@ function playIntro(button) {
   introVideo.poster = button.dataset.poster;
   const source = 'assets/movie/' + button.dataset.intro + '.mp4';
   introVideo.src = source;
-  introOpen.href = source;
-  introOpen.setAttribute('aria-label', 'Open MP4: ' + button.dataset.name + ' intro');
+  setIntroLink(0);
   introDownload.href = source;
   introDownload.setAttribute('aria-label', 'Download MP4: ' + button.dataset.name + ' intro');
   if (!introDialog.open) {
