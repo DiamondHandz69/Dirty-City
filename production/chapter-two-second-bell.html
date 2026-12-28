@@ -124,5 +124,10 @@ play.onclick=()=>{
 seek.oninput=()=>{stop();show(+seek.value)};
 document.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>{stop();show(+b.dataset.frame)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden) stop()});
-show(0);
+if (new URLSearchParams(location.search).get('scene') === 'stub') {
+ both.click();
+ show(720);
+} else {
+ show(0);
+}
 </script></html>
